@@ -232,13 +232,20 @@ export function Pricing(): React.JSX.Element {
           ))}
         </Reveal>
 
-        <p className="text-center text-caption text-text-disabled mt-8">
-          Free is free forever, no card needed. Paid plans start with a 7-day trial: we take
-          your card, charge nothing until day 14, and cancel is one click. Email us at{" "}
-          <a href={CONTACT_SALES_HREF} className="underline hover:text-text-secondary transition-colors">
-            hello@sprinthelm.com
-          </a>
-        </p>
+        <div className="mx-auto max-w-2xl mt-10 p-5 rounded-xl border border-border-active bg-bg-surface text-center">
+          <p className="text-sm text-text-secondary leading-relaxed">
+            <span className="font-semibold text-text-primary">Free is free forever, no card needed.</span>{" "}
+            Paid plans start with a{" "}
+            <span className="font-semibold text-text-primary">7-day free trial</span>: we take your card
+            but charge nothing for the first 7 days, and cancel is one click.
+          </p>
+          <p className="text-sm text-text-secondary mt-2">
+            Questions?{" "}
+            <a href={CONTACT_SALES_HREF} className="text-accent font-medium underline hover:text-text-primary transition-colors">
+              hello@sprinthelm.com
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
