@@ -205,8 +205,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you need a copy of data that exceeds your new plan&apos;s limits, email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 within 14 days of the downgrade taking effect and we will provide it in a machine-readable
                 format. Self-service export is not yet available in the application.
@@ -372,8 +372,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you would rather we did it for you, or you cannot sign in, email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account. We action erasure requests within 30 days and usually far
                 sooner, and we confirm in writing once it is done.

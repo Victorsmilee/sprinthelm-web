@@ -86,7 +86,11 @@ const TIERS = [
       "Everything in Pro",
       "Portfolio Simulator (capacity + consequence across every project)",
       "AI Executive Summary (200 / month)",
-      "PRD Ticket Extraction (100 / month)",
+      // PRD_MONTHLY_CAP in app/api/sprint/extract-prd/route.ts is a FLAT 20 for
+      // every paid plan (PO decision 2026-07-03); only internal admin emails
+      // bypass it. This said 100, which Terms §4 turned into a contract term we
+      // could not meet. Corrected to the enforced number.
+      "PRD Ticket Extraction (20 / month)",
       "Board-ready PDF report",
       // Jira moved to the Pro card (it is Pro+); Team inherits it via
       // "Everything in Pro". Still one-way backlog import only, never claim
@@ -112,7 +116,10 @@ const TIERS = [
     popular: false,
     features: [
       "Everything in Team",
-      "Unlimited AI summaries + extractions",
+      // "Unlimited ... extractions" was false: extract-prd enforces a flat 20
+      // for every paid plan, Enterprise included. Only the AI summary quota is
+      // uncapped here; extraction inherits Team's published 20.
+      "Unlimited AI summaries",
       "Pressure Index webhook alerts",
       "Security questionnaires + signed DPA",
       "Dedicated support contact",

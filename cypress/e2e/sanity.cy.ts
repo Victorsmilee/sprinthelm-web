@@ -168,7 +168,7 @@ describe("Sanity — company pages", () => {
   it("/contact/enterprise has sales content", () => {
     cy.visit("/contact/enterprise");
     cy.contains("delivery challenges").should("exist");
-    cy.contains("enterprise@sprinthelm.com").should("exist");
+    cy.contains("hello@sprinthelm.com").should("exist");
   });
 
   it("/roadmap has all three columns", () => {
@@ -231,7 +231,7 @@ describe("Sanity — legal and security pages", () => {
     cy.contains("Data Processing Agreement").should("exist");
     cy.contains("Parties").should("exist");
     cy.contains("Scope of Processing").should("exist");
-    cy.contains("enterprise@sprinthelm.com").should("exist");
+    cy.contains("hello@sprinthelm.com").should("exist");
   });
 
   it("/privacy renders with content", () => {

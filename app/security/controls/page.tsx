@@ -155,8 +155,8 @@ export default function ControlsOnePagerPage() {
         <footer className="pt-6 border-t border-border-subtle">
           <p className="text-caption text-text-secondary leading-relaxed">
             Security questionnaires and a Data Processing Agreement are available on request:{" "}
-            <a href="mailto:enterprise@sprinthelm.com" className="text-accent">
-              enterprise@sprinthelm.com
+            <a href="mailto:hello@sprinthelm.com" className="text-accent">
+              hello@sprinthelm.com
             </a>
           </p>
           <p className="print-foot hidden text-caption text-text-secondary mt-2">

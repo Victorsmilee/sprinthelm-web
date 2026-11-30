@@ -208,10 +208,10 @@ export default function SecurityPage() {
               and answer anything this page does not cover, including the things we have not built.
             </p>
             <a
-              href="mailto:enterprise@sprinthelm.com"
+              href="mailto:hello@sprinthelm.com"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-colors duration-200"
             >
-              Contact enterprise@sprinthelm.com
+              Contact hello@sprinthelm.com
             </a>
           </div>
         </section>

@@ -195,8 +195,8 @@ export default function SupportPage(): React.JSX.Element {
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
                 For billing questions, account issues, and general support.
               </p>
-              <a href="mailto:support@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
-                support@sprinthelm.com
+              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
+                hello@sprinthelm.com
               </a>
             </div>
             <div className="p-8 rounded-xl bg-bg-surface border border-accent/30">
@@ -207,8 +207,8 @@ export default function SupportPage(): React.JSX.Element {
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
                 SLA-backed support with a dedicated Customer Success Manager.
               </p>
-              <a href="mailto:enterprise@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
-                enterprise@sprinthelm.com
+              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
+                hello@sprinthelm.com
               </a>
             </div>
           </div>

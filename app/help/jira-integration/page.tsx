@@ -242,7 +242,7 @@ export default function JiraIntegrationFaqPage() {
               Reach out and we&rsquo;ll help you get your Jira workspace connected.
             </p>
             <a
-              href="mailto:support@sprinthelm.com"
+              href="mailto:hello@sprinthelm.com"
               className="inline-block rounded-[8px] bg-accent px-5 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
             >
               Contact support

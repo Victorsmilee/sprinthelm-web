@@ -202,7 +202,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>Upgrades take effect immediately. You'll be charged a prorated amount for the remainder of the current billing period.</p>
 
 <h2>Upgrading to Enterprise</h2>
-<p>Enterprise plans are custom-priced based on your organisation's size and requirements. Contact us at <a href="mailto:enterprise@sprinthelm.com">enterprise@sprinthelm.com</a> or via the <a href="/contact/enterprise">Enterprise contact page</a> to discuss pricing and onboarding.</p>
+<p>Enterprise plans are custom-priced based on your organisation's size and requirements. Contact us at <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> or via the <a href="/contact/enterprise">Enterprise contact page</a> to discuss pricing and onboarding.</p>
 
 <h2>Payment methods</h2>
 <p>SprintHelm accepts all major credit and debit cards (Visa, Mastercard, American Express). Enterprise plans can be invoiced. We do not accept PayPal or bank transfers for self-serve plans.</p>
@@ -227,7 +227,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 
 <h2>Refund policy</h2>
 <p>SprintHelm does not offer refunds for partial billing periods. If you cancel on day 5 of a monthly billing cycle, you'll retain access for the remaining 25 days but will not receive a refund for those days.</p>
-<p>If you experience a technical issue that prevented you from using the service, contact <a href="mailto:support@sprinthelm.com">support@sprinthelm.com</a> and we'll review the situation on a case-by-case basis.</p>
+<p>If you experience a technical issue that prevented you from using the service, contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we'll review the situation on a case-by-case basis.</p>
 
 <h2>Downgrading your plan</h2>
 <p>To downgrade from Team to Pro, or from Pro to Free, go to <strong>Settings → Billing → Change Plan</strong>. Downgrades take effect at the end of your current billing period. You'll retain access to your current plan's features until then.</p>
@@ -250,7 +250,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 </ul>
 
 <h2>Getting a quote</h2>
-<p>Email <a href="mailto:enterprise@sprinthelm.com">enterprise@sprinthelm.com</a> with:</p>
+<p>Email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> with:</p>
 <ul>
   <li>Approximate team size (number of engineers)</li>
   <li>Current sprint planning tools (Jira, Linear, etc.)</li>
@@ -480,7 +480,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>Account deletion is permanent and cannot be undone. All simulation history, team configurations, and account data will be deleted within 30 days.</p>
 
 <h2>GDPR data requests</h2>
-<p>If you're in the EU/EEA, you have the right to request a copy of your data or request deletion under GDPR. Email <a href="mailto:privacy@sprinthelm.com">privacy@sprinthelm.com</a> with your request. We'll respond within 30 days.</p>
+<p>If you're in the EU/EEA, you have the right to request a copy of your data or request deletion under GDPR. Email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> with your request. We'll respond within 30 days.</p>
     `,
   },
   {
@@ -510,10 +510,10 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>When you use the AI Executive Summary or PRD extraction features, your ticket titles and impact scores are sent to Anthropic's API. Anthropic does not use customer data to train models. See <a href="/privacy">our Privacy Policy</a> for full details.</p>
 
 <h2>Reporting a security vulnerability</h2>
-<p>If you discover a security vulnerability in SprintHelm, please report it responsibly to <a href="mailto:security@sprinthelm.com">security@sprinthelm.com</a>. We aim to acknowledge all reports within 24 hours and resolve confirmed vulnerabilities within 72 hours for critical issues.</p>
+<p>If you discover a security vulnerability in SprintHelm, please report it responsibly to <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a>. We aim to acknowledge all reports within 24 hours and resolve confirmed vulnerabilities within 72 hours for critical issues.</p>
 
 <h2>SOC 2 compliance</h2>
-<p>Enterprise customers can request our SOC 2 Type II report under NDA. Contact <a href="mailto:enterprise@sprinthelm.com">enterprise@sprinthelm.com</a> to request a copy.</p>
+<p>Enterprise customers can request our SOC 2 Type II report under NDA. Contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> to request a copy.</p>
     `,
   },
 ];

@@ -44,7 +44,7 @@ export const FAQS: FaqEntry[] = [
   },
   {
     q: "How secure is SprintHelm?",
-    a: "TLS 1.3 in transit, AES-256 at rest, Stripe for payments (we never handle card data), OAuth 2.0 for auth. We are not SOC 2 certified yet and will say so plainly rather than imply otherwise. We can complete security questionnaires and sign a DPA today: email enterprise@sprinthelm.com.",
+    a: "TLS 1.3 in transit, AES-256 at rest, Stripe for payments (we never handle card data), OAuth 2.0 for auth. We are not SOC 2 certified yet and will say so plainly rather than imply otherwise. We can complete security questionnaires and sign a DPA today: email hello@sprinthelm.com.",
   },
   {
     q: "What does Monte Carlo simulation mean in plain English?",
