@@ -68,7 +68,7 @@ describe("Sanity — homepage content", () => {
 
   it("the hero asks the question the product answers", () => {
     cy.get("#hero").within(() => {
-      cy.get("h1").should("contain.text", "deliver the roadmap");
+      cy.get("h1").should("contain.text", "deliver the product roadmap");
     });
   });
 
@@ -134,7 +134,7 @@ describe("Sanity — homepage content", () => {
 describe("Sanity — company pages", () => {
   it("/about has mission content", () => {
     cy.visit("/about");
-    cy.contains("delivery intelligence layer").should("exist");
+    cy.contains("product roadmaps they cannot yet see").should("exist");
     cy.contains("What we believe").should("exist");
     cy.contains("Clarity over comfort").should("exist");
   });

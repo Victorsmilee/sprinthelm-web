@@ -54,7 +54,7 @@ describe("Nav — Company dropdown", () => {
     cy.get("header").contains("Company").trigger("mouseover");
     cy.get("header").find('a[href="/about"]').first().click();
     cy.url().should("include", "/about");
-    cy.contains("delivery intelligence layer").should("exist");
+    cy.contains("product roadmaps they cannot yet see").should("exist");
   });
 
   it("clicking Careers in Company dropdown navigates to /careers", () => {
