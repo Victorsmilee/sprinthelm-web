@@ -5,7 +5,7 @@
 
 describe("Navigation — footer links resolve", () => {
   const FOOTER_INTERNAL = [
-    { href: "/about",               heading: "delivery intelligence layer" },
+    { href: "/about",               heading: "product roadmaps they cannot yet see" },
     { href: "/blog",                heading: "Blog" },
     { href: "/careers",             heading: "Build the future of sprint planning" },
     { href: "/security",            heading: "Your backlog is your roadmap" },
