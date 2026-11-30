@@ -34,8 +34,8 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 For the purposes of the UK GDPR and EU GDPR, Eben EIO Global O&Uuml; (registry code 17632520)
                 is the data controller for personal data collected through the Service. For questions or to exercise your rights, contact us at{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>.
               </p>
             </section>
@@ -412,7 +412,7 @@ export default function PrivacyPage() {
               <ul className="list-disc list-inside mt-2 space-y-1">
                 <li>Your encrypted OAuth token rows are hard-deleted immediately.</li>
                 <li>Your workspace connection row is marked as &ldquo;disconnected&rdquo; and is purged within 30 days.</li>
-                <li>Connection audit log entries are retained for 12 months for security and incident-response purposes, after which they are purged. You can request expedited audit-log purge by emailing privacy@sprinthelm.com.</li>
+                <li>Connection audit log entries are retained for 12 months for security and incident-response purposes, after which they are purged. You can request expedited audit-log purge by emailing hello@sprinthelm.com.</li>
                 <li>Jira ticket and sprint data you imported is NOT automatically deleted; it remains in your SprintHelm account under the standard retention rules and is deleted on full account deletion or on request.</li>
               </ul>
 
@@ -480,7 +480,7 @@ export default function PrivacyPage() {
                 <li>
                   <strong className="text-text-primary">Jira connection audit log:</strong> Retained 12 months
                   after disconnect for security and incident-response purposes, after which they are purged.
-                  Expedited purge available on request to privacy@sprinthelm.com.
+                  Expedited purge available on request to hello@sprinthelm.com.
                 </li>
                 <li><strong className="text-text-primary">Anonymised aggregate data</strong> (e.g. usage statistics with no personally identifiable information) may be retained indefinitely for service improvement</li>
                 <li><strong className="text-text-primary">Legal obligations:</strong> Some data may be retained longer where required by applicable law (e.g. financial records)</li>
@@ -491,8 +491,8 @@ export default function PrivacyPage() {
                 <strong className="text-text-primary">Account settings &rarr; Close account</strong>. The
                 deletion runs immediately and cannot be undone. Any active subscription is cancelled first, so
                 you are not charged again. You can also email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account and we will do it for you within 30 days, usually far sooner,
                 and confirm in writing.
@@ -526,8 +526,8 @@ export default function PrivacyPage() {
               </ul>
               <p className="mt-3">
                 To exercise any of these rights, email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>.
                 We will respond within 30 days. If you are not satisfied with our response, you have the right
                 to lodge a complaint with a supervisory authority. As Eben EIO Global O&Uuml; is established in
@@ -608,8 +608,8 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 No system is completely secure. If you discover a security vulnerability, please disclose it
                 responsibly to{" "}
-                <a href="mailto:security@sprinthelm.com" className="text-accent hover:underline">
-                  security@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>.
               </p>
             </section>
@@ -620,8 +620,8 @@ export default function PrivacyPage() {
                 The Service is not directed at persons under 18 years of age. We do not knowingly collect
                 personal data from anyone under 18. If you believe we have inadvertently collected data from
                 a minor, contact us at{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 and we will delete it promptly.
               </p>
@@ -640,8 +640,8 @@ export default function PrivacyPage() {
               <h2 className="text-lg font-semibold text-text-primary mb-3">13. Contact</h2>
               <p>
                 For privacy-related enquiries:{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>
               </p>
               <p className="mt-2">

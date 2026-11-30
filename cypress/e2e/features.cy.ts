@@ -277,10 +277,10 @@ describe("Email addresses — .com enforcement", () => {
   ];
 
   PAGES_WITH_ENTERPRISE_EMAIL.forEach((page) => {
-    it(`${page} uses enterprise@sprinthelm.com`, () => {
+    it(`${page} uses hello@sprinthelm.com`, () => {
       cy.visit(page);
-      cy.contains("enterprise@sprinthelm.com").should("exist");
-      cy.get("body").should("not.contain.text", "enterprise@sprinthelm.io");
+      cy.contains("hello@sprinthelm.com").should("exist");
+      cy.get("body").should("not.contain.text", "hello@sprinthelm.io");
     });
   });
 });

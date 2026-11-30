@@ -7,10 +7,11 @@ import { SocialProof }  from "@/components/sections/social-proof";
 import { Problem }      from "@/components/sections/problem";
 import { Portfolio }    from "@/components/sections/portfolio";
 import { HowItWorks }   from "@/components/sections/how-it-works";
+import { Comparison }   from "@/components/sections/comparison";
 import { Features }     from "@/components/sections/features";
 import { Demo }         from "@/components/sections/demo";
 import { Pricing }      from "@/components/sections/pricing";
-import { Testimonials } from "@/components/sections/testimonials";
+import { Trust }        from "@/components/sections/trust";
 import { Faq }          from "@/components/sections/faq";
 import { Cta }          from "@/components/sections/cta";
 
@@ -28,10 +29,11 @@ export default function Home() {
         <Problem />
         <Portfolio />
         <HowItWorks />
+        <Comparison />
         <Features />
         <Demo />
         <Pricing />
-        <Testimonials />
+        <Trust />
         <Faq />
         <Cta />
       </main>

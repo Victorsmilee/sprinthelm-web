@@ -68,7 +68,7 @@ describe("Sanity — homepage content", () => {
 
   it("the hero asks the question the product answers", () => {
     cy.get("#hero").within(() => {
-      cy.get("h1").should("contain.text", "deliver the roadmap");
+      cy.get("h1").should("contain.text", "deliver the product roadmap");
     });
   });
 
@@ -134,7 +134,7 @@ describe("Sanity — homepage content", () => {
 describe("Sanity — company pages", () => {
   it("/about has mission content", () => {
     cy.visit("/about");
-    cy.contains("delivery intelligence layer").should("exist");
+    cy.contains("product roadmaps they cannot yet see").should("exist");
     cy.contains("What we believe").should("exist");
     cy.contains("Clarity over comfort").should("exist");
   });
@@ -168,7 +168,7 @@ describe("Sanity — company pages", () => {
   it("/contact/enterprise has sales content", () => {
     cy.visit("/contact/enterprise");
     cy.contains("delivery challenges").should("exist");
-    cy.contains("enterprise@sprinthelm.com").should("exist");
+    cy.contains("hello@sprinthelm.com").should("exist");
   });
 
   it("/roadmap has all three columns", () => {
@@ -231,7 +231,7 @@ describe("Sanity — legal and security pages", () => {
     cy.contains("Data Processing Agreement").should("exist");
     cy.contains("Parties").should("exist");
     cy.contains("Scope of Processing").should("exist");
-    cy.contains("enterprise@sprinthelm.com").should("exist");
+    cy.contains("hello@sprinthelm.com").should("exist");
   });
 
   it("/privacy renders with content", () => {

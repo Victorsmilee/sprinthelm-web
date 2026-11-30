@@ -215,7 +215,7 @@ export const CONTROL_DOMAINS: ControlDomain[] = [
       {
         claim: "We complete customer security questionnaires on request",
         status: "in-place",
-        evidence: "Manual process, enterprise@sprinthelm.com",
+        evidence: "Manual process, hello@sprinthelm.com",
       },
       {
         claim: "SOC 2 Type II certification",

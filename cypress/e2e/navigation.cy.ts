@@ -5,7 +5,7 @@
 
 describe("Navigation — footer links resolve", () => {
   const FOOTER_INTERNAL = [
-    { href: "/about",               heading: "delivery intelligence layer" },
+    { href: "/about",               heading: "product roadmaps they cannot yet see" },
     { href: "/blog",                heading: "Blog" },
     { href: "/careers",             heading: "Build the future of sprint planning" },
     { href: "/security",            heading: "Your backlog is your roadmap" },
@@ -90,7 +90,7 @@ describe("Navigation — in-page CTAs", () => {
 
   it("security page enterprise CTA has correct mailto (.com)", () => {
     cy.visit("/security");
-    cy.get('a[href="mailto:enterprise@sprinthelm.com"]').should("exist");
+    cy.get('a[href="mailto:hello@sprinthelm.com"]').should("exist");
   });
 
   it("dpa page request CTA has correct mailto (.com)", () => {
@@ -98,17 +98,17 @@ describe("Navigation — in-page CTAs", () => {
     cy.contains("Request DPA")
       .closest("a")
       .should("have.attr", "href")
-      .and("include", "mailto:enterprise@sprinthelm.com");
+      .and("include", "mailto:hello@sprinthelm.com");
   });
 
-  it("contact/enterprise page uses enterprise@sprinthelm.com (.com)", () => {
+  it("contact/enterprise page uses hello@sprinthelm.com (.com)", () => {
     cy.visit("/contact/enterprise");
-    cy.get('a[href="mailto:enterprise@sprinthelm.com"]').should("exist");
+    cy.get('a[href="mailto:hello@sprinthelm.com"]').should("exist");
   });
 
-  it("support page enterprise contact uses enterprise@sprinthelm.com (.com)", () => {
+  it("support page enterprise contact uses hello@sprinthelm.com (.com)", () => {
     cy.visit("/support");
-    cy.get('a[href="mailto:enterprise@sprinthelm.com"]').should("exist");
+    cy.get('a[href="mailto:hello@sprinthelm.com"]').should("exist");
   });
 
   it("no .io email addresses exist anywhere on the site", () => {
@@ -121,7 +121,7 @@ describe("Navigation — in-page CTAs", () => {
 
   it("support page email has correct mailto", () => {
     cy.visit("/support");
-    cy.get('a[href="mailto:support@sprinthelm.com"]').should("exist");
+    cy.get('a[href="mailto:hello@sprinthelm.com"]').should("exist");
   });
 
   it("roadmap page feedback CTA has correct mailto", () => {

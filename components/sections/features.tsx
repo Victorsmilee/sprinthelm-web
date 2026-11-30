@@ -9,7 +9,7 @@ const FEATURES = [
     icon: LayoutGrid,
     title: "Portfolio Simulator",
     headline: "With the team you have, what can you actually ship across every project?",
-    body: "Run every project against one shared pool of developers and see what fits. Then price the cost of forcing the slate in anyway, in dollars, defects, and attrition, before the deadline is signed. Turn “we need more people” into a case a CFO can approve, with math that traces to your own numbers.",
+    body: "Run every project against one shared pool of developers and see what fits. Then price the cost of forcing the slate in anyway, in euros, defects, and attrition, before the deadline is signed. Turn “we need more people” into a case a CFO can approve, with math that traces to your own numbers.",
     color: "#F59E0B",
     soon: false,
   },

@@ -205,8 +205,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you need a copy of data that exceeds your new plan&apos;s limits, email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 within 14 days of the downgrade taking effect and we will provide it in a machine-readable
                 format. Self-service export is not yet available in the application.
@@ -352,7 +352,7 @@ export default function TermsPage() {
               <p className="mt-3">
                 Our total liability for any claim arising out of or relating to these Terms or the Service shall
                 not exceed the greater of (a) the total fees you paid to us in the 12 months preceding the claim,
-                or (b) £100. For free tier users, the limit is £100.
+                or (b) €100. For free tier users, the limit is €100.
               </p>
               <p className="mt-3">
                 Nothing in these Terms excludes or limits liability for death or personal injury caused by
@@ -372,8 +372,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you would rather we did it for you, or you cannot sign in, email{" "}
-                <a href="mailto:privacy@sprinthelm.com" className="text-accent hover:underline">
-                  privacy@sprinthelm.com
+                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                  hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account. We action erasure requests within 30 days and usually far
                 sooner, and we confirm in writing once it is done.

@@ -230,7 +230,7 @@ export default function JiraIntegrationFaqPage() {
           <div className="prose prose-invert max-w-none space-y-10 text-text-secondary leading-relaxed">
             {FAQS.map((f) => (
               <section key={f.id} id={f.id} className="scroll-mt-24">
-                <h2 className="text-lg font-semibold text-text-primary mb-3">{f.q}</h2>
+                <h2 className="text-lg font-semibold text-text-primary mb-3">{f.q.replace(/&ldquo;|&rdquo;/g, '"')}</h2>
                 <div className="space-y-3">{f.a}</div>
               </section>
             ))}
@@ -242,7 +242,7 @@ export default function JiraIntegrationFaqPage() {
               Reach out and we&rsquo;ll help you get your Jira workspace connected.
             </p>
             <a
-              href="mailto:support@sprinthelm.com"
+              href="mailto:hello@sprinthelm.com"
               className="inline-block rounded-[8px] bg-accent px-5 py-2 text-sm font-semibold text-white hover:opacity-90 transition-opacity"
             >
               Contact support

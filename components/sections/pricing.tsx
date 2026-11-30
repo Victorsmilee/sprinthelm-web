@@ -64,6 +64,9 @@ const TIERS = [
       "Project Completion Forecaster",
       "PRD Template Generator",
       "PRD Upload & Ticket Extraction (20 / month)",
+      // Jira is Pro+ in TIER_GATE_MAP (jira_integration.pro = true); the FAQ,
+      // /docs and /help all say Pro+. Listing it only on Team under-sold Pro.
+      "Jira integration (backlog import)",
       "PDF + TXT export",
       // "benchmark label" dropped: no benchmarking exists in the product.
       "Sprint ROI Calculator",
@@ -83,12 +86,15 @@ const TIERS = [
       "Everything in Pro",
       "Portfolio Simulator (capacity + consequence across every project)",
       "AI Executive Summary (200 / month)",
-      "PRD Ticket Extraction (100 / month)",
+      // PRD_MONTHLY_CAP in app/api/sprint/extract-prd/route.ts is a FLAT 20 for
+      // every paid plan (PO decision 2026-07-03); only internal admin emails
+      // bypass it. This said 100, which Terms §4 turned into a contract term we
+      // could not meet. Corrected to the enforced number.
+      "PRD Ticket Extraction (20 / month)",
       "Board-ready PDF report",
-      // Phase 1 ships one-way backlog import — do NOT claim "bidirectional
-      // sync" until it exists (2026-07-05 audit M5; matches the in-app
-      // planCatalog copy fixed in sprinthelm-app PR #290).
-      "Jira integration (backlog import)",
+      // Jira moved to the Pro card (it is Pro+); Team inherits it via
+      // "Everything in Pro". Still one-way backlog import only, never claim
+      // bidirectional sync until it exists.
       "Priority email support",
     ],
     // Removed 2026-08-04 (launch truth pass) — purchasable copy with nothing
@@ -110,7 +116,10 @@ const TIERS = [
     popular: false,
     features: [
       "Everything in Team",
-      "Unlimited AI summaries + extractions",
+      // "Unlimited ... extractions" was false: extract-prd enforces a flat 20
+      // for every paid plan, Enterprise included. Only the AI summary quota is
+      // uncapped here; extraction inherits Team's published 20.
+      "Unlimited AI summaries",
       "Pressure Index webhook alerts",
       "Security questionnaires + signed DPA",
       "Dedicated support contact",
@@ -232,13 +241,20 @@ export function Pricing(): React.JSX.Element {
           ))}
         </Reveal>
 
-        <p className="text-center text-caption text-text-disabled mt-8">
-          Free is free forever, no card needed. Paid plans start with a 7-day trial: we take
-          your card, charge nothing until day 14, and cancel is one click. Email us at{" "}
-          <a href={CONTACT_SALES_HREF} className="underline hover:text-text-secondary transition-colors">
-            hello@sprinthelm.com
-          </a>
-        </p>
+        <div className="mx-auto max-w-2xl mt-10 p-5 rounded-xl border border-border-active bg-bg-surface text-center">
+          <p className="text-sm text-text-secondary leading-relaxed">
+            <span className="font-semibold text-text-primary">Free is free forever, no card needed.</span>{" "}
+            Paid plans start with a{" "}
+            <span className="font-semibold text-text-primary">7-day free trial</span>: we take your card
+            but charge nothing for the first 7 days, and cancel is one click.
+          </p>
+          <p className="text-sm text-text-secondary mt-2">
+            Questions?{" "}
+            <a href={CONTACT_SALES_HREF} className="text-accent font-medium underline hover:text-text-primary transition-colors">
+              hello@sprinthelm.com
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
