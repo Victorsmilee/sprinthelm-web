@@ -64,6 +64,9 @@ const TIERS = [
       "Project Completion Forecaster",
       "PRD Template Generator",
       "PRD Upload & Ticket Extraction (20 / month)",
+      // Jira is Pro+ in TIER_GATE_MAP (jira_integration.pro = true); the FAQ,
+      // /docs and /help all say Pro+. Listing it only on Team under-sold Pro.
+      "Jira integration (backlog import)",
       "PDF + TXT export",
       // "benchmark label" dropped: no benchmarking exists in the product.
       "Sprint ROI Calculator",
@@ -85,10 +88,9 @@ const TIERS = [
       "AI Executive Summary (200 / month)",
       "PRD Ticket Extraction (100 / month)",
       "Board-ready PDF report",
-      // Phase 1 ships one-way backlog import — do NOT claim "bidirectional
-      // sync" until it exists (2026-07-05 audit M5; matches the in-app
-      // planCatalog copy fixed in sprinthelm-app PR #290).
-      "Jira integration (backlog import)",
+      // Jira moved to the Pro card (it is Pro+); Team inherits it via
+      // "Everything in Pro". Still one-way backlog import only, never claim
+      // bidirectional sync until it exists.
       "Priority email support",
     ],
     // Removed 2026-08-04 (launch truth pass) — purchasable copy with nothing

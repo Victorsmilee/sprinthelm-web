@@ -23,7 +23,7 @@ const QUESTIONS = [
     icon: Scale,
     question: "“What breaks if leadership forces it in anyway?”",
     answer:
-      "Price the override before the deadline is signed: which projects slip, how far, and what it costs in dollars, defects, and attrition risk. Not a feeling. A number.",
+      "Price the override before the deadline is signed: which projects slip, how far, and what it costs in euros, defects, and attrition risk. Not a feeling. A number.",
   },
   {
     icon: UserPlus,

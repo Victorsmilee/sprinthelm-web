@@ -352,7 +352,7 @@ export default function TermsPage() {
               <p className="mt-3">
                 Our total liability for any claim arising out of or relating to these Terms or the Service shall
                 not exceed the greater of (a) the total fees you paid to us in the 12 months preceding the claim,
-                or (b) £100. For free tier users, the limit is £100.
+                or (b) €100. For free tier users, the limit is €100.
               </p>
               <p className="mt-3">
                 Nothing in these Terms excludes or limits liability for death or personal injury caused by

@@ -119,7 +119,7 @@ export default function OurStoryPage() {
               <span className="text-text-primary font-medium">The portfolio simulator</span> lifts that
               same engine one level up, across every project competing for one shared pool of
               developers, and adds the part nobody else has: it <em>prices the decision</em>. Force the
-              full slate in, and it shows the cost in dollars, in defects, and in the senior people who
+              full slate in, and it shows the cost in euros, in defects, and in the senior people who
               quietly start looking, before the deadline is ever signed.
             </p>
             <p>
