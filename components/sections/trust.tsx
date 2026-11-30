@@ -2,15 +2,15 @@
 
 import Reveal from "@/components/motion/Reveal";
 import { Lock, MapPin, FileCheck, Database } from "lucide-react";
+import { LinkedinIcon } from "@/components/ui/social-icons";
 
 /**
  * Trust section. Replaces the old anonymous "internal findings" testimonials,
  * which read as weak for an exec buyer. Three honest signals instead:
  *
- *  1. Founder credibility (a real quote from the founder, not yet named by
- *     choice) with a monogram avatar, NOT a stock or AI-generated face passed
- *     off as a real person, which would quietly break the exact trust it is
- *     meant to build.
+ *  1. Founder credibility: a real quote and photo from the named founder
+ *     (Victor Ibrahim), linking to his LinkedIn. A real person and a verifiable
+ *     profile, never a stock or AI-generated face passed off as real.
  *  2. Security/compliance the way a CTO reads it, and only claims we can
  *     stand behind (every line here traces to the DPA / Privacy Policy).
  *  3. The honest "not SOC 2 yet, and we say so" line, which on this site builds
@@ -47,15 +47,24 @@ export function Trust() {
             code.&rdquo;
           </blockquote>
           <div className="mt-6 flex items-center gap-3">
-            <div
-              aria-hidden="true"
-              className="w-10 h-10 rounded-full bg-accent/15 border border-accent/30 flex items-center justify-center text-accent font-semibold text-sm"
-            >
-              SH
-            </div>
+            <img
+              src="/victor-ibrahim.jpg"
+              alt="Victor Ibrahim, Founder of SprintHelm"
+              width={44}
+              height={44}
+              className="w-11 h-11 rounded-full object-cover border border-border-subtle"
+            />
             <div>
-              <p className="text-sm font-semibold text-text-primary">Founder, SprintHelm</p>
-              <p className="text-caption text-text-disabled">Named design partners coming soon</p>
+              <p className="text-sm font-semibold text-text-primary">Victor Ibrahim</p>
+              <a
+                href="https://www.linkedin.com/in/victoribrahimthecoach/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-caption text-text-disabled hover:text-text-secondary transition-colors"
+              >
+                Founder, SprintHelm
+                <LinkedinIcon size={12} />
+              </a>
             </div>
           </div>
         </Reveal>

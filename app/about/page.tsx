@@ -1,6 +1,19 @@
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, Zap } from "lucide-react";
+import { LinkedinIcon } from "@/components/ui/social-icons";
+
+const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/victoribrahimthecoach/";
+
+// Verified from the founder's own profile. Do not embellish.
+const EXPERTISE = [
+  "Product Management & Strategy",
+  "Business Analysis & Requirements",
+  "Agile Delivery & Transformation",
+  "Portfolio & Programme Management",
+  "Technology Consulting & Digital Innovation",
+  "AI-enabled Product Development",
+];
 
 export const metadata = {
   title: "About SprintHelm, Delivery Forecasting for Engineering Leaders",
@@ -80,6 +93,73 @@ export default function AboutPage() {
                 The result: leaders walk into the planning room with a delivery forecast they can stand
                 behind. No guesswork. No surprises.
               </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Founder */}
+        <section className="py-20 px-6 border-b border-border-subtle">
+          <div className="mx-auto max-w-content">
+            <h2 className="text-h2 font-bold text-text-primary mb-12">Meet the founder.</h2>
+            <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-10 items-start">
+              {/* Photo + identity */}
+              <div className="flex flex-col items-center md:items-start">
+                <img
+                  src="/victor-ibrahim.jpg"
+                  alt="Victor Ibrahim, Founder of SprintHelm"
+                  width={176}
+                  height={176}
+                  className="w-44 h-44 rounded-2xl object-cover border border-border-subtle"
+                />
+                <p className="mt-5 text-lg font-bold text-text-primary">Victor Ibrahim</p>
+                <p className="text-sm text-accent font-medium">Founder</p>
+                <p className="text-caption text-text-disabled mt-1 text-center md:text-left">
+                  Product Leader · Technology &amp; Innovation · Agile Delivery
+                </p>
+                <a
+                  href={FOUNDER_LINKEDIN}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
+                >
+                  <LinkedinIcon size={16} />
+                  Connect on LinkedIn
+                </a>
+              </div>
+
+              {/* Bio */}
+              <div className="space-y-5 text-text-secondary leading-relaxed">
+                <p>
+                  Victor Ibrahim is a product leader, entrepreneur and technology delivery professional
+                  with over 15 years of experience connecting business strategy, technology and execution
+                  to solve complex organisational challenges.
+                </p>
+                <p>
+                  His work spans product management, business analysis, project and programme delivery,
+                  Agile transformation and technology consulting across SaaS, financial services, iGaming,
+                  cloud security, education and healthcare technology. He is also a Scrum Certified Trainer
+                  and Authorized Training Partner, having trained and mentored more than 1,000 professionals
+                  in product management, business analysis and Agile practices.
+                </p>
+                <p>
+                  Building products and leading delivery gave him a first-hand view of a recurring problem:
+                  teams are asked to deliver more, but decision-makers rarely have the visibility to
+                  understand what their capacity can realistically support. SprintHelm exists to close that
+                  gap, applying AI, data and delivery intelligence to help product and engineering leaders
+                  weigh competing initiatives, model capacity constraints and make better portfolio and
+                  roadmap decisions.
+                </p>
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {EXPERTISE.map((e) => (
+                    <span
+                      key={e}
+                      className="text-caption text-text-secondary bg-bg-surface border border-border-subtle rounded-full px-3 py-1"
+                    >
+                      {e}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
