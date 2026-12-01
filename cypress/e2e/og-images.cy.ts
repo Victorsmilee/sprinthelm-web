@@ -30,13 +30,25 @@ const ROUTES = [
 describe("every page's Open Graph card renders", () => {
   for (const route of ROUTES) {
     const url = `${route === "/" ? "" : route}/opengraph-image`;
-    it(`${route} serves a PNG`, () => {
-      cy.request(url).then((res) => {
+    it(`${route} serves a real PNG`, () => {
+      // encoding: "binary" gives res.body as a latin1 string, so the bytes can
+      // be checked directly. Do NOT assert on content-length: next/og streams
+      // the response and sends no such header, which is how the first version
+      // of this test failed on all eight routes at once.
+      cy.request({ url, encoding: "binary" }).then((res) => {
         expect(res.status).to.eq(200);
         expect(res.headers["content-type"]).to.contain("image/png");
-        // A next/og failure can still return 200 with an error body, so check
-        // it is actually a substantial image rather than a stub.
-        expect(Number(res.headers["content-length"] ?? 0)).to.be.greaterThan(10000);
+
+        const body = res.body as string;
+
+        // The PNG magic number. A next/og failure can still answer 200 with an
+        // error body, and a content-type header is only a claim — these eight
+        // bytes are the thing that makes it actually an image.
+        expect(body.charCodeAt(0), "PNG signature byte 0").to.eq(0x89);
+        expect(body.slice(1, 4), "PNG signature").to.eq("PNG");
+
+        // And that it carries a rendered card rather than a near-empty canvas.
+        expect(body.length, "PNG byte length").to.be.greaterThan(10000);
       });
     });
   }
