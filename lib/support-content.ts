@@ -253,12 +253,13 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 
 <h2>What affects Enterprise pricing</h2>
 <ul>
-  <li>Number of named users who need an account</li>
-  <li>Number of users (engineers, PMs, stakeholders)</li>
-  <li>Required integrations (Jira, Linear, GitHub, Slack, Azure DevOps)</li>
-  <li>Compliance requirements (SOC 2, GDPR, data residency)</li>
-  <li>Support tier (standard SLA vs. dedicated CSM)</li>
+  <li>Number of named users who need an account (engineers, PMs, stakeholders)</li>
+  <li>Jira integration scope, including how many projects and boards you import</li>
+  <li>Whether you need Pressure Index webhook alerts routed into your own systems</li>
+  <li>Security review support: we complete questionnaires and sign a DPA</li>
+  <li>The response time and named contact you want written into the contract</li>
 </ul>
+<p>Three things that used to be listed here cannot be priced because they do not exist: integrations other than Jira (Linear, GitHub, Azure DevOps and a Slack app are all unbuilt — see the <a href="/roadmap">roadmap</a>), SOC 2 certification (we are not certified, and say so on our <a href="/security">Trust Centre</a>), and a choice of data residency (everything runs in the EU, with no alternative region offered).</p>
 
 <h2>Getting a quote</h2>
 <p>Email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> with:</p>

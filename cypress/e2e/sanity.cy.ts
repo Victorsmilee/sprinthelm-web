@@ -189,7 +189,10 @@ describe("Sanity — company pages", () => {
     // page has never made in this form — a test demanding a promise the
     // business had not given.
     cy.contains("Best effort").should("exist");
-    cy.contains("24 hours").should("exist");
+    // Pro moved from "Priority email / 24 hours" to "Email / 48 to 72 hours"
+    // on 2026-12-01: the old row gave Pro the same channel as Team and a
+    // better number, so Team's support line was not an upgrade.
+    cy.contains("48 to 72 hours").should("exist");
     cy.contains("1 business day").should("exist");
   });
 });
