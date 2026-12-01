@@ -11,7 +11,10 @@ const ROUTES: Route[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/ourstory", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
+  // "weekly" was a promise to crawlers that the dates on the page disproved:
+  // the newest post had been nine months old. Monthly matches how this is
+  // actually written.
+  { path: "/blog", priority: 0.8, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact/enterprise", priority: 0.6, changeFrequency: "yearly" },
