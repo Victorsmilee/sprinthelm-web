@@ -15,7 +15,10 @@ const PRODUCT_LINKS = [
   // Epic Forecasting ships (see nav.tsx). Team Benchmarking does not (G6-03).
   { label: "Epic Forecasting",       href: "/#features" },
   { label: "Team Benchmarking",      href: "/#features", soon: true },
-  { label: "See it on sample data",  href: "/#demo" },
+  // Was "/#demo", the homepage section, because the /demo route did not exist
+  // on main yet and a footer link 404ing on every page is worse than a shallow
+  // one. It shipped in #84, so this is now the real page.
+  { label: "See it on sample data",  href: "/demo" },
   { label: "Pricing",                href: "/#pricing" },
   { label: "Roadmap",                href: "/roadmap" },
 ];

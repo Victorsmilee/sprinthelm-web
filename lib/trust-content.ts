@@ -102,9 +102,25 @@ export const CONTROL_DOMAINS: ControlDomain[] = [
     summary: "Your backlog is your roadmap. We hold as little of it as possible, in the EU, and never train on it.",
     controls: [
       {
-        claim: "All customer data is stored and processed in the EU",
+        // Split from a single "stored and processed in the EU" claim on
+        // 2026-12-01. Storage is verifiable; processing is not, in one place.
+        // The simulation engine runs on Railway and every forecast, what-if,
+        // AI summary and PRD extraction is sent there to be computed, so the
+        // backlog is processed off Supabase. Railway's region is not recorded
+        // anywhere in the codebase, which makes the combined claim one we
+        // cannot currently evidence. Stating the storage claim precisely, and
+        // the processing path honestly, is accurate whichever region Railway
+        // turns out to be in. If it is confirmed EU, these two rows can be
+        // recombined into the original claim.
+        claim: "All stored customer data is held in the EU",
         status: "in-place",
         evidence: "Supabase EU West Europe region",
+      },
+      {
+        claim:
+          "Running a forecast sends the backlog to our simulation engine, which computes it and keeps no copy. That engine is hosted separately from the database, and where its host sits outside the EEA the transfer is covered by Standard Contractual Clauses",
+        status: "in-place",
+        evidence: "Engine host listed as a sub-processor in the DPA and the Privacy Policy",
       },
       {
         claim:

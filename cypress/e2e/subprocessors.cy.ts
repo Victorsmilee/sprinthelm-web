@@ -105,3 +105,23 @@ describe("legal documents carry a version that moves with material change", () =
     cy.contains("Last updated: December 2026").should("exist");
   });
 });
+
+describe("the EU data claim is precise about storage versus processing", () => {
+  beforeEach(() => cy.visit("/security"));
+
+  it("claims EU for STORED data, which is the part we can evidence", () => {
+    cy.contains("All stored customer data is held in the EU").should("exist");
+  });
+
+  it("no longer claims all customer data is PROCESSED in the EU", () => {
+    // Running a forecast sends the backlog to the simulation engine, which is
+    // hosted separately from the database. Until that host's region is on
+    // record, "stored and processed in the EU" is a claim we cannot evidence.
+    cy.get("body").should("not.contain.text", "stored and processed in the EU");
+  });
+
+  it("says plainly that a forecast leaves the database host", () => {
+    cy.contains("sends the backlog to our simulation engine").should("exist");
+    cy.contains("Standard Contractual Clauses").should("exist");
+  });
+});
