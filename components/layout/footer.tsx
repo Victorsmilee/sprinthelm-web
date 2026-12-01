@@ -2,6 +2,12 @@ import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/social-ic
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
 
 const PRODUCT_LINKS = [
+  // The Portfolio Simulator leads this column because it is the Team-tier
+  // flagship and the thing this site argues hardest for, yet it was the one
+  // product surface missing from the footer entirely: five smaller features
+  // were listed and the headline one was not. It gets its own anchor rather
+  // than pointing at /#features, because it has a section of its own.
+  { label: "Portfolio Simulator",    href: "/#portfolio" },
   { label: "Backlog Scoring",        href: "/#features" },
   { label: "Monte Carlo Simulation", href: "/#features" },
   { label: "Pressure Index",         href: "/#features" },
@@ -9,6 +15,7 @@ const PRODUCT_LINKS = [
   // Epic Forecasting ships (see nav.tsx). Team Benchmarking does not (G6-03).
   { label: "Epic Forecasting",       href: "/#features" },
   { label: "Team Benchmarking",      href: "/#features", soon: true },
+  { label: "See it on sample data",  href: "/#demo" },
   { label: "Pricing",                href: "/#pricing" },
   { label: "Roadmap",                href: "/roadmap" },
 ];

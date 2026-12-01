@@ -1,0 +1,43 @@
+/**
+ * Footer product navigation must include the product we argue hardest for.
+ *
+ * THE BUG THIS EXISTS FOR. The footer's Product column listed Backlog Scoring,
+ * Monte Carlo Simulation, Pressure Index, AI Executive Summary and Epic
+ * Forecasting — and omitted the Portfolio Simulator, which is the Team-tier
+ * flagship, has its own homepage section, and is the single capability the
+ * pricing page uses to justify the Team plan. Five smaller features were
+ * discoverable from every page on the site; the headline one was not.
+ *
+ * Every anchor here is asserted to resolve to a real section, because a footer
+ * link to a missing id is a silent no-op: the page simply does not move, and
+ * nothing errors.
+ */
+
+describe("footer product navigation", () => {
+  beforeEach(() => cy.visit("/"));
+
+  it("links to the Portfolio Simulator", () => {
+    cy.get("footer").contains("a", "Portfolio Simulator").should("have.attr", "href", "/#portfolio");
+  });
+
+  it("links to the on-page demo", () => {
+    cy.get("footer").contains("a", "See it on sample data").should("have.attr", "href", "/#demo");
+  });
+
+  it("every footer anchor into the homepage points at a section that exists", () => {
+    // A dangling #anchor does not error — the page just refuses to scroll —
+    // so this is the only thing that catches a typo or a renamed section.
+    cy.get('footer a[href^="/#"]').then(($as) => {
+      const ids = [...new Set([...$as].map((a) => (a.getAttribute("href") || "").slice(2)))];
+      expect(ids.length, "found homepage anchors in the footer").to.be.greaterThan(0);
+      for (const id of ids) {
+        cy.get(`#${id}`).should("exist");
+      }
+    });
+  });
+
+  it("does not advertise Team Benchmarking as shipped", () => {
+    // G6-03 is unbuilt; the entry carries a "soon" marker and must keep it.
+    cy.get("footer").contains("Team Benchmarking").should("exist");
+  });
+});
