@@ -456,29 +456,27 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
   },
   {
     section: "Integrations",
-    label: "Slack notifications (Team+)",
+    label: "Pressure Index webhook alerts (Enterprise)",
     content: `
-<p>SprintHelm can send Pressure Index alerts and sprint summary notifications to a Slack channel. Available on Team and Enterprise plans.</p>
+<p>SprintHelm can POST a Pressure Index alert to an HTTPS endpoint you own when a simulation finishes. Available on the Enterprise plan.</p>
+<p>This is a plain outgoing webhook, not a Slack app. There is no SprintHelm Slack workspace install, no channel picker and no OAuth. You paste a URL and we POST JSON to it, so any receiver that accepts a webhook works: a Slack incoming webhook, a Microsoft Teams connector, Zapier, or your own service.</p>
 
 <h2>Setup</h2>
 <ol>
-  <li>Go to <strong>Settings → Integrations → Slack</strong></li>
-  <li>Click <strong>Add to Slack</strong> and select the workspace and channel</li>
-  <li>Choose which notifications to enable</li>
+  <li>Open the planner and find the <strong>Webhook alerts</strong> panel</li>
+  <li>Paste your HTTPS webhook URL and click <strong>Save</strong></li>
+  <li>Run a simulation. The alert fires as part of that run</li>
 </ol>
+<p>The URL is held for the current browser session only. It is not stored on your account, so it does not survive a new browser session and is not shared between devices or teammates.</p>
 
-<h2>Available notifications</h2>
-<ul>
-  <li><strong>Pressure Index change:</strong> Notifies the channel when a sprint's Pressure Index transitions from green → yellow or yellow → red</li>
-  <li><strong>Sprint simulation complete:</strong> Posts a summary when a new simulation is run, including completion probability and the top 3 at-risk tickets</li>
-  <li><strong>Weekly digest:</strong> A Monday morning summary of all active sprints and their current Pressure Index states</li>
-</ul>
+<h2>What we send</h2>
+<p>One POST, with a JSON body carrying the sprint identifier, team name, Pressure Index value and colour band, and the completion probability. The sprint identifier is stable per simulation run, so a receiver can use it to discard a duplicate if a relay delivers the same alert twice.</p>
 
-<h2>Notification format</h2>
-<p>Notifications include a link back to the relevant sprint in SprintHelm. Team members without a SprintHelm account can view shared simulation results via a read-only link.</p>
+<h2>What we do not send</h2>
+<p>There is no signature header, no verification handshake and no retry schedule. A delivery that fails is not retried, and the planner reports the failure to you rather than queueing it. Treat the webhook as best-effort notification, not as an audit trail or an event stream.</p>
 
-<h2>Channel permissions</h2>
-<p>SprintHelm requires <code>chat:write</code> and <code>channels:read</code> Slack permissions. It does not read message history or have access to any other channels than the one you specify during setup.</p>
+<h2>URL restrictions</h2>
+<p>The URL must use HTTPS. Localhost and private network addresses are rejected, both in the browser and again on the server, so the webhook cannot be pointed at internal infrastructure.</p>
     `,
   },
   {
@@ -514,261 +512,6 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 
 <h2>Accessing the export</h2>
 <p>After running a simulation, click <strong>Export → CSV</strong> in the results panel. The file downloads immediately — no server-side processing required. The export is available on all plans.</p>
-    `,
-  },
-  {
-    section: "Integrations",
-    label: "Shareable simulation links",
-    content: `
-<p>Every simulation run in SprintHelm can be shared as a read-only link. Recipients don't need a SprintHelm account to view the results.</p>
-
-<h2>Generating a share link</h2>
-<p>After running a simulation, click <strong>Share</strong> in the results panel. SprintHelm generates a unique URL that captures the current state of your simulation — team configuration, backlog, and all results. The link is valid for 30 days.</p>
-
-<h2>What recipients can see</h2>
-<ul>
-  <li>Completion probability and Pressure Index</li>
-  <li>Expected delivery dates (P50 and P90)</li>
-  <li>Prioritised ticket list with effort estimates</li>
-  <li>Simulation run metadata (date, sprint length)</li>
-</ul>
-<p>Recipients cannot see: original impact scores, scoring weight configuration, account information, or any other sprints in your workspace.</p>
-
-<h2>Use cases</h2>
-<ul>
-  <li>Sharing sprint forecasts with stakeholders who don't have SprintHelm accounts</li>
-  <li>Including in sprint planning documents or Confluence pages</li>
-  <li>Sending to a manager or executive for async review before a planning meeting</li>
-</ul>
-
-<h2>Link expiry and access control</h2>
-<p>Share links expire after 30 days. There is no way to password-protect a share link — treat it as a semi-public URL. If you share a link and later want to revoke access, you can invalidate it from <strong>Settings → Shared Links</strong>.</p>
-    `,
-  },
-  // API reference
-  {
-    section: "API reference",
-    label: "Authentication",
-    content: `
-<p>The SprintHelm API uses API key authentication. API access is available on Enterprise plans only.</p>
-
-<h2>Obtaining an API key</h2>
-<p>Go to <strong>Settings → API → Generate API Key</strong>. Each key is scoped to a single workspace. You can generate up to 5 keys per workspace and revoke them individually.</p>
-
-<h2>Using your API key</h2>
-<p>Include your API key in the <code>Authorization</code> header of every request:</p>
-<pre>Authorization: Bearer sh_live_xxxxxxxxxxxxxxxxxxxx</pre>
-<p>API keys beginning with <code>sh_live_</code> are production keys. Use <code>sh_test_</code> keys for development and testing — they run simulations against synthetic data and do not count against your usage quota.</p>
-
-<h2>Rate limits</h2>
-<table>
-  <thead>
-    <tr><th>Endpoint</th><th>Rate limit</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>POST /api/v1/sprints/plan</td><td>60 requests / minute</td></tr>
-    <tr><td>POST /api/v1/sprints/whatif</td><td>60 requests / minute</td></tr>
-    <tr><td>GET /api/v1/sprints/history</td><td>120 requests / minute</td></tr>
-    <tr><td>Webhook delivery</td><td>No limit (outbound)</td></tr>
-  </tbody>
-</table>
-<p>Rate limit headers are included in every response: <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>.</p>
-
-<h2>Error responses</h2>
-<p>All errors return a JSON body with an <code>error</code> field and an HTTP status code:</p>
-<pre>{ "error": "Invalid API key", "code": "AUTH_INVALID_KEY" }</pre>
-<p>Common error codes: <code>AUTH_INVALID_KEY</code>, <code>AUTH_EXPIRED_KEY</code>, <code>RATE_LIMIT_EXCEEDED</code>, <code>VALIDATION_ERROR</code>, <code>PLAN_NOT_FOUND</code>.</p>
-    `,
-  },
-  {
-    section: "API reference",
-    label: "POST /api/v1/sprints/plan",
-    content: `
-<p>Run a Monte Carlo sprint simulation and return the results.</p>
-
-<h2>Request</h2>
-<pre>POST https://api.sprinthelm.com/v1/sprints/plan
-Authorization: Bearer sh_live_xxxx
-Content-Type: application/json</pre>
-
-<h2>Request body</h2>
-<pre>{
-  "team": {
-    "name": "Core Squad",
-    "members": 6,
-    "pts_per_dev": 10
-  },
-  "sprint_length_weeks": 2,
-  "tickets": [
-    {
-      "id": "PROJ-101",
-      "title": "Redesign checkout flow",
-      "effort_points": 8,
-      "revenue_impact": 4,
-      "incident_risk_if_ignored": 2,
-      "tech_debt_severity": 2,
-      "cx_impact": 5,
-      "strategic_alignment": 4,
-      "deadline_sensitivity": 3
-    }
-  ]
-}</pre>
-
-<h2>Response</h2>
-<pre>{
-  "simulation_id": "sim_abc123",
-  "completion_probability": 0.72,
-  "pressure_index": "yellow",
-  "p50_date": "2026-04-28",
-  "p90_date": "2026-05-03",
-  "expected_tickets_completed": 7.4,
-  "tickets": [
-    {
-      "id": "PROJ-101",
-      "priority_rank": 1,
-      "weighted_score": 84.2,
-      "adjusted_effort": 9.6,
-      "estimation_risk": "medium"
-    }
-  ]
-}</pre>
-
-<h2>Response fields</h2>
-<table>
-  <thead>
-    <tr><th>Field</th><th>Type</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>simulation_id</td><td>string</td><td>Unique ID for this simulation run</td></tr>
-    <tr><td>completion_probability</td><td>float (0–1)</td><td>Fraction of simulation runs completing all tickets</td></tr>
-    <tr><td>pressure_index</td><td>"green" | "yellow" | "red"</td><td>Sprint health signal</td></tr>
-    <tr><td>p50_date</td><td>ISO date</td><td>50th percentile completion date</td></tr>
-    <tr><td>p90_date</td><td>ISO date</td><td>90th percentile completion date</td></tr>
-  </tbody>
-</table>
-    `,
-  },
-  {
-    section: "API reference",
-    label: "POST /api/v1/sprints/whatif",
-    content: `
-<p>Model a modified sprint scenario and compare it to a base scenario. Returns the delta between two simulation runs.</p>
-
-<h2>Request</h2>
-<pre>POST https://api.sprinthelm.com/v1/sprints/whatif
-Authorization: Bearer sh_live_xxxx
-Content-Type: application/json</pre>
-
-<h2>Request body</h2>
-<pre>{
-  "base_simulation_id": "sim_abc123",
-  "modifications": {
-    "team": {
-      "members": 5
-    },
-    "add_tickets": [...],
-    "remove_ticket_ids": ["PROJ-103"]
-  }
-}</pre>
-<p>You can modify team composition, add tickets, or remove tickets from the base simulation. Any combination of modifications is supported.</p>
-
-<h2>Response</h2>
-<pre>{
-  "base": {
-    "completion_probability": 0.72,
-    "pressure_index": "yellow",
-    "p50_date": "2026-04-28"
-  },
-  "modified": {
-    "completion_probability": 0.61,
-    "pressure_index": "red",
-    "p50_date": "2026-05-02"
-  },
-  "delta": {
-    "completion_probability": -0.11,
-    "p50_days": 4
-  }
-}</pre>
-    `,
-  },
-  {
-    section: "API reference",
-    label: "GET /api/v1/sprints/history",
-    content: `
-<p>Retrieve the history of sprint simulations run in a workspace.</p>
-
-<h2>Request</h2>
-<pre>GET https://api.sprinthelm.com/v1/sprints/history?limit=20&offset=0
-Authorization: Bearer sh_live_xxxx</pre>
-
-<h2>Query parameters</h2>
-<table>
-  <thead>
-    <tr><th>Parameter</th><th>Type</th><th>Default</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>limit</td><td>integer</td><td>20</td><td>Number of results to return (max 100)</td></tr>
-    <tr><td>offset</td><td>integer</td><td>0</td><td>Pagination offset</td></tr>
-    <tr><td>from_date</td><td>ISO date</td><td>—</td><td>Filter simulations from this date onwards</td></tr>
-    <tr><td>to_date</td><td>ISO date</td><td>—</td><td>Filter simulations up to this date</td></tr>
-  </tbody>
-</table>
-
-<h2>Response</h2>
-<pre>{
-  "total": 47,
-  "simulations": [
-    {
-      "simulation_id": "sim_abc123",
-      "created_at": "2026-04-14T10:30:00Z",
-      "team_name": "Core Squad",
-      "completion_probability": 0.72,
-      "pressure_index": "yellow",
-      "ticket_count": 8
-    }
-  ]
-}</pre>
-    `,
-  },
-  {
-    section: "API reference",
-    label: "Webhook events",
-    content: `
-<p>SprintHelm can send webhook notifications to your endpoint when sprint events occur. Webhooks are available on Enterprise plans.</p>
-
-<h2>Setup</h2>
-<p>Go to <strong>Settings → API → Webhooks → Add endpoint</strong>. Provide a URL and select the events to subscribe to. SprintHelm will send a verification request to the endpoint — respond with the challenge token to confirm ownership.</p>
-
-<h2>Available events</h2>
-<table>
-  <thead>
-    <tr><th>Event</th><th>Description</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>simulation.completed</td><td>A new simulation run has completed</td></tr>
-    <tr><td>pressure_index.changed</td><td>A sprint's Pressure Index state has changed</td></tr>
-    <tr><td>sprint.exported</td><td>A simulation result has been exported</td></tr>
-    <tr><td>team.updated</td><td>A team configuration has been saved</td></tr>
-  </tbody>
-</table>
-
-<h2>Webhook payload</h2>
-<pre>{
-  "event": "simulation.completed",
-  "workspace_id": "ws_xxx",
-  "timestamp": "2026-04-14T10:30:00Z",
-  "data": {
-    "simulation_id": "sim_abc123",
-    "completion_probability": 0.72,
-    "pressure_index": "yellow"
-  }
-}</pre>
-
-<h2>Verification</h2>
-<p>Each webhook delivery includes a <code>X-SprintHelm-Signature</code> header containing an HMAC-SHA256 signature of the payload, signed with your webhook secret. Verify this signature before processing the payload.</p>
-
-<h2>Retry policy</h2>
-<p>If your endpoint returns a non-2xx status code, SprintHelm will retry delivery up to 5 times with exponential backoff (10s, 30s, 2m, 10m, 30m). After 5 failures, the delivery is marked as failed and will not be retried.</p>
     `,
   },
 ];

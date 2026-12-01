@@ -218,13 +218,16 @@ describe("Sanity — legal and security pages", () => {
     cy.contains("Sub-processors").should("exist");
   });
 
-  it("/docs has four documentation sections", () => {
+  it("/docs has three documentation sections", () => {
     cy.visit("/docs");
     cy.contains("Documentation").should("exist");
     cy.contains("Getting started").should("exist");
     cy.contains("Features").should("exist");
     cy.contains("Integrations").should("exist");
-    cy.contains("API reference").should("exist");
+    // No "API reference" section: there is no public SprintHelm API. The
+    // section documented a complete one (keys, endpoints, signed webhooks)
+    // and none of it shipped, so it was removed.
+    cy.contains("API reference").should("not.exist");
   });
 
   it("/dpa has DPA sections", () => {
