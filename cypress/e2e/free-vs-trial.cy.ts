@@ -21,6 +21,8 @@
  * their COMBINATION that misleads.
  */
 
+import { sitemapPaths } from "../support/routes";
+
 /** Paid trials. app/signup/page.tsx resolves anything else to the Free plan. */
 const PAID = /[?&]plan=(pro|team)\b/;
 
@@ -41,30 +43,57 @@ function ctas(): Cypress.Chainable<Cta[]> {
 }
 
 describe("no CTA promises free and delivers a card form", () => {
-  for (const route of ["/", "/demo", "/about", "/docs", "/support"]) {
-    it(`${route} — every signup CTA whose label says "free" goes to the Free plan`, () => {
+  /*
+   * Every public page, read from /sitemap.xml at run time rather than from a
+   * list kept here. The first version of this spec named five routes, which
+   * made it the thing it was written to prevent: coverage that stops growing.
+   * A new page with a mislabelled CTA would have passed because the array did
+   * not mention it. Any public page must be in the sitemap anyway or search
+   * engines never see it, so the list is maintained for a reason nobody
+   * forgets.
+   */
+  it("every signup CTA whose label says \"free\" goes to the Free plan", () => {
+    const offenders: Array<Cta & { route: string }> = [];
+    let seen = 0;
+
+    sitemapPaths().each((route: string) => {
       cy.visit(route);
       ctas().then((list) => {
-        expect(list.length, `${route} should have at least one signup CTA`).to.be.greaterThan(0);
-        const bad = list.filter((c) => SAYS_FREE.test(c.text) && PAID.test(c.href));
-        expect(
-          bad,
-          `these say "free" but start a card-required trial: ${JSON.stringify(bad)}`,
-        ).to.deep.equal([]);
+        seen += list.length;
+        list
+          .filter((c) => SAYS_FREE.test(c.text) && PAID.test(c.href))
+          .forEach((c) => offenders.push({ ...c, route }));
       });
     });
 
-    it(`${route} — no paid-trial CTA uses the word "free" in its label`, () => {
+    cy.then(() => {
+      expect(seen, "found signup CTAs across the site").to.be.greaterThan(0);
+      expect(
+        offenders,
+        'these say "free" but start a card-required trial: ' + JSON.stringify(offenders),
+      ).to.deep.equal([]);
+    });
+  });
+
+  it("no paid-trial CTA uses the word \"free\" in its label", () => {
+    const offenders: Array<Cta & { route: string }> = [];
+
+    sitemapPaths().each((route: string) => {
       cy.visit(route);
       ctas().then((list) => {
-        const bad = list.filter((c) => PAID.test(c.href) && /\bfree\b/i.test(c.text));
-        expect(
-          bad,
-          `paid-trial buttons must name the plan, not say "free": ${JSON.stringify(bad)}`,
-        ).to.deep.equal([]);
+        list
+          .filter((c) => PAID.test(c.href) && /\bfree\b/i.test(c.text))
+          .forEach((c) => offenders.push({ ...c, route }));
       });
     });
-  }
+
+    cy.then(() => {
+      expect(
+        offenders,
+        "paid-trial buttons must name the plan, not say \"free\": " + JSON.stringify(offenders),
+      ).to.deep.equal([]);
+    });
+  });
 });
 
 describe("the Team-only Portfolio is not sold through a Free CTA", () => {
