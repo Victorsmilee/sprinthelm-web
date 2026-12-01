@@ -21,6 +21,9 @@ const ROUTES: Route[] = [
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/roadmap", priority: 0.7, changeFrequency: "weekly" },
   { path: "/security", priority: 0.6, changeFrequency: "monthly" },
+  // Was missing: the page returned 200 and was linked from /security, so it
+  // was public but unindexed, and invisible to every spec that walks this list.
+  { path: "/security/controls", priority: 0.5, changeFrequency: "monthly" },
   { path: "/signup", priority: 0.9, changeFrequency: "monthly" },
   { path: "/support", priority: 0.6, changeFrequency: "monthly" },
   { path: "/survey", priority: 0.4, changeFrequency: "monthly" },

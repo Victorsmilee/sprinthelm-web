@@ -106,22 +106,46 @@ describe("legal documents carry a version that moves with material change", () =
   });
 });
 
-describe("the EU data claim is precise about storage versus processing", () => {
+describe("the EU data claim names where processing happens", () => {
   beforeEach(() => cy.visit("/security"));
 
-  it("claims EU for STORED data, which is the part we can evidence", () => {
-    cy.contains("All stored customer data is held in the EU").should("exist");
+  it("claims the EU for stored AND processed data", () => {
+    // This spec asserted the opposite between 09:00 and 11:00 on 2026-12-01,
+    // while the engine's region was unknown: it required the combined claim to
+    // be ABSENT. Railway was then confirmed EU West (Amsterdam), single
+    // replica, so the claim is evidenced and the assertion is inverted back on
+    // purpose rather than quietly dropped.
+    cy.contains("All customer data is stored and processed in the EU").should("exist");
   });
 
-  it("no longer claims all customer data is PROCESSED in the EU", () => {
-    // Running a forecast sends the backlog to the simulation engine, which is
-    // hosted separately from the database. Until that host's region is on
-    // record, "stored and processed in the EU" is a claim we cannot evidence.
-    cy.get("body").should("not.contain.text", "stored and processed in the EU");
+  it("names the engine in the claim, not only in the internal evidence field", () => {
+    // /security renders control.claim and nothing else. An earlier version of
+    // this test asserted on the evidence string and would have failed in CI,
+    // because no visitor ever sees it.
+    cy.contains("in transit through the simulation engine").should("exist");
   });
 
-  it("says plainly that a forecast leaves the database host", () => {
-    cy.contains("sends the backlog to our simulation engine").should("exist");
-    cy.contains("Standard Contractual Clauses").should("exist");
+  it("lists every sub-processor the DPA and Privacy Policy list", () => {
+    // This table is what a security reviewer reads. It listed six while the two
+    // legal documents listed eleven.
+    for (const name of [
+      "Supabase",
+      "Railway",
+      "Vercel",
+      "Upstash",
+      "Sentry",
+      "Stripe",
+      "Anthropic",
+      "Resend",
+      "Formspree",
+      "Google",
+      "Atlassian",
+    ]) {
+      cy.contains(name).should("exist");
+    }
+  });
+
+  it("gives Railway its confirmed region", () => {
+    cy.contains("EU (West, Amsterdam)").should("exist");
   });
 });
