@@ -9,13 +9,20 @@ import { Footer } from "@/components/layout/footer";
 
 const APP_URL = "https://app.sprinthelm.com";
 
+// This page is headed "Free forever", so every line here must be unlocked on
+// Free in TIER_GATE_MAP. Two were not: monte_carlo_full is free:false and
+// ai_executive_summary is free:false (cap 0). A signup page that lists the
+// features you are about to be refused is the worst place to overpromise.
 const PERKS = [
   "Backlog scoring across 6 weighted factors",
-  "Monte Carlo simulation, probability, not guesswork",
-  "Pressure Index, spot burnout risk before it hits",
-  "AI executive summary in plain English",
+  "Complexity risk badges on every ticket",
+  "Pressure Index as a colour band, so you see the squeeze coming",
+  "ROI Calculator: sprint value, team cost, net profit or loss",
   "No payment card. No Jira connection required.",
 ];
+
+/** Named so the page can say what Free does not include, rather than imply it does. */
+const PRO_ONLY = "Full Monte Carlo simulation, AI executive summaries, Jira import and PRD extraction are on Pro.";
 
 export default function SignupPage() {
   const [email, setEmail] = useState("");
@@ -60,6 +67,9 @@ export default function SignupPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm text-text-disabled leading-relaxed">
+                {PRO_ONLY}
+              </p>
             </motion.div>
 
             {/* Right, email form */}

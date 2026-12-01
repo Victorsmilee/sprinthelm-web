@@ -40,7 +40,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <ul>
   <li><strong>"Missing required column: effort_points"</strong> — Check that your CSV header row uses exactly <code>effort_points</code> (underscore, not space)</li>
   <li><strong>"Score out of range"</strong> — All impact scores must be integers between 1 and 5</li>
-  <li><strong>"Too many tickets"</strong> — Free plan is limited to 15 tickets. Upgrade to Pro for up to 200 tickets.</li>
+  <li><strong>"Too many tickets"</strong> — Free plan is limited to 15 tickets. Upgrade to Pro for up to 500 tickets.</li>
 </ul>
     `,
   },
@@ -69,7 +69,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>In addition to priority rank, SprintHelm also shows value density: priority score ÷ effort points. This identifies the tickets that deliver the most impact for the least effort — the ideal candidates for a sprint where capacity is constrained.</p>
 
 <h2>Why my high-priority ticket is ranked lower than expected</h2>
-<p>Check the other dimensions. A ticket might score 5/5 on revenue impact but 1/5 on all other dimensions, resulting in a moderate overall score. This is by design — a ticket that only scores high on one dimension is less universally important than one that scores consistently across multiple dimensions. If you believe a dimension is being underweighted for your team's context, Enterprise plan users can customise scoring weights.</p>
+<p>Check the other dimensions. A ticket might score 5/5 on revenue impact but 1/5 on all other dimensions, resulting in a moderate overall score. This is by design — a ticket that only scores high on one dimension is less universally important than one that scores consistently across multiple dimensions. If you believe a dimension is being underweighted for your team's context, you can customise the scoring weights on any plan, including Free.</p>
     `,
   },
   {
@@ -253,7 +253,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 
 <h2>What affects Enterprise pricing</h2>
 <ul>
-  <li>Number of active team workspaces</li>
+  <li>Number of named users who need an account</li>
   <li>Number of users (engineers, PMs, stakeholders)</li>
   <li>Required integrations (Jira, Linear, GitHub, Slack, Azure DevOps)</li>
   <li>Compliance requirements (SOC 2, GDPR, data residency)</li>

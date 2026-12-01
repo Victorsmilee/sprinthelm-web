@@ -99,7 +99,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <h2>Import limits</h2>
 <ul>
   <li>Free plan: maximum 15 tickets per sprint</li>
-  <li>Pro plan: maximum 200 tickets per sprint</li>
+  <li>Pro plan and above: maximum 500 tickets per sprint</li>
   <li>File size limit: 5 MB</li>
 </ul>
 
@@ -241,7 +241,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <p>Each impact score (1–5) is multiplied by its weight and summed to produce a weighted score. The priority rank orders tickets from highest to lowest weighted score. Effort points are factored in separately — SprintHelm surfaces both "highest priority" and "highest priority per effort point" (value density) views.</p>
 
 <h2>Customising weights</h2>
-<p>Enterprise plan users can adjust scoring weights to match their team's priorities. A team focused primarily on reliability will increase the weight of Incident Risk. A growth-stage startup may weight Revenue Impact and Strategic Alignment more heavily. Weight changes apply to the entire backlog and are saved per team workspace.</p>
+<p>Every plan can adjust scoring weights to match its own priorities — this is not an Enterprise feature. A team focused primarily on reliability will increase the weight of Incident Risk. A growth-stage startup may weight Revenue Impact and Strategic Alignment more heavily. Weight changes apply to the entire backlog and are saved against your team.</p>
 
 <h2>Score interpretation guide</h2>
 <ul>
@@ -511,7 +511,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 </table>
 
 <h2>Accessing the export</h2>
-<p>After running a simulation, click <strong>Export → CSV</strong> in the results panel. The file downloads immediately — no server-side processing required. The export is available on all plans.</p>
+<p>After running a simulation, click <strong>Export → CSV</strong> in the results panel. The file downloads immediately — no server-side processing required. CSV export is available on <strong>Pro and above</strong>; on Free the export tab shows an upgrade prompt instead.</p>
     `,
   },
 ];
