@@ -75,7 +75,8 @@ describe("Sanity — homepage content", () => {
   it("the hero offers a free start and a demo", () => {
     cy.get("#hero").within(() => {
       cy.get('a[href*="/signup"]').should("exist");
-      cy.get('a[href*="source=website"]').should("exist");
+      // The demo now lives on the marketing site (/demo), not the gated app.
+      cy.get('a[href="/demo"]').should("exist");
     });
   });
 
