@@ -24,13 +24,13 @@ export function Cta() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="xl" asChild>
-              <a href="https://app.sprinthelm.com/signup?plan=free" className="flex items-center gap-2">
+              <a href="https://app.sprinthelm.com/signup?plan=free" data-track="signup_started" data-track-location="footer_cta" className="flex items-center gap-2">
                 Run your first forecast, free
                 <ArrowRight size={18} />
               </a>
             </Button>
             <Button size="xl" variant="ghost" asChild>
-              <a href="https://app.sprinthelm.com/portfolio?source=website" target="_blank" rel="noopener noreferrer">See a live portfolio in 60s</a>
+              <a href="https://app.sprinthelm.com/portfolio?source=website" data-track="portfolio_demo_view" data-track-location="footer_cta" target="_blank" rel="noopener noreferrer">See a live portfolio in 60s</a>
             </Button>
           </div>
           <p className="text-caption text-text-disabled mt-6">

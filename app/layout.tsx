@@ -6,6 +6,7 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 import { SITE_URL } from "@/lib/site";
+import { SiteAnalytics } from "@/components/analytics/SiteAnalytics";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -77,6 +78,7 @@ export default function RootLayout({
         {/* Site-wide structured data: who we are (Organization) and the site
             itself (WebSite). Product + FAQ schema live on the homepage. */}
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <SiteAnalytics />
         <ScrollProgress />
         <SmoothScroll>{children}</SmoothScroll>
       </body>

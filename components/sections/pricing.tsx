@@ -62,7 +62,7 @@ const TIERS = [
       "Team Composition Change Scenarios",
       "AI Executive Summary (50 / month)",
       "Project Completion Forecaster",
-      "PRD Template Generator",
+      "PRD Template Generator (15 / month)",
       "PRD Upload & Ticket Extraction (20 / month)",
       // Jira is Pro+ in TIER_GATE_MAP (jira_integration.pro = true); the FAQ,
       // /docs and /help all say Pro+. Listing it only on Team under-sold Pro.
@@ -224,9 +224,22 @@ export function Pricing(): React.JSX.Element {
                 asChild
               >
                 {tier.name === "Enterprise" ? (
-                  <a href={CONTACT_SALES_HREF}>Contact sales</a>
+                  <a
+                    href={CONTACT_SALES_HREF}
+                    data-track="contact_sales"
+                    data-track-location="pricing"
+                  >
+                    Contact sales
+                  </a>
                 ) : (
-                  <a href={signupHref(tier.name)}>
+                  <a
+                    href={signupHref(tier.name)}
+                    // Free is an acquisition event; Pro/Team start a paid
+                    // trial, which is the number that actually matters.
+                    data-track={tier.name === "Free" ? "signup_started" : "paid_trial_started"}
+                    data-track-location="pricing"
+                    data-track-plan={tier.name.toLowerCase()}
+                  >
                     {tier.name === "Free" ? "Start free" : "Start 7-day free trial"}
                   </a>
                 )}

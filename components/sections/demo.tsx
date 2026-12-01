@@ -91,7 +91,7 @@ export function Demo() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" asChild>
-                <a href={DEMO_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <a href={DEMO_URL} data-track="portfolio_demo_view" data-track-location="demo_section" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                   Open the live portfolio demo
                   <ArrowRight size={16} />
                 </a>

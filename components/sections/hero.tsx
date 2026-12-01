@@ -60,13 +60,13 @@ export function Hero() {
             {/* CTAs */}
             <motion.div {...fadeUp(0.3)} className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mb-4">
               <Button size="xl" asChild>
-                <a href="https://app.sprinthelm.com/signup?plan=free" className="flex items-center gap-2">
+                <a href="https://app.sprinthelm.com/signup?plan=free" data-track="signup_started" data-track-location="hero" className="flex items-center gap-2">
                   Forecast your product roadmap free
                   <ArrowRight size={18} />
                 </a>
               </Button>
               <Button size="xl" variant="secondary" asChild>
-                <a href="https://app.sprinthelm.com/portfolio?source=website" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <a href="https://app.sprinthelm.com/portfolio?source=website" data-track="portfolio_demo_view" data-track-location="hero" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
                   <Play size={16} />
                   See a live portfolio in 60s
                 </a>
