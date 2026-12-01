@@ -7,6 +7,7 @@ import { SocialProof }  from "@/components/sections/social-proof";
 import { Problem }      from "@/components/sections/problem";
 import { Portfolio }    from "@/components/sections/portfolio";
 import { HowItWorks }   from "@/components/sections/how-it-works";
+import { Methodology }  from "@/components/sections/methodology";
 import { Comparison }   from "@/components/sections/comparison";
 import { Features }     from "@/components/sections/features";
 import { Demo }         from "@/components/sections/demo";
@@ -29,6 +30,8 @@ export default function Home() {
         <Problem />
         <Portfolio />
         <HowItWorks />
+        {/* The arithmetic behind step 2, for the reader who wants to check it. */}
+        <Methodology />
         <Comparison />
         <Features />
         <Demo />
