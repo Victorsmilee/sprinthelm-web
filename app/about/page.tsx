@@ -145,7 +145,7 @@ export default function AboutPage() {
                   Building products and leading delivery gave him a first-hand view of a recurring problem:
                   teams are asked to deliver more, but decision-makers rarely have the visibility to
                   understand what their capacity can realistically support. SprintHelm exists to close that
-                  gap, applying AI, data and delivery intelligence to help product and engineering leaders
+                  gap, applying AI, data and delivery decision intelligence to help product and engineering leaders
                   weigh competing initiatives, model capacity constraints and make better portfolio and
                   roadmap decisions.
                 </p>

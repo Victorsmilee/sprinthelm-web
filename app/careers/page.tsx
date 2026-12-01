@@ -120,7 +120,7 @@ const OPEN_ROLES: Role[] = [
             <li>How to use AI to improve test coverage and generate edge-case scenarios</li>
             <li>How modern product teams think about quality in fast iteration cycles</li>
             <li>Real exposure to testing a Next.js/TypeScript product in production</li>
-            <li>How delivery intelligence tools help teams spot risk before it becomes an incident</li>
+            <li>How delivery decision intelligence helps teams spot risk before it becomes an incident</li>
           </ul>
         </div>
         <div>
@@ -148,7 +148,7 @@ const OPEN_ROLES: Role[] = [
     location: "Remote",
     type: "Part-time",
     summary:
-      "Own and prioritise a real product backlog, write user stories, and learn how AI-powered delivery intelligence changes the way product owners make decisions.",
+      "Own and prioritise a real product backlog, write user stories, and learn how delivery decision intelligence changes the way product owners make decisions.",
     applyEmail: APPLY_EMAIL,
     applySubject: "Product Owner Intern, SprintHelm Build Team",
     description: (
@@ -177,7 +177,7 @@ const OPEN_ROLES: Role[] = [
           <h3 className="text-base font-bold text-text-primary mb-2">What you&apos;ll learn</h3>
           <ul className="list-disc list-inside space-y-1.5">
             <li>How AI tools transform backlog prioritisation and product decision-making</li>
-            <li>How delivery intelligence changes how you think about scope and risk</li>
+            <li>How delivery decision intelligence changes how you think about scope and risk</li>
             <li>How to run AI-assisted sprint ceremonies in a modern product team</li>
             <li>What real product ownership looks like in a fast-moving startup environment</li>
           </ul>

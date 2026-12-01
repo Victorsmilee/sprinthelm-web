@@ -25,6 +25,8 @@
  * old one can come back ahead of the capability.
  */
 
+import { sitemapPaths } from "../support/routes";
+
 /** Phrases that assert the engine uses observed history. */
 const CLAIMS_HISTORY = [
   "real delivery data",
@@ -67,5 +69,49 @@ describe("the methodology section still says so explicitly", () => {
 
   it("the comparison section agrees with it", () => {
     cy.contains("A forecast built from assumptions you can see and change").should("exist");
+  });
+});
+
+/*
+ * One category term, not three.
+ *
+ * The site used "Delivery Decision Intelligence", "Portfolio Delivery
+ * Forecasting" and "AI Delivery & Portfolio Intelligence" in the three places
+ * a visitor meets first: the browser tab, the hero badge and the share card.
+ * Three names for one product reads as three products, or as a company that
+ * has not decided what it sells. "Delivery Decision Intelligence" is the
+ * canonical term, chosen 2026-12-01.
+ *
+ * This guards the positioning slots, not every sentence. Prose may still say
+ * "forecast", "sprint planning" or "portfolio planning" — those describe what
+ * the product DOES and are deliberately distinct, per the terminology table in
+ * docs/POSITIONING-AND-HISTORICAL-DATA-PLAN.md.
+ */
+describe("the product has one name", () => {
+  const RETIRED = [
+    "Portfolio Delivery Forecasting",
+    "AI Delivery & Portfolio Intelligence",
+    "AI-powered delivery intelligence",
+  ];
+
+  it("the homepage leads with the canonical term", () => {
+    cy.visit("/");
+    cy.title().should("contain", "Delivery Decision Intelligence");
+    cy.get("#hero").should("contain.text", "Delivery Decision Intelligence");
+  });
+
+  it("no retired category term survives on any public page", () => {
+    const offenders: string[] = [];
+    sitemapPaths().each((route: string) => {
+      cy.request(route).then((res) => {
+        const html = String(res.body);
+        RETIRED.forEach((term) => {
+          if (html.includes(term)) offenders.push(`${route} :: ${term}`);
+        });
+      });
+    });
+    cy.then(() => {
+      expect(offenders, offenders.join("; ")).to.deep.equal([]);
+    });
   });
 });
