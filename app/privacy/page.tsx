@@ -8,8 +8,13 @@ export const metadata: Metadata = {
   description: "SprintHelm Privacy Policy. How we collect, use, and protect your data.",
 };
 
-const PRIVACY_EFFECTIVE_DATE = "20 October 2026";
-const PRIVACY_VERSION = "1.1";
+// Bump BOTH of these on any material change: a new sub-processor, a new
+// processing activity, or a new lawful basis. Version 1.2 (1 December 2026)
+// added Railway and Formspree to the sub-processor list, disclosed cookieless
+// marketing-site analytics in section 9, and restored the corresponding
+// legitimate-interests row in section 3.
+const PRIVACY_EFFECTIVE_DATE = "1 December 2026";
+const PRIVACY_VERSION = "1.2";
 
 export default function PrivacyPage() {
   return (
@@ -160,12 +165,20 @@ export default function PrivacyPage() {
                       <td className="py-2">Contract performance (Art. 6(1)(b))</td>
                     </tr>
                     {/*
-                      Removed 2026-08-08: "Improving the Service (aggregated
-                      analytics)" under legitimate interests. We run no analytics
-                      of any kind, so declaring a lawful basis for it described a
-                      processing activity that does not happen. Restore the row
-                      only when analytics actually ships — see section 9.
+                      Restored 2026-12-01. This row was removed on 2026-08-08
+                      because declaring a basis for analytics we did not run
+                      described processing that never happened. Cookieless
+                      marketing-site analytics shipped in December 2026, so the
+                      processing is now real and the basis belongs back here.
+                      Scope is deliberately narrow: the marketing site only, not
+                      the application. See section 9.
                     */}
+                    <tr>
+                      <td className="py-2 pr-4">
+                        Measuring how the marketing site is used (cookieless, aggregate)
+                      </td>
+                      <td className="py-2">Legitimate interests (Art. 6(1)(f))</td>
+                    </tr>
                     <tr>
                       <td className="py-2 pr-4">Sending product update emails (if opted in)</td>
                       <td className="py-2">Consent (Art. 6(1)(a))</td>
@@ -328,6 +341,40 @@ export default function PrivacyPage() {
                       <p className="text-sm mt-1 text-text-disabled">Data: error message and stack trace, the failing route, the app version and environment</p>
                     </div>
                     <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">Infrastructure</span>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border-subtle p-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-semibold text-text-primary">Railway</p>
+                      <p className="text-sm mt-1">
+                        Hosts the simulation engine. When you run a forecast, a what-if, an AI
+                        summary or a PRD extraction, the backlog you submitted is sent to this
+                        service to be computed, and it is the service that calls Anthropic on
+                        our behalf. It is therefore the processor that sees your ticket titles,
+                        descriptions and estimates in the course of a run. It holds them only
+                        for the duration of the request and stores no copy afterwards.
+                      </p>
+                      <p className="text-sm mt-1 text-text-disabled">Data: ticket titles, descriptions, estimates and team inputs, in transit for the length of a request</p>
+                    </div>
+                    <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">Infrastructure</span>
+                  </div>
+                </div>
+
+                <div className="rounded-lg border border-border-subtle p-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-semibold text-text-primary">Formspree</p>
+                      <p className="text-sm mt-1">
+                        Delivers the optional research survey on this marketing site. If you
+                        choose to complete it, your answers are submitted to Formspree, which
+                        forwards them to us by email. Nothing is submitted unless you send the
+                        form, and the survey is not part of the product or of signing up.
+                      </p>
+                      <p className="text-sm mt-1 text-text-disabled">Data: the survey answers you submit, and your email address only if you choose to give it</p>
+                    </div>
+                    <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">Marketing site</span>
                   </div>
                 </div>
 
@@ -561,9 +608,27 @@ export default function PrivacyPage() {
                 <strong className="text-text-primary">
                   This marketing website sets no cookies at all.
                 </strong>{" "}
-                There is no analytics, no tracking and no advertising technology on it. Our
-                typefaces are downloaded when the site is built and served from our own
-                servers, so your browser never contacts a font provider.
+                That remains true now that we measure traffic, because the tool we chose does
+                not use them. Our typefaces are downloaded when the site is built and served
+                from our own servers, so your browser never contacts a font provider. There is
+                no advertising technology and no third-party tracking pixel anywhere on this
+                site.
+              </p>
+              <p className="mt-3">
+                <strong className="text-text-primary">Analytics (Vercel Web Analytics).</strong>{" "}
+                We added this in December 2026 and we are naming it here rather than letting
+                you find it, because an earlier version of this page said we ran no analytics
+                and promised to update this section before that changed. It is cookieless and
+                sets nothing on your device: no cookie, no local storage, no persistent
+                identifier, and no cross-site profile. It records which page was viewed, the
+                referring page, approximate country, and browser and device type. It also
+                records which buttons were clicked, with the plan name where a pricing button
+                carries one, so we can tell whether people find what they came for. It does
+                not receive your name, your email address, your IP address in a form retained
+                against you, or anything you type. Our basis is legitimate interests in
+                understanding whether this site works; because nothing is stored on your
+                device and nothing identifies you, there is nothing here for you to consent
+                to. Vercel processes it as our sub-processor.
               </p>
               <p className="mt-3">
                 The SprintHelm application at app.sprinthelm.com sets two cookies, both
@@ -588,8 +653,11 @@ export default function PrivacyPage() {
                 fingerprinting.
               </p>
               <p className="mt-3">
-                If we introduce analytics in future we will update this section before doing
-                so, and we will either use a cookieless tool or ask for your consent first.
+                The promise this section used to make, that we would update it before
+                introducing analytics and would either pick a cookieless tool or ask first,
+                still stands for anything we add next. We kept the cookieless half of it when
+                we added the measurement described above; we were late updating the text, and
+                have said so plainly rather than quietly rewriting it.
               </p>
             </section>
 
