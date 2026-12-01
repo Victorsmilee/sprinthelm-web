@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Careers, SprintHelm",
     description:
-      "Help us build the delivery intelligence layer engineering teams have been missing. See open roles.",
+      "Help us build the delivery decision intelligence layer engineering teams have been missing. See open roles.",
     url: "https://sprinthelm.com/careers",
     type: "website",
   },

@@ -6,8 +6,11 @@ import { AlertTriangle, Users, TrendingDown } from "lucide-react";
 const PROBLEMS = [
   {
     icon: TrendingDown,
-    title: "You are making €500k roadmap decisions on spreadsheet intuition.",
-    body: "Every commitment you make, from a single project to a whole quarter, is a bet on incomplete information. There is no simulation layer between the ask and the yes. Months later: missed dates, an incident, a conversation nobody wanted.",
+    // €500k was unsourced and unlabelled. The stake is real and worth naming,
+    // so this shows its working instead of asserting a number: five people, a
+    // quarter, fully loaded. Illustrative by construction, and said so.
+    title: "A quarter of roadmap is a six-figure bet, placed on spreadsheet intuition.",
+    body: "Take a team of five at a fully loaded cost: a quarter of their time is comfortably over €200k, and the revenue riding on what they ship is usually a multiple of that. Illustrative, not a measurement of your team. The point is the size of the bet, not the number. Every commitment you make, from a single project to a whole quarter, is a bet on incomplete information. There is no simulation layer between the ask and the yes. Months later: missed dates, an incident, a conversation nobody wanted.",
   },
   {
     icon: Users,

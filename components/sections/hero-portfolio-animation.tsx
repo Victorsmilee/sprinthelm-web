@@ -147,6 +147,13 @@ export function HeroPortfolioAnimation() {
           </AnimatePresence>
         </div>
 
+        {/* Says what this is. The panel above shows euro figures and a
+            recommendation; without this line it reads as a customer's real
+            portfolio rather than a scripted illustration. */}
+        <p className="mt-3 text-caption text-text-disabled">
+          Illustrative scenario, not customer data.
+        </p>
+
         {/* Consequence + recommendation */}
         <div className="min-h-[64px]">
           <AnimatePresence>

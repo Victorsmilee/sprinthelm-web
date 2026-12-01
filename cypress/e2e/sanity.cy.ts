@@ -126,9 +126,15 @@ describe("Sanity — homepage content", () => {
     cy.get("#faq").should("contain.text", "Frequently asked questions");
   });
 
-  it("closes with a call to action in euros", () => {
+  it("closes with a call to action, and quotes no dollars anywhere", () => {
+    // This asserted on "€500k", which was the euro marker the CTA happened to
+    // carry. That figure was illustrative and unlabelled, so it was removed on
+    // 2026-12-01. The intent of the test was never that exact number: it was
+    // that this site prices in euros and never in dollars. Assert the intent.
     cy.get("#cta").scrollIntoView();
-    cy.get("#cta").should("contain.text", "€500k").and("not.contain.text", "$");
+    cy.get("#cta").should("not.contain.text", "$");
+    cy.get("body").should("not.contain.text", "US$");
+    cy.get("#pricing").should("contain.text", "€");
   });
 });
 

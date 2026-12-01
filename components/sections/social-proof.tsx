@@ -36,7 +36,11 @@ const INTEGRATIONS = ["Jira", "CSV", "JSON"];
  *
  * PMI counts "projects", not "product launches" — the labels say projects.
  */
-const STATS = [
+// Explicit type, with prefix optional: without it TypeScript narrows STATS to
+// whatever happens to be in the array, so removing the last prefixed stat
+// silently breaks the renderer's stat.prefix. That is not hypothetical — it
+// happened when the unmeasured "<60s" tile was briefly taken out.
+const STATS: { value: number; suffix: string; label: string; prefix?: string }[] = [
   { value: 45,    suffix: "%",  label: "of projects are not delivered on time" },
   { value: 34,    suffix: "%",  label: "experience scope creep before they ship" },
   { value: 12,    suffix: "%",  label: "are written off as outright failures" },

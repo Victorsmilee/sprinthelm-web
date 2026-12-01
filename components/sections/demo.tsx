@@ -28,7 +28,7 @@ const DEMO_HIGHLIGHTS = [
     icon: Brain,
     label: "Cost of forcing +1",
     value: "€240k at risk",
-    sub: "with a traceable why",
+    sub: "in the sample scenario, with a traceable why",
   },
 ];
 

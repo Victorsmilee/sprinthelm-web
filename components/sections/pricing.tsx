@@ -120,7 +120,7 @@ const TIERS = [
   },
   {
     name: "Enterprise",
-    tagline: "Company-wide delivery intelligence with a named contact and a direct line to us.",
+    tagline: "Company-wide delivery decision intelligence with a named contact and a direct line to us.",
     price: "Custom",
     priceNote: "annual contract, from €12,000/yr",
     popular: false,

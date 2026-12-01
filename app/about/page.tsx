@@ -85,8 +85,8 @@ export default function AboutPage() {
                 ships, what slips, and what does forcing one more in actually cost?
               </p>
               <p>
-                SprintHelm was founded in 2025 to answer that. We built a Monte Carlo engine on top of
-                real delivery patterns, a priority scoring model that reflects business objectives rather
+                SprintHelm was founded in 2025 to answer that. We built a Monte Carlo engine that runs on the
+                plan you are about to commit to, a priority scoring model that reflects business objectives rather
                 than gut feel, a portfolio layer that prices the cost of over-commitment, and an AI layer
                 that turns the output into something a stakeholder can read in 30 seconds.
               </p>
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   Building products and leading delivery gave him a first-hand view of a recurring problem:
                   teams are asked to deliver more, but decision-makers rarely have the visibility to
                   understand what their capacity can realistically support. SprintHelm exists to close that
-                  gap, applying AI, data and delivery intelligence to help product and engineering leaders
+                  gap, applying AI, data and delivery decision intelligence to help product and engineering leaders
                   weigh competing initiatives, model capacity constraints and make better portfolio and
                   roadmap decisions.
                 </p>
@@ -184,7 +184,7 @@ export default function AboutPage() {
         <section className="py-20 px-6 text-center">
           <div className="mx-auto max-w-xl">
             <h2 className="text-h2 font-bold text-text-primary mb-4">Ready to stop planning blind?</h2>
-            <p className="text-text-secondary mb-8">Start for free, no payment cards required. Results in under 60 seconds.</p>
+            <p className="text-text-secondary mb-8">Start for free, no payment cards required. See a worked forecast before you sign up.</p>
             <a
               href={appSignupUrl("free")}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent/90 transition-colors duration-200"
