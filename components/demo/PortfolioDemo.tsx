@@ -153,19 +153,45 @@ export function PortfolioDemo(): React.JSX.Element {
       </p>
 
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+        {/*
+          This is where the free/trial conflation did the most damage. A
+          visitor who has just watched the Portfolio slip a project got one
+          button, "Run this on your own backlog, free", pointing at the Free
+          plan: the single plan on which the Portfolio Simulator is locked.
+          The most convinced person on the site was sent to the version that
+          cannot do what convinced them.
+
+          So the two products get two CTAs, each naming what it actually is:
+          the planner really is free and really needs no card; the Portfolio
+          is a Team trial that really does take one.
+        */}
+        <a
+          href="https://app.sprinthelm.com/signup?plan=team"
+          data-track="paid_trial_started"
+          data-track-location="demo_page"
+          data-track-plan="team"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-colors duration-200"
+        >
+          Run this on your own projects
+          <ArrowRight size={16} />
+        </a>
         <a
           href="https://app.sprinthelm.com/signup?plan=free"
           data-track="signup_started"
           data-track-location="demo_page"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-colors duration-200"
+          data-track-plan="free"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-border-subtle text-text-primary text-sm font-semibold hover:bg-bg-elevated transition-colors duration-200"
         >
-          Run this on your own backlog, free
-          <ArrowRight size={16} />
+          Try the sprint planner, free
         </a>
-        <p className="text-caption text-text-disabled">
-          Free covers the sprint planner. The Portfolio Simulator is on Team.
-        </p>
       </div>
+
+      <p className="text-caption text-text-disabled text-center mt-4">
+        What you just used is the Portfolio Simulator, which is on the Team plan: a 7-day
+        trial that takes a card and charges nothing until day 7. The sprint planner is
+        genuinely free, with no card and no expiry, and it is a different thing from this
+        page: one sprint at a time rather than every project at once.
+      </p>
 
       {/* Second rung of the ladder. This page is deliberately shallow: a fixed
           scenario computed in the browser, no app load, no account. Anyone who

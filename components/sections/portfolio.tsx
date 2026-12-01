@@ -69,6 +69,15 @@ export function Portfolio() {
           ))}
         </Reveal>
 
+        {/*
+          Two CTAs, because this section sells a Team-only feature and the
+          site's default CTA signs people up to Free. Someone persuaded by the
+          Portfolio who clicked a generic "try for free" got the Free plan, on
+          which the Portfolio Simulator is locked: the most interested visitor
+          on the page was routed to the one plan that cannot do the thing they
+          just read about. So the demo is the no-commitment path, and the trial
+          CTA names Team rather than saying "free" and meaning something else.
+        */}
         <Reveal className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button size="lg" asChild>
             <a
@@ -77,12 +86,27 @@ export function Portfolio() {
               data-track-location="portfolio_section"
               className="flex items-center gap-2"
             >
-              Open the Portfolio Simulator
+              See it on sample data, no account
               <ArrowRight size={16} />
             </a>
           </Button>
-          <p className="text-caption text-text-disabled">
-            Available on Team and Enterprise plans. Pre-loaded demo, no account needed.
+          <Button size="lg" variant="secondary" asChild>
+            <a
+              href="https://app.sprinthelm.com/signup?plan=team"
+              data-track="paid_trial_started"
+              data-track-location="portfolio_section"
+              data-track-plan="team"
+              className="flex items-center gap-2"
+            >
+              Start 7-day Team trial
+            </a>
+          </Button>
+        </Reveal>
+        <Reveal>
+          <p className="text-caption text-text-disabled text-center mt-4">
+            The Portfolio Simulator is on Team and Enterprise. The demo needs no account;
+            the trial takes a card and charges nothing for 7 days. The free plan covers the
+            sprint planner, not the portfolio.
           </p>
         </Reveal>
       </div>
