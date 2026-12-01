@@ -237,7 +237,9 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>Your plan will remain active until the end of your current billing period. After that, your account will revert to the Free plan. Your data is retained — you won't lose your team configurations or simulation history.</p>
 
 <h2>Refund policy</h2>
-<p>SprintHelm does not offer refunds for partial billing periods. If you cancel on day 5 of a monthly billing cycle, you'll retain access for the remaining 25 days but will not receive a refund for those days.</p>
+<p>Every paid plan starts with a <strong>7-day trial</strong>. We take a card to start it but charge nothing until day 7, so cancelling inside the trial costs you nothing and needs no refund.</p>
+<p>If you are contracting as a consumer rather than on behalf of a business, you have a <strong>statutory right to cancel within 14 days</strong> under UK and EU distance-selling rules. Separately, and without affecting that right, <strong>we refund your first monthly payment in full</strong> if you ask within 14 days of it being taken. Both are set out in <a href="/terms">section 7 of our Terms</a>; email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we will process it.</p>
+<p>Beyond those, SprintHelm does not refund partial billing periods. If you cancel on day 5 of a monthly cycle, you keep access for the remaining 25 days but are not refunded for them.</p>
 <p>If you experience a technical issue that prevented you from using the service, contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we'll review the situation on a case-by-case basis.</p>
 
 <h2>Downgrading your plan</h2>
@@ -491,7 +493,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 </ul>
 
 <h2>Infrastructure</h2>
-<p>SprintHelm runs on Vercel, with Supabase (EU West) as the database. Your account data is stored in the EU. SprintHelm itself is <strong>not SOC 2 certified</strong>, and we say so plainly rather than imply otherwise. We do not currently offer a choice of data residency.</p>
+<p>SprintHelm runs on Vercel, with Supabase (EU West Europe) as the database and the simulation engine hosted on Railway (EU West, Amsterdam). Your account data is stored in the EU, and the engine that computes a forecast receives your backlog for the duration of that request and keeps no copy afterwards. The full sub-processor list, with what each one receives, is on our <a href="/security">Trust Centre</a> and in our <a href="/privacy">Privacy Policy</a>. SprintHelm itself is <strong>not SOC 2 certified</strong>, and we say so plainly rather than imply otherwise. We do not currently offer a choice of data residency.</p>
 
 <h2>AI data handling</h2>
 <p>When you use the AI Executive Summary or PRD extraction features, your ticket titles and impact scores are sent to Anthropic's API. Anthropic does not use customer data to train models. See <a href="/privacy">our Privacy Policy</a> for full details.</p>
