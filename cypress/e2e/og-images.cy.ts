@@ -14,44 +14,64 @@
  *
  * Every headline is also sourced from its own page's copy, so a card cannot
  * promise something the page does not say.
+ *
+ * ROUTES ARE DISCOVERED, NOT LISTED. The first version of this spec carried an
+ * array of eight paths, which meant a new page shipping with a broken card
+ * would pass. It now walks /sitemap.xml and, for each page, reads the og:image
+ * the page itself declares and fetches that. Reading the declared URL is also
+ * more correct than guessing one: it is exactly what Slack, LinkedIn and X
+ * fetch, and it covers a page with its own card and a page inheriting the root
+ * card without naming either.
  */
 
-const ROUTES = [
-  "/",
-  "/about",
-  "/ourstory",
-  "/roadmap",
-  "/security",
-  "/docs",
-  "/careers",
-  "/privacy",
-];
+import { sitemapPaths, declaredOgImagePath } from "../support/routes";
 
-describe("every page's Open Graph card renders", () => {
-  for (const route of ROUTES) {
-    const url = `${route === "/" ? "" : route}/opengraph-image`;
-    it(`${route} serves a real PNG`, () => {
-      // encoding: "binary" gives res.body as a latin1 string, so the bytes can
-      // be checked directly. Do NOT assert on content-length: next/og streams
-      // the response and sends no such header, which is how the first version
-      // of this test failed on all eight routes at once.
-      cy.request({ url, encoding: "binary" }).then((res) => {
-        expect(res.status).to.eq(200);
-        expect(res.headers["content-type"]).to.contain("image/png");
 
-        const body = res.body as string;
+describe("every page declares a share card that renders", () => {
+  it("each public page's declared og:image returns a real PNG", () => {
+    const failures: string[] = [];
+    let checked = 0;
 
-        // The PNG magic number. A next/og failure can still answer 200 with an
-        // error body, and a content-type header is only a claim — these eight
-        // bytes are the thing that makes it actually an image.
-        expect(body.charCodeAt(0), "PNG signature byte 0").to.eq(0x89);
-        expect(body.slice(1, 4), "PNG signature").to.eq("PNG");
-
-        // And that it carries a rendered card rather than a near-empty canvas.
-        expect(body.length, "PNG byte length").to.be.greaterThan(10000);
+    sitemapPaths().each((route: string) => {
+      declaredOgImagePath(route).then((ogPath) => {
+        if (!ogPath) {
+          failures.push(`${route}: declares no og:image`);
+          return;
+        }
+        // encoding: "binary" gives res.body as a latin1 string, so the bytes
+        // can be checked directly. Do NOT assert on content-length: next/og
+        // streams the response and sends no such header, which is how an
+        // earlier version of this test failed on every route at once.
+        cy.request({ url: ogPath, encoding: "binary", failOnStatusCode: false }).then((res) => {
+          checked += 1;
+          const body = res.body as string;
+          if (res.status !== 200) {
+            failures.push(`${route}: ${ogPath} -> HTTP ${res.status}`);
+            return;
+          }
+          if (!String(res.headers["content-type"] ?? "").includes("image/png")) {
+            failures.push(`${route}: ${ogPath} -> ${res.headers["content-type"]}`);
+            return;
+          }
+          // The PNG magic number. A next/og failure can still answer 200, and
+          // a content-type header is only a claim; these bytes are what makes
+          // the response actually an image.
+          if (body.charCodeAt(0) !== 0x89 || body.slice(1, 4) !== "PNG") {
+            failures.push(`${route}: ${ogPath} -> not a PNG`);
+            return;
+          }
+          if (body.length <= 10000) {
+            failures.push(`${route}: ${ogPath} -> only ${body.length} bytes`);
+          }
+        });
       });
     });
-  }
+
+    cy.then(() => {
+      expect(checked, "share cards fetched").to.be.greaterThan(0);
+      expect(failures, failures.join("; ")).to.deep.equal([]);
+    });
+  });
 });
 
 /*
@@ -60,6 +80,6 @@ describe("every page's Open Graph card renders", () => {
  * OCR or hashing the bytes, and a hash breaks on every harmless brand tweak —
  * a test that cries wolf gets deleted, and then nothing is covered. The
  * headlines are instead sourced from each page's own copy and reviewed in the
- * diff. What a test CAN hold is that the endpoint exists and returns a real
- * image, which is the failure mode that is otherwise invisible.
+ * diff. What a test CAN hold is that every page declares a card and that the
+ * card is a real image, which is the failure mode that is otherwise invisible.
  */
