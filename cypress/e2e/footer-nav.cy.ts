@@ -51,8 +51,16 @@ describe("footer product navigation", () => {
     });
   });
 
-  it("does not advertise Team Benchmarking as shipped", () => {
+  it("does not advertise the benchmarking feature as shipped", () => {
     // G6-03 is unbuilt; the entry carries a "soon" marker and must keep it.
-    cy.get("footer").contains("Team Benchmarking").should("exist");
+    //
+    // Renamed 2026-12-01 from "Team Benchmarking". The same unbuilt feature
+    // was called "Team Benchmarking" in the menus, "Performance Benchmarks"
+    // in the features section and BOTH "AI Benchmarking" and "Team
+    // Benchmarking" on the roadmap — three names for one thing that does not
+    // exist. This asserts the marker, which is what the test is really for,
+    // rather than pinning one of the three names.
+    cy.get("footer").contains("Performance Benchmarks").should("exist");
+    cy.get("footer").contains("Performance Benchmarks").parent().should("contain.text", "Soon");
   });
 });

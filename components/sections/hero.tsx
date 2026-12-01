@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroPortfolioAnimation } from "@/components/sections/hero-portfolio-animation";
+import { appSignupUrl } from "@/lib/site";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -18,7 +19,13 @@ export function Hero() {
       className="relative flex flex-col items-center justify-center pt-16 overflow-hidden bg-grid"
     >
       {/* Radial glow */}
-      <div className="absolute inset-0 bg-radial-gradient pointer-events-none"
+      {/*
+        `bg-radial-gradient` was here for a class that exists in neither
+        tailwind.config.ts nor globals.css, so it compiled to nothing. The
+        inline style below is what actually draws the glow; the class was a
+        no-op that read like the source of the effect.
+      */}
+      <div className="absolute inset-0 pointer-events-none"
         style={{
           background: "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(92,107,192,0.08) 0%, transparent 70%)",
         }}
@@ -60,7 +67,7 @@ export function Hero() {
             {/* CTAs */}
             <motion.div {...fadeUp(0.3)} className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mb-4">
               <Button size="xl" asChild>
-                <a href="https://app.sprinthelm.com/signup?plan=free" data-track="signup_started" data-track-location="hero" className="flex items-center gap-2">
+                <a href={appSignupUrl("free")} data-track="signup_started" data-track-location="hero" className="flex items-center gap-2">
                   Forecast your product roadmap free
                   <ArrowRight size={18} />
                 </a>

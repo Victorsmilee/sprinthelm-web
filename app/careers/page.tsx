@@ -74,9 +74,13 @@ const OPEN_ROLES: Role[] = [
         </div>
         <div className="rounded-lg bg-bg-elevated border border-border-subtle p-4">
           <p className="text-text-secondary">
-            <span className="font-semibold text-text-primary">Note:</span> This is an unpaid internship role
-            offering hands-on AI product experience, a strong portfolio story, and direct mentorship from the
-            founding team. Limited slots available.
+            <span className="font-semibold text-text-primary">Note:</span> This is a{" "}
+            <span className="font-semibold text-text-primary">study-linked traineeship</span>, registered with
+            your educational institution and forming the practical continuation of training you have already
+            begun. It is unpaid because it is part of your course rather than employment: the purpose is
+            hands-on work that consolidates what you have already been taught, with direct mentorship from the
+            founding team and a portfolio story at the end. We confirm the placement with your institution
+            before you start. Limited slots available.
           </p>
         </div>
       </div>
@@ -133,9 +137,13 @@ const OPEN_ROLES: Role[] = [
         </div>
         <div className="rounded-lg bg-bg-elevated border border-border-subtle p-4">
           <p className="text-text-secondary">
-            <span className="font-semibold text-text-primary">Note:</span> This is an unpaid internship role
-            offering hands-on AI product experience, a strong portfolio story, and direct mentorship from the
-            founding team. Limited slots available.
+            <span className="font-semibold text-text-primary">Note:</span> This is a{" "}
+            <span className="font-semibold text-text-primary">study-linked traineeship</span>, registered with
+            your educational institution and forming the practical continuation of training you have already
+            begun. It is unpaid because it is part of your course rather than employment: the purpose is
+            hands-on work that consolidates what you have already been taught, with direct mentorship from the
+            founding team and a portfolio story at the end. We confirm the placement with your institution
+            before you start. Limited slots available.
           </p>
         </div>
       </div>
@@ -192,9 +200,13 @@ const OPEN_ROLES: Role[] = [
         </div>
         <div className="rounded-lg bg-bg-elevated border border-border-subtle p-4">
           <p className="text-text-secondary">
-            <span className="font-semibold text-text-primary">Note:</span> This is an unpaid internship role
-            offering hands-on AI product experience, a strong portfolio story, and direct mentorship from the
-            founding team. Limited slots available.
+            <span className="font-semibold text-text-primary">Note:</span> This is a{" "}
+            <span className="font-semibold text-text-primary">study-linked traineeship</span>, registered with
+            your educational institution and forming the practical continuation of training you have already
+            begun. It is unpaid because it is part of your course rather than employment: the purpose is
+            hands-on work that consolidates what you have already been taught, with direct mentorship from the
+            founding team and a portfolio story at the end. We confirm the placement with your institution
+            before you start. Limited slots available.
           </p>
         </div>
       </div>

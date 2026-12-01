@@ -4,9 +4,10 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { APP_URL } from "@/lib/site";
 
 const DEMO_URL =
-  "https://app.sprinthelm.com/?source=website&utm_source=survey&utm_medium=web";
+  `${APP_URL}/?source=website&utm_source=survey&utm_medium=web`;
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_FORM_ID ?? "";
 const LS_KEY = "sh_survey_last_submit";

@@ -26,6 +26,7 @@ const SHIPPED = [
   "Sprint ROI Calculator, sprint value, team cost, net profit/loss",
   "Sprint Roadmap, 90-day epic planning view",
   "Board-ready PDF report, standup + stakeholder decks",
+  "Pressure Index webhook alerts (Enterprise)",
   "Portfolio Simulator, capacity + consequence across every project",
   "Jira integration, backlog import (Phase 1)",
 ];
@@ -36,9 +37,18 @@ const IN_PROGRESS = [
 
 const PLANNED = [
   "GitHub + Linear native integration",
-  "AI Benchmarking, anonymised delivery benchmarks by team size and vertical",
-  "Team Benchmarking, side-by-side comparison across your squads",
-  "Slack delivery alerts, Pressure Index webhook notifications",
+  // One capability, one name. This was listed twice, as "AI Benchmarking" and
+  // "Team Benchmarking", for the same unbuilt feature (G6-03) that
+  // features.tsx calls "Performance Benchmarks". Three names for nothing
+  // reads as three separate things we have not built.
+  "Performance Benchmarks, anonymised delivery comparison by team size and vertical, and side by side across your own squads",
+  // Pressure Index webhook alerts SHIPPED (G5-04: WebhookAlertsPanel,
+  // lib/webhookAlert.ts, /api/sprint/webhook-alert) and are Enterprise-gated.
+  // They are sold on the pricing page and documented in /docs with setup
+  // steps, so listing them as Planned contradicted both. Slack-specific
+  // delivery alerts remain genuinely unbuilt: there is no Slack app, no OAuth
+  // and no channel picker, only an outgoing webhook you can point at Slack.
+  "Slack app with channel picker, beyond the outgoing webhook that ships today",
   "Azure DevOps integration",
   "Shareable simulation links",
   // Moved down from In progress 2026-08-04: Phase 2 write-back is deferred

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { APP_HOST } from "@/lib/site";
 
 /**
  * Hero visual — looping Portfolio Simulator vignette.
@@ -72,7 +73,7 @@ export function HeroPortfolioAnimation() {
         <div className="w-2.5 h-2.5 rounded-full bg-warning/60" />
         <div className="w-2.5 h-2.5 rounded-full bg-success/60" />
         <span className="ml-2 text-caption text-text-disabled font-mono truncate">
-          app.sprinthelm.com/portfolio
+          {APP_HOST}/portfolio
         </span>
       </div>
 

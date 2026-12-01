@@ -11,12 +11,20 @@ const ROUTES: Route[] = [
   { path: "/", priority: 1.0, changeFrequency: "weekly" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/ourstory", priority: 0.7, changeFrequency: "monthly" },
-  { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
+  // "weekly" was a promise to crawlers that the dates on the page disproved:
+  // the newest post had been nine months old. Monthly matches how this is
+  // actually written.
+  { path: "/blog", priority: 0.8, changeFrequency: "monthly" },
   { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact/enterprise", priority: 0.6, changeFrequency: "yearly" },
   { path: "/demo", priority: 0.9, changeFrequency: "monthly" },
   { path: "/docs", priority: 0.9, changeFrequency: "weekly" },
+  // Was absent since the page shipped in June, alongside having no inbound
+  // link anywhere on the site: unreachable by a visitor AND invisible to a
+  // crawler, which is as close to unpublished as a live route gets. It is now
+  // linked from /docs' Jira article and from /support's Integrations column.
+  { path: "/help/jira-integration", priority: 0.5, changeFrequency: "monthly" },
   { path: "/dpa", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/roadmap", priority: 0.7, changeFrequency: "weekly" },
