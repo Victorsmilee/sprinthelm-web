@@ -84,8 +84,8 @@ export default function AboutPage() {
                 ships, what slips, and what does forcing one more in actually cost?
               </p>
               <p>
-                SprintHelm was founded in 2025 to answer that. We built a Monte Carlo engine on top of
-                real delivery patterns, a priority scoring model that reflects business objectives rather
+                SprintHelm was founded in 2025 to answer that. We built a Monte Carlo engine that runs on the
+                plan you are about to commit to, a priority scoring model that reflects business objectives rather
                 than gut feel, a portfolio layer that prices the cost of over-commitment, and an AI layer
                 that turns the output into something a stakeholder can read in 30 seconds.
               </p>

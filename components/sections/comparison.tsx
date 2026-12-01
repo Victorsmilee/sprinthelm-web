@@ -9,7 +9,13 @@ import { Check, Minus } from "lucide-react";
  * People buy a change in how they work, not a feature list. This section shows
  * that change as a before/after. Every "With SprintHelm" row maps to a shipped
  * capability, so nothing here overclaims:
- *   - delivery-informed forecasts  -> Monte Carlo over real delivery patterns
+ *   - inspectable forecasts        -> Monte Carlo over the inputs you supply,
+ *                                     with every assumption visible. NOT over
+ *                                     delivery history: the engine does not
+ *                                     learn from a team's past, and the
+ *                                     methodology section says so in as many
+ *                                     words. This row claimed the opposite
+ *                                     until 2026-12-01.
  *   - shared-capacity modelling    -> Portfolio Simulator (projects vs one team)
  *   - simulate added work          -> what-if scenarios
  *   - probabilistic forecasts      -> completion probability
@@ -19,7 +25,7 @@ import { Check, Minus } from "lucide-react";
 const ROWS: { before: string; after: string }[] = [
   {
     before: "Roadmap commitments based on estimates and gut feel",
-    after: "Forecasts informed by your real delivery data",
+    after: "A forecast built from assumptions you can see and change",
   },
   {
     before: "Projects weighed one at a time",

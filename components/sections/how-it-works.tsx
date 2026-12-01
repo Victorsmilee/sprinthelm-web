@@ -18,7 +18,7 @@ const STEPS = [
     icon: Cpu,
     title: "Simulate",
     headline: "Run a thousand futures before your team runs one.",
-    body: "Our Monte Carlo engine simulates 1,000 runs against your actual team capacity, one team or every project in the portfolio at once. You get a probability, not a promise: what ships on time, and what slips.",
+    body: "Our Monte Carlo engine simulates 1,000 runs against the capacity of the team you configure, one team or every project in the portfolio at once. You get a probability, not a promise: what ships on time, and what slips.",
     color: "#26C6DA",
     xOffset: 0,
   },

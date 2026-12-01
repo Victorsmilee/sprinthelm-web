@@ -17,7 +17,7 @@ export function Cta() {
             }}
           >
           <h2 className="text-h2 font-bold text-text-primary mb-4 text-balance">
-            Stop making €500k delivery decisions on intuition.
+            Stop placing six-figure delivery bets on intuition.
           </h2>
           <p className="text-text-secondary max-w-prose mx-auto mb-8">
             Start for free, no payment cards required. Upgrade when the forecast saves your first deadline.
