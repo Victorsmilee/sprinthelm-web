@@ -490,8 +490,11 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 When AI executive summaries are generated, sprint data is transmitted to Anthropic&apos;s API,
                 which is operated from the United States. This constitutes an international transfer under GDPR.
-                This transfer is covered by Anthropic&apos;s Standard Contractual Clauses (SCCs) with their
-                EU customers. By using the AI summary feature, you consent to this transfer.
+                We rely on Standard Contractual Clauses (SCCs) as the transfer mechanism, which is the
+                same basis recorded in our{" "}
+                <a href="/dpa" className="text-accent hover:underline">Data Processing Agreement</a>.
+                We do not ask you to consent to the transfer instead: consent and SCCs are different legal
+                bases, and naming both would leave it unclear which one actually applies.
               </p>
               <p className="mt-3">
                 Error monitoring runs on Sentry&apos;s EU region, with error reports stored in Germany, so
@@ -506,8 +509,12 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 If you connect a Jira workspace, Atlassian&apos;s OAuth servers and Jira API may be operated
                 from the United States or other regions depending on your Atlassian site location. This
-                constitutes an international transfer under GDPR; you actively consent to it by clicking
-                Connect Jira Workspace. Atlassian&apos;s own data-transfer disclosures apply at{" "}
+                constitutes an international transfer under GDPR, for which we rely on Standard Contractual
+                Clauses, as recorded in our{" "}
+                <a href="/dpa" className="text-accent hover:underline">Data Processing Agreement</a>.
+                Connecting Jira is always your deliberate action and you can disconnect it at any time, but
+                that choice is not the transfer&apos;s legal basis. Atlassian&apos;s own data-transfer
+                disclosures apply at{" "}
                 <span className="text-accent">atlassian.com/legal/privacy-policy</span>.
               </p>
             </section>
@@ -632,7 +639,7 @@ export default function PrivacyPage() {
                 to. Vercel processes it as our sub-processor.
               </p>
               <p className="mt-3">
-                The SprintHelm application at app.sprinthelm.com sets two cookies, both
+                The SprintHelm application at app.sprinthelm.com sets three cookies, each
                 strictly necessary to deliver the service you asked for:
               </p>
               <ul className="list-disc list-inside mt-3 space-y-2">
@@ -646,9 +653,15 @@ export default function PrivacyPage() {
                   minutes while you sign up, so the page you land on matches the plan you
                   clicked. It expires on its own and holds nothing but the plan name.
                 </li>
+                <li>
+                  <strong className="text-text-primary">Which workspace you were last in</strong>
+                  {" "}&mdash; the sprint planner or the Portfolio Simulator &mdash; so the
+                  &ldquo;Back&rdquo; link from your account page returns you where you came from.
+                  It holds one of two words and nothing else, and lasts 180 days.
+                </li>
               </ul>
               <p className="mt-3">
-                Because we set no cookies beyond those two, and neither is used to track you,
+                Because we set no cookies beyond those three, and none is used to track you,
                 there is nothing here for you to consent to and we do not show a cookie
                 banner. We do not use advertising cookies, third-party tracking pixels, or
                 fingerprinting.

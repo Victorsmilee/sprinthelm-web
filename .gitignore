@@ -7,3 +7,8 @@ node_modules/
 # Cypress run artifacts
 cypress/screenshots/
 cypress/videos/
+
+# TypeScript incremental build cache. Was tracked, and was the ONLY file that
+# conflicted when four stacked PRs were merged back to main — a generated
+# artifact creating merge work for every parallel branch.
+tsconfig.tsbuildinfo
