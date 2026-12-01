@@ -41,9 +41,10 @@ describe("the newest post is recent", () => {
   });
 
   it("the launch-audit post opens and names a real finding", () => {
-    cy.visit("/blog");
-    cy.contains("We audited our own marketing site").click();
-    cy.get("dialog[open]").invoke("text").should((text: string) => {
+    // Posts are routes now (see blog-routes.cy.ts), so this reads the page
+    // rather than a dialog.
+    cy.visit("/blog/we-audited-our-own-marketing-site");
+    cy.get("article").invoke("text").should((text: string) => {
       // The post's claims are all things fixed in PRs #92-#95. If a future
       // edit softens it into vagueness, this fails.
       expect(text).to.contain("Jira integration was missing from the Pro card");

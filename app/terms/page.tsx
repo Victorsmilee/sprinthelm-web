@@ -139,8 +139,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 <strong className="text-text-primary">Usage allowances.</strong> Pro and Team include monthly
-                allowances for AI Executive Summaries and PRD ticket extraction, as published on the pricing
-                page. Allowances reset at the start of each billing month and unused amounts do not carry over.
+                allowances for AI Executive Summaries, PRD ticket extraction and PRD template generation, as
+                published on the pricing page. Allowances reset at the start of each billing month and unused amounts do not carry over.
                 Where you exceed an allowance, the feature is unavailable until the next reset; we do not
                 charge overage fees.
               </p>

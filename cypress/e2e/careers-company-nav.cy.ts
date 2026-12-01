@@ -131,10 +131,13 @@ describe("Careers — intern roles", () => {
     cy.contains("button", "Product Owner Intern").should("exist");
   });
 
-  it("roles show Remote location and Part-time type", () => {
+  it("roles show Remote location and disclose the traineeship on the card", () => {
+    // The chip read only "Part-time", so a visitor learned the role was an
+    // unpaid study-linked traineeship only AFTER opening the modal. The card
+    // now says it, which is the right order to tell someone.
     cy.get("section").contains("Open roles").closest("section").within(() => {
       cy.contains("Remote").should("exist");
-      cy.contains("Part-time").should("exist");
+      cy.contains("Traineeship, part-time").should("exist");
     });
   });
 

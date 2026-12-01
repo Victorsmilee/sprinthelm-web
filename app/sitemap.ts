@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL as BASE_URL } from "@/lib/site";
+import { postSlugs } from "@/lib/blog-content";
 
 type Route = {
   path: string;
@@ -38,9 +39,27 @@ const ROUTES: Route[] = [
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
 ];
 
+/**
+ * Every blog post, as its own entry.
+ *
+ * Until posts had routes, /blog was a single sitemap entry whose body was
+ * seven teaser cards — so a crawler was told there was one page of content
+ * where there were seven articles. Derived from lib/blog-content.ts rather
+ * than listed here, because a hand-maintained list is how the next post goes
+ * unindexed.
+ */
+function postRoutes(): Route[] {
+  return postSlugs().map((slug) => ({
+    path: `/blog/${slug}`,
+    priority: 0.6,
+    // A published post does not change again. Monthly is already generous.
+    changeFrequency: "monthly" as const,
+  }));
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return ROUTES.map(({ path, priority, changeFrequency }) => ({
+  return [...ROUTES, ...postRoutes()].map(({ path, priority, changeFrequency }) => ({
     url: `${BASE_URL}${path}`,
     lastModified: now,
     changeFrequency,

@@ -61,7 +61,13 @@ export default function PrivacyPage() {
               <ul className="list-disc list-inside space-y-1">
                 <li>Ticket titles and identifiers you submit</li>
                 <li>Ticket attributes: effort estimates, impact scores, type, and epic grouping</li>
-                <li>Team configuration: team name, number of developers, seniority level</li>
+                <li>
+                  Team configuration: a team name, and head counts by role and seniority
+                  (for example &ldquo;two senior backend, one mid QA&rdquo;). This is{" "}
+                  <strong className="text-text-primary">counts, not people</strong> &mdash; there is
+                  no field for an employee&apos;s name anywhere in the team model, and we neither
+                  need nor want one.
+                </li>
                 <li>Scoring weight preferences</li>
                 <li>Sprint history (plans you save or export)</li>
               </ul>

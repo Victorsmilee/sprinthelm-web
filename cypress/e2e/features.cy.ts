@@ -5,66 +5,58 @@
 
 // ─── Blog modal ────────────────────────────────────────────────────────────
 
-describe("Blog — post modal", () => {
+/*
+ * Was "Blog — post modal", asserting that a post opened in a <dialog> and that
+ * the cards were "buttons that open modals, not href links". That was the
+ * defect: a post with no URL cannot be shared, cited or indexed, and the whole
+ * blog was one page to a crawler. Posts are now routes at /blog/[slug], so
+ * every assertion here inverts — the cards ARE anchors, and there is no modal.
+ *
+ * Full route coverage lives in blog-routes.cy.ts; this block keeps the
+ * reading-experience checks that used to sit here.
+ */
+describe("Blog — post pages", () => {
   beforeEach(() => cy.visit("/blog"));
 
-  it("blog page renders all 6 post cards", () => {
-    cy.get("button").filter(":contains('Read post'), :contains('45% of product launches'), :contains('Monte Carlo in plain English'), :contains('stakeholder briefing'), :contains('Estimation risk'), :contains('what-if analysis'), :contains('Pressure Index')")
-      .should("have.length.at.least", 6);
+  it("blog index renders every post card", () => {
+    cy.get('a[href^="/blog/"]').should("have.length.at.least", 7);
   });
 
-  it("clicking a post card opens the modal", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").should("exist");
-  });
-
-  it("modal contains the post title", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").within(() => {
-      cy.contains("Why 45% of product launches").should("be.visible");
-    });
-  });
-
-  it("modal contains the full article body (not just excerpt)", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").within(() => {
-      // The full article has headings — excerpt does not
-      cy.get("h2").should("exist");
-    });
-  });
-
-  it("modal has a close button", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").within(() => {
-      cy.get("button[aria-label='Close article']").should("exist");
-    });
-  });
-
-  it("close button dismisses the modal", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").should("exist");
-    cy.get("button[aria-label='Close article']").click();
+  it("clicking a post card navigates to the post", () => {
+    cy.contains("a", "Why 45% of product launches").click();
+    cy.url().should("include", "/blog/why-45-percent-of-launches-miss-their-date");
     cy.get("dialog[open]").should("not.exist");
   });
 
-  it("modal body is scrollable (overflow-y-auto applied)", () => {
-    cy.contains("Why 45% of product launches").closest("button").click();
-    cy.get("dialog[open]").find(".overflow-y-auto").should("exist");
+  it("the post page shows the post title as its h1", () => {
+    cy.contains("a", "Why 45% of product launches").click();
+    cy.get("h1").should("contain.text", "Why 45% of product launches");
   });
 
-  it("second post opens with its own content", () => {
-    cy.contains("Monte Carlo in plain English").closest("button").click();
-    cy.get("dialog[open]").within(() => {
-      cy.contains("Monte Carlo in plain English").should("be.visible");
-      cy.get("h2").first().should("exist");
+  it("the post page carries the full article body, not just the excerpt", () => {
+    cy.contains("a", "Why 45% of product launches").click();
+    // The full article has headings; an excerpt does not.
+    cy.get("article h2").should("exist");
+  });
+
+  it("the post page offers a way back to the index", () => {
+    cy.contains("a", "Why 45% of product launches").click();
+    cy.contains("a", "All posts").should("have.attr", "href", "/blog");
+  });
+
+  it("a second post renders its own content, not the first one's", () => {
+    cy.contains("a", "Monte Carlo in plain English").click();
+    cy.url().should("include", "/blog/monte-carlo-in-plain-english");
+    cy.get("h1").should("contain.text", "Monte Carlo in plain English");
+    cy.get("article h2").first().should("exist");
+  });
+
+  it("post cards are anchors, so they can be opened in a new tab or copied", () => {
+    // The inverse of the old assertion, and the reason for the change: a
+    // button cannot be middle-clicked, bookmarked, or followed by a crawler.
+    cy.get('a[href^="/blog/"]').each(($a) => {
+      expect($a.attr("href")).to.match(/^\/blog\/[a-z0-9-]+$/);
     });
-  });
-
-  it("all 6 post cards are clickable buttons (not anchor tags)", () => {
-    // Posts should be buttons that open modals, not href links to "#"
-    cy.get("section").last().prev()
-      .find("button")
-      .should("have.length.at.least", 6);
   });
 });
 
