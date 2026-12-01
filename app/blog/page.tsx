@@ -8,6 +8,68 @@ import { ArrowRight } from "lucide-react";
 
 const POSTS: BlogPost[] = [
   {
+    date: "December 2026",
+    category: "Engineering",
+    title: "We audited our own marketing site. Thirty-one things were wrong.",
+    excerpt:
+      "A forecasting product that overstates what it does has a credibility problem, not a copy problem. So we read every page against the code and published what we found.",
+    readTime: "8 min read",
+    content: `
+<h2>Why a marketing site is a product surface</h2>
+<p>SprintHelm exists to tell teams an uncomfortable truth earlier: that the sprint they just committed to has a 62% chance of landing, not a 100% chance. The entire value of that is that the number is honest. A product built on honest forecasting cannot have a marketing site that oversells, because the first thing a new customer does is check whether the thing they were promised is actually there.</p>
+<p>So we read all of it. Every page, every documentation article, every support answer, every legal clause, and we checked each claim against the code that would have to implement it. Thirty-one things did not survive.</p>
+<p>This is the list, and what it cost to find.</p>
+
+<h2>The expensive kind of wrong</h2>
+<p>Most of what we found fell into one category: a published promise that the tier gates would refuse. These are expensive because the customer discovers them by paying.</p>
+<ul>
+  <li><strong>Jira integration was missing from the Pro card.</strong> Jira is unlocked on Pro in the code. The pricing page listed it only under Team, so every Pro buyer was told they would not get the integration they were in fact paying for. Our own FAQ, our docs and our help pages all said Pro+. The pricing page was the single page that got it wrong, and it is the page people read before deciding.</li>
+  <li><strong>The Team plan promised 100 PRD extractions a month.</strong> The route enforces 20, flat, on every paid plan. A Team customer would hit the wall at a fifth of what we sold them, and our Terms say allowances are "as published on the pricing page", which made it a contract term we were not meeting.</li>
+  <li><strong>Custom scoring weights were sold as an Enterprise feature</strong> in two places. There is no gate for them at all. Every plan, including Free, has had them since they shipped. We were charging for something we were already giving away, which costs a conversion and gets discovered in the first five minutes of a trial.</li>
+  <li><strong>CSV export was documented as "available on all plans".</strong> It is Pro and above.</li>
+  <li><strong>The ticket cap said 200.</strong> It was raised to 500 long ago.</li>
+  <li><strong>The signup page, headed "Free forever", listed AI executive summaries and the full Monte Carlo simulation</strong> among its perks. Both are locked on Free. A signup page that advertises the features you are about to be refused is the worst possible place for that mistake.</li>
+</ul>
+
+<h2>The one that cost us signups</h2>
+<p>Three CTAs on the homepage invited visitors to open the Portfolio Simulator with "no account needed". They pointed at the app's portfolio route with a demo parameter attached.</p>
+<p>The app's middleware allowed that demo bypass on exactly one path: the root. Every one of those CTAs landed an interested, un-signed-up visitor on a login wall. The copy was not lying about our intentions, it was describing a feature that existed in the marketing site's imagination and in nobody's code.</p>
+<p>We fixed it in the direction the copy was pointing rather than the direction that was easier: we built the anonymous demo. There is now a fully interactive portfolio demonstration you can use without an account, and the app's demo bypass covers the portfolio route properly, with an explicit path allow-list rather than a prefix match.</p>
+
+<h2>The compliance claims</h2>
+<p>These were the ones we liked least.</p>
+<ul>
+  <li><strong>A support article offered our SOC 2 Type II report under NDA.</strong> Our own Trust Centre says, in bold, that we are not SOC 2 certified. There is no report. One of those two statements was going to be read by a procurement team.</li>
+  <li><strong>Another offered data residency in US-East or AP-Southeast.</strong> We run in the EU and offer no alternative region. Both the DPA and the Trust Centre said so.</li>
+  <li><strong>A published security control claimed backlog data is "processed in memory and not persisted" on Free and Pro.</strong> That is true on Free. On Pro it is false: Jira import is a Pro feature, and every import writes ticket and delivery history to the database. A security representation that is wrong is the worst category of wrong there is, because it is the one a customer relies on without being able to check.</li>
+  <li><strong>Two processors were undisclosed.</strong> The host of our simulation engine and the form backend behind our contact and survey forms appeared in no sub-processor list, in a product that signs DPAs.</li>
+  <li><strong>Our Privacy Policy said this site sets no cookies and runs no analytics</strong> while the survey form wrote to localStorage.</li>
+  <li><strong>Terms capped our liability in pounds sterling</strong> in an otherwise all-euro contract governed by Estonian law.</li>
+  <li><strong>The Terms version stamp had not moved</strong> through four material edits, including a change of operating entity and governing law. A document whose date does not move is worse than one with no date, because it tells a reviewer the content was checked when it was not.</li>
+</ul>
+
+<h2>The guard that was not guarding</h2>
+<p>Our favourite finding, because it is the one with a lesson in it.</p>
+<p>When we removed the false SOC 2 claim, we added a regression test: visit the support page, assert the body does not contain "SOC 2 Type II". Sensible. It passed.</p>
+<p>It would have passed if we had never removed the claim at all. Support articles render into a modal, and the article body only enters the page when its topic link is clicked. The test was asserting the absence of text from a page that never contained it. We had written a test that could only ever pass.</p>
+<p>A negative assertion is only as good as your certainty about what is in the DOM when it runs. We now click through to the article first, and the same mistake turned up in a second spec we had been trusting.</p>
+
+<h2>The quieter category: three names for one thing</h2>
+<p>A feature we have not built was called "Team Benchmarking" in the navigation, "Performance Benchmarks" in the features section, and both "AI Benchmarking" and "Team Benchmarking" on the roadmap. Three names, two of them on the same page, for one thing that does not exist. Read quickly, that is three unbuilt features.</p>
+<p>More broadly, the navigation menu named six features of which exactly one matched a card in the section it scrolled to. Click "Monte Carlo Simulation" and you landed on a card headed "Completion Probability". Both are us; the visitor has to work out that they are the same thing. Meanwhile the Portfolio Simulator, which is the flagship of our Team plan and has its own section on the homepage, was in no menu at all.</p>
+
+<h2>What actually caused this</h2>
+<p>None of it was carelessness in the moment. Every one of these claims was true, aspirational, or harmless when it was written. The site drifted because the product moved and the copy did not, and because the one truth pass we ran covered the pages we thought of as marketing — the homepage, pricing, the roadmap, the legal documents — and never reached the two files holding the documentation and support articles. Those two files turned out to contain most of the fiction, including a complete API reference, with endpoints, bearer tokens, rate-limit headers and webhook signatures, for an API that has never existed.</p>
+<p>The structural fix is not "be more careful". It is to make the claims testable. Plan limits, gate boundaries and compliance statements now have assertions that read the published page and fail the build when it disagrees with the code. Copy that cannot be checked by a machine gets a comment saying which file to check it against.</p>
+
+<h2>What we are not going to do</h2>
+<p>We are not going to pretend this was a tidy-up. A forecasting tool that oversells is doing the precise thing it sells against, and the fact that we had to run this audit at all is the interesting part of the story rather than an embarrassing footnote to it.</p>
+<p>If you find something on this site that the product does not do, tell us and we will fix it the same way: in public, in the direction the copy was pointing if we can build it, and by deleting the claim if we cannot.</p>
+
+<blockquote>A 68% completion probability is only useful if you believe the 68%.</blockquote>
+    `,
+  },
+  {
     date: "March 2026",
     category: "Engineering",
     title: "Why 45% of product launches still miss their date, and what the data actually says",
@@ -290,8 +352,16 @@ export default function BlogPage(): React.JSX.Element {
         <section className="pb-20 px-6 border-t border-border-subtle pt-16 text-center">
           <div className="mx-auto max-w-xl">
             <h2 className="text-h3 font-bold text-text-primary mb-3">New posts in your inbox</h2>
+            {/*
+              Was "We publish roughly twice a month." The newest post before
+              this one was dated March 2026 — nine months earlier — so the
+              cadence claim was the single most visibly false sentence on the
+              site: anyone could check it against the dates directly above.
+              No schedule is honest; a schedule we do not keep is not.
+            */}
             <p className="text-sm text-text-secondary mb-6">
-              We publish roughly twice a month. No newsletters about newsletters.
+              No fixed schedule. We write when we have something worth reading, and
+              you will get an email when we do. No newsletters about newsletters.
             </p>
             <a
               href="mailto:hello@sprinthelm.com?subject=Blog updates"
