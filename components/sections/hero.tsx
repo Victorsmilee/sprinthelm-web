@@ -61,7 +61,7 @@ export function Hero() {
 
             {/* Subheadline */}
             <motion.p {...fadeUp(0.2)} className="text-lg text-text-secondary max-w-lg mb-10 text-balance">
-              SprintHelm runs every project against the real team you have and shows what ships, what slips, and what it costs when leadership forces one more in. Not a dashboard of the past. A forecast you can commit to, with math your CFO can trace.
+              SprintHelm is for product and engineering leaders carrying more commitments than capacity. It runs every project against the team you actually have and shows what ships, what slips, and what it costs when leadership forces one more in. Not a dashboard of the past. A forecast you can commit to, with math your CFO can trace.
             </motion.p>
 
             {/* CTAs */}
