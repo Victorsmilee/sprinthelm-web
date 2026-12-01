@@ -1,6 +1,7 @@
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, BookOpen } from "lucide-react";
+import { appSignupUrl } from "@/lib/site";
 
 export const metadata = {
   title: "Our Story, SprintHelm",
@@ -8,7 +9,7 @@ export const metadata = {
     "Why we built SprintHelm: the frustration of committing to plans we knew wouldn't hold, the idea of simulating a sprint before living it, the mistakes we made, and how we build.",
 };
 
-const APP_SIGNUP = "https://app.sprinthelm.com/signup?plan=free";
+const APP_SIGNUP = appSignupUrl("free");
 
 /**
  * Long-form founder narrative. Distinct from /about (positioning + values):

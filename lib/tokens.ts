@@ -28,7 +28,11 @@ export const colors = {
 export const spacing = {
   base: 8,
   section: { desktop: 96, tablet: 64, mobile: 48 },
-  maxContent: 1200,
+  // tailwind.config.ts moved `content` to 1440px in #67 and this was left on
+  // 1200, so the two sources of the same value disagreed. Tailwind's is the
+  // one that renders; this one is read by design docs and by anything
+  // computing a layout in JS, which is exactly how a 240px discrepancy ships.
+  maxContent: 1440,
   maxProse: 640,
 } as const;
 

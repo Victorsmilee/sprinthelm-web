@@ -6,8 +6,9 @@ import { ArrowRight, Check, Loader2 } from "lucide-react"; // Check used in PERK
 import { Button } from "@/components/ui/button";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { APP_URL } from "@/lib/site";
 
-const APP_URL = "https://app.sprinthelm.com";
+// APP_URL was a private copy of the same string that lib/site.ts now owns.
 
 // This page is headed "Free forever", so every line here must be unlocked on
 // Free in TIER_GATE_MAP. Two were not: monte_carlo_full is free:false and
@@ -32,6 +33,11 @@ export default function SignupPage() {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
+    // Reset on a blocked or delayed navigation. window.location.href does not
+    // unmount this component if the browser blocks or delays the navigation
+    // (an extension, an offline tab, a blocked popup), and nothing else ever
+    // cleared this flag, so the button span forever with no way back.
+    window.setTimeout(() => setLoading(false), 8000);
     // Redirect to app signup with email pre-filled
     window.location.href = `${APP_URL}/signup?email=${encodeURIComponent(email)}`;
   }

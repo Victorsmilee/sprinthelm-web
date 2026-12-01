@@ -17,6 +17,11 @@ const ROUTES: Route[] = [
   { path: "/contact/enterprise", priority: 0.6, changeFrequency: "yearly" },
   { path: "/demo", priority: 0.9, changeFrequency: "monthly" },
   { path: "/docs", priority: 0.9, changeFrequency: "weekly" },
+  // Was absent since the page shipped in June, alongside having no inbound
+  // link anywhere on the site: unreachable by a visitor AND invisible to a
+  // crawler, which is as close to unpublished as a live route gets. It is now
+  // linked from /docs' Jira article and from /support's Integrations column.
+  { path: "/help/jira-integration", priority: 0.5, changeFrequency: "monthly" },
   { path: "/dpa", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
   { path: "/roadmap", priority: 0.7, changeFrequency: "weekly" },
