@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Can you deliver the product roadmap? Know before you commit.",
     description:
-      "Portfolio delivery forecasting for engineering leaders. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
+      "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
     url: "https://sprinthelm.com",
     siteName: "SprintHelm",
     type: "website",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Can you deliver the product roadmap? Know before you commit.",
     description:
-      "Portfolio delivery forecasting for engineering leaders. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
+      "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
   },
   robots: {
     index: true,
