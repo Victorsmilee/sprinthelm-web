@@ -80,7 +80,7 @@ const TIERS = [
       // "benchmark label" dropped: no benchmarking exists in the product.
       "Sprint ROI Calculator",
       // Support promise reworded to something one team can actually staff.
-      "Email support within one business day",
+      "Email support, 48 to 72 hours",
     ],
   },
   {

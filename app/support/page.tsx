@@ -7,7 +7,10 @@ import { DocModal, type DocEntry } from "@/components/ui/doc-modal";
 import { SUPPORT_CONTENT } from "@/lib/support-content";
 import { MessageCircle, Mail, Clock, ArrowRight } from "lucide-react";
 
-export const dynamic = "force-dynamic";
+// Was `export const dynamic = "force-dynamic"`. Nothing on this page reads a
+// request: the topics, the SLA table and every article body are module-level
+// constants. Forcing dynamic rendering opted a static page out of the CDN for
+// no benefit.
 
 const SLAS = [
   {
@@ -18,8 +21,8 @@ const SLAS = [
   },
   {
     plan: "Pro",
-    channel: "Priority email",
-    response: "24 hours",
+    channel: "Email",
+    response: "48 to 72 hours",
     color: "text-accent",
   },
   {
@@ -37,8 +40,18 @@ const SLAS = [
 ];
 // Truth pass 2026-08-04: this table is a published support promise, so it must
 // describe a rota we actually staff. Removed "live chat" (no such channel
-// exists) and the "4h P1/P2" SLA (implies 24/5 on-call we do not run). Pro's
-// "24 hours" reads as a clock-hours SLA; kept, but revisit if it slips.
+// exists) and the "4h P1/P2" SLA (implies 24/5 on-call we do not run).
+//
+// Revisited 2026-12-01. Pro read "Priority email / 24 hours", which broke the
+// ladder twice over: it gave Pro the SAME channel as Team, and a BETTER
+// number (24 clock-hours beats 1 business day across a weekend), so Team's
+// support line stopped being an upgrade reason at all. It also disagreed with
+// planCatalog.ts in the app, which promises Pro "within one business day" on
+// the plan card and inside the upgrade-confirmation email.
+//
+// Founder decision: Pro is email at 48 to 72 hours. "Priority" is now the
+// Team differentiator and nothing here promises clock-hours. planCatalog.ts
+// and the pricing page are updated to match; if you change one, change all.
 
 type TopicLink = { label: string; section: string };
 
@@ -204,8 +217,16 @@ export default function SupportPage(): React.JSX.Element {
                 <MessageCircle size={20} className="text-accent" />
               </div>
               <h3 className="text-base font-bold text-text-primary mb-2">Enterprise support</h3>
+              {/*
+                Was "SLA-backed support with a dedicated Customer Success
+                Manager" — two sections below the table row that says "Agreed
+                in your contract", and the same claim the 2026-08-04 pass
+                removed from the pricing page and /contact/enterprise for
+                implying an on-call rota and a staffed CSM function we do not
+                have. It is what the contract says it is.
+              */}
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
-                SLA-backed support with a dedicated Customer Success Manager.
+                A named contact and a response time agreed in your contract.
               </p>
               <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
                 hello@sprinthelm.com
