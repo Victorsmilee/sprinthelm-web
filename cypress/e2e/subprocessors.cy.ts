@@ -85,11 +85,31 @@ describe("the DPA sub-processor list matches the Privacy Policy", () => {
     });
   }
 
-  it("covers the new sub-processors in the transfer mechanism", () => {
+  it("covers the non-EEA sub-processors in the transfer mechanism", () => {
     // Naming a processor but omitting it from the SCC paragraph leaves the
     // transfer basis undeclared, which is the half-done version of this fix.
     cy.contains("Standard Contractual Clauses").should("exist");
-    cy.get("body").should("contain.text", "Railway, Formspree (United States)");
+    cy.get("body").should("contain.text", "Formspree (United States)");
+  });
+
+  it("does NOT list Railway as an outbound transfer", () => {
+    // Railway was in this paragraph until its region was established. It is
+    // EU West (Amsterdam), so an EEA-to-EEA transfer needs no transfer
+    // mechanism, and naming one here would imply the data leaves the EEA when
+    // it does not. This assertion is the inverse of the one it replaces, and
+    // was changed because the fact changed, not to make the suite pass.
+    cy.get("body").then(($b) => {
+      const text = $b.text();
+      const scc = text.slice(
+        Math.max(0, text.indexOf("Where sub-processors are located outside the EEA")),
+      );
+      const paragraph = scc.slice(0, scc.indexOf("transfer mechanism") + 20);
+      expect(paragraph, "SCC paragraph must not name Railway").to.not.contain("Railway");
+    });
+  });
+
+  it("states the engine's region where it lists the engine", () => {
+    cy.contains("Railway, EU West region, Amsterdam, Netherlands").should("exist");
   });
 });
 
@@ -103,5 +123,49 @@ describe("legal documents carry a version that moves with material change", () =
   it("the DPA shows its last-updated date", () => {
     cy.visit("/dpa");
     cy.contains("Last updated: December 2026").should("exist");
+  });
+});
+
+describe("the EU data claim names where processing happens", () => {
+  beforeEach(() => cy.visit("/security"));
+
+  it("claims the EU for stored AND processed data", () => {
+    // This spec asserted the opposite between 09:00 and 11:00 on 2026-12-01,
+    // while the engine's region was unknown: it required the combined claim to
+    // be ABSENT. Railway was then confirmed EU West (Amsterdam), single
+    // replica, so the claim is evidenced and the assertion is inverted back on
+    // purpose rather than quietly dropped.
+    cy.contains("All customer data is stored and processed in the EU").should("exist");
+  });
+
+  it("names the engine in the claim, not only in the internal evidence field", () => {
+    // /security renders control.claim and nothing else. An earlier version of
+    // this test asserted on the evidence string and would have failed in CI,
+    // because no visitor ever sees it.
+    cy.contains("in transit through the simulation engine").should("exist");
+  });
+
+  it("lists every sub-processor the DPA and Privacy Policy list", () => {
+    // This table is what a security reviewer reads. It listed six while the two
+    // legal documents listed eleven.
+    for (const name of [
+      "Supabase",
+      "Railway",
+      "Vercel",
+      "Upstash",
+      "Sentry",
+      "Stripe",
+      "Anthropic",
+      "Resend",
+      "Formspree",
+      "Google",
+      "Atlassian",
+    ]) {
+      cy.contains(name).should("exist");
+    }
+  });
+
+  it("gives Railway its confirmed region", () => {
+    cy.contains("EU (West, Amsterdam)").should("exist");
   });
 });

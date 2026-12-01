@@ -20,8 +20,23 @@ describe("footer product navigation", () => {
     cy.get("footer").contains("a", "Portfolio Simulator").should("have.attr", "href", "/#portfolio");
   });
 
-  it("links to the on-page demo", () => {
-    cy.get("footer").contains("a", "See it on sample data").should("have.attr", "href", "/#demo");
+  it("links to the interactive demo page", () => {
+    // Was the /#demo homepage section while the /demo route lived on an
+    // unmerged branch. Now the real page.
+    cy.get("footer").contains("a", "See it on sample data").should("have.attr", "href", "/demo");
+  });
+
+  it("every footer link to an internal page resolves, not just the anchors", () => {
+    // The anchor test below only covers hrefs starting "/#". A footer link to
+    // a route that does not exist returns a 404 on every page of the site and
+    // nothing in the UI reveals it, so request each one.
+    cy.get('footer a[href^="/"]:not([href^="/#"])').then(($as) => {
+      const hrefs = [...new Set([...$as].map((a) => a.getAttribute("href") || ""))];
+      expect(hrefs.length, "found internal footer links").to.be.greaterThan(0);
+      for (const href of hrefs) {
+        cy.request(href).its("status").should("eq", 200);
+      }
+    });
   });
 
   it("every footer anchor into the homepage points at a section that exists", () => {

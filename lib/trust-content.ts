@@ -102,9 +102,20 @@ export const CONTROL_DOMAINS: ControlDomain[] = [
     summary: "Your backlog is your roadmap. We hold as little of it as possible, in the EU, and never train on it.",
     controls: [
       {
-        claim: "All customer data is stored and processed in the EU",
+        // This was split in two on 2026-12-01, because the engine that computes
+        // every forecast runs separately from the database and its region was
+        // not recorded anywhere, which made the combined claim unevidenced.
+        // Confirmed the same day from the Railway service's own Scale panel:
+        // EU West (Amsterdam), single replica, multi-region unavailable on the
+        // plan in use, so nothing serves it from another region. Recombined,
+        // and now evidenced for both halves rather than only for storage.
+        // The claim carries the detail because `evidence` is internal: the
+        // security page renders control.claim and nothing else, so anything
+        // stated only in evidence is invisible to the reader it is meant for.
+        claim:
+          "All customer data is stored and processed in the EU, both at rest in the database and in transit through the simulation engine",
         status: "in-place",
-        evidence: "Supabase EU West Europe region",
+        evidence: "Supabase EU West Europe region; simulation engine on Railway EU West, Amsterdam",
       },
       {
         claim:
@@ -233,9 +244,41 @@ export interface SubProcessor {
   location: string;
 }
 
+// Must stay in step with the sub-processor clause in the DPA and the processor
+// cards in the Privacy Policy. On 2026-12-01 this table listed six while those
+// two listed eleven: Railway, Upstash, Sentry, Formspree and Google were in
+// both legal documents and missing from the one table a security reviewer
+// actually reads on /security. Locations below are each traceable: Railway from
+// its own Scale panel, Sentry from the EU-region configuration recorded in the
+// Privacy Policy, Formspree and Upstash from the DPA's own transfer clause.
 export const SUBPROCESSORS: SubProcessor[] = [
   { name: "Supabase", purpose: "Database, authentication and file storage", location: "EU (West Europe)" },
+  {
+    name: "Railway",
+    purpose: "Simulation engine; computes each forecast and retains no copy",
+    location: "EU (West, Amsterdam)",
+  },
   { name: "Vercel", purpose: "Application hosting and edge network", location: "Global CDN" },
+  {
+    name: "Upstash",
+    purpose: "API rate limiting; holds a short-lived request counter, no backlog data",
+    location: "Outside the EEA, under SCCs",
+  },
+  {
+    name: "Sentry",
+    purpose: "Error monitoring; receives no request bodies, cookies or customer data",
+    location: "EU (Germany)",
+  },
+  {
+    name: "Formspree",
+    purpose: "Delivers the optional research survey on the marketing site",
+    location: "United States",
+  },
+  {
+    name: "Google",
+    purpose: "Sign-in only, and only if you choose Continue with Google",
+    location: "United States",
+  },
   { name: "Stripe", purpose: "Payment processing and subscription billing", location: "US / EU" },
   { name: "Anthropic", purpose: "AI summary and PRD extraction inference", location: "United States" },
   { name: "Resend", purpose: "Transactional email delivery", location: "United States" },
