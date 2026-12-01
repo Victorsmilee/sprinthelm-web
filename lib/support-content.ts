@@ -219,7 +219,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>SprintHelm accepts all major credit and debit cards (Visa, Mastercard, American Express). Enterprise plans can be invoiced. We do not accept PayPal or bank transfers for self-serve plans.</p>
 
 <h2>Billing cycle</h2>
-<p>Plans are billed monthly by default. Annual billing is available at a 20% discount — contact support to switch to annual billing.</p>
+<p>Plans are billed monthly. There is no annual billing option today: every plan has a single monthly price, and there is no annual price to discount. If paying yearly would help you, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we will tell you honestly whether we can set it up.</p>
     `,
   },
   {

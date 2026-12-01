@@ -11,10 +11,36 @@ import Reveal from "@/components/motion/Reveal";
 // /roadmap until they ship.
 const INTEGRATIONS = ["Jira", "CSV", "JSON"];
 
+/*
+ * Every figure here traces to ONE table: Figure 2, "Better Project Outcomes",
+ * in PMI's Pulse of the Profession 2021 (Beyond Agility), p.4. The question
+ * is "In your estimation, what percentage of the projects completed within
+ * your organization in the past 12 months…", global mean percentages:
+ *
+ *            Met goals  Within budget  On time  Scope creep  Deemed failures
+ *   2019        68%          57%         51%        37%           15%
+ *   2020        69%          59%         53%        35%           13%
+ *   2021        73%          62%         55%        34%           12%
+ *
+ * The three figures below are the 2021 column: 100-55 = 45 not on time, 34
+ * scope creep, 12 deemed failures.
+ *
+ * WHAT WAS HERE BEFORE. Three figures credited to "PMI / State of Product
+ * Leadership, 2025" — a report that is not PMI's and a year PMI has not
+ * published a Pulse for. Only one of the three (45%) was traceable to PMI at
+ * all; "78% of PMs say stakeholder alignment is their #1 challenge" and "20%
+ * miss revenue targets entirely" were in no source we could produce. A
+ * forecasting product citing numbers it cannot show is the specific thing it
+ * sells against, so they are replaced with figures from the same table as the
+ * one that survived rather than re-sourced individually.
+ *
+ * PMI counts "projects", not "product launches" — the labels say projects.
+ */
 const STATS = [
-  { value: 78,    suffix: "%",  label: "of PMs say stakeholder alignment is their #1 challenge" },
-  { value: 45,    suffix: "%",  label: "of product launches miss their target date" },
-  { value: 20,    suffix: "%",  label: "miss revenue targets entirely" },
+  { value: 45,    suffix: "%",  label: "of projects are not delivered on time" },
+  { value: 34,    suffix: "%",  label: "experience scope creep before they ship" },
+  { value: 12,    suffix: "%",  label: "are written off as outright failures" },
+  // Ours, not PMI's — and footnoted separately below for that reason.
   { value: 60,    suffix: "s",  label: "for SprintHelm to surface the risk", prefix: "<" },
 ];
 
@@ -95,7 +121,18 @@ export function SocialProof() {
           ))}
         </Reveal>
         <p className="text-caption text-text-disabled text-center pt-4">
-          First three figures: PMI / State of Product Leadership, 2025
+          First three figures: PMI,{" "}
+          <a
+            href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pmi_pulse_2021.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-text-secondary"
+          >
+            Pulse of the Profession 2021
+          </a>
+          , Figure 2 &mdash; 55% of projects completed on time, 34% experienced scope
+          creep, 12% deemed failures (global mean, preceding 12 months). The fourth is
+          ours, measured on the demo backlog.
         </p>
       </div>
     </section>

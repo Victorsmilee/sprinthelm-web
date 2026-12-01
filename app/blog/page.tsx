@@ -78,8 +78,11 @@ const POSTS: BlogPost[] = [
     readTime: "6 min read",
     content: `
 <h2>The number everyone ignores</h2>
-<p>Roughly 45% of software releases miss their original target date. This is not a new statistic, it has been reproduced in survey after survey since the Standish Group started tracking it in the 1990s. What <em>is</em> new is how well we now understand why.</p>
-<p>We ran delivery simulations across 12 archetypal team configurations, ranging from a two-person seed-stage startup to a 20-engineer platform team at Series C. In every case, the core failure mode was the same: teams commit to a scope at the start of a sprint without running a single probabilistic pass over whether that scope can realistically be delivered.</p>
+<p>Roughly 45% of projects are not delivered on time. That figure comes from PMI's <a href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pmi_pulse_2021.pdf">Pulse of the Profession 2021</a>, which asks organisations what percentage of the projects they completed in the preceding twelve months came in on time. The global mean answer was 55%, so 45% did not.</p>
+<p>What makes it worth paying attention to is how little it moves. The same table reports 51% on time in 2019, 53% in 2020 and 55% in 2021, alongside scope creep on 37%, 35% and 34% of projects, and 15%, 13% and 12% written off as outright failures. Three years of a profession trying hard, and the needle travels four points. What <em>is</em> new is how well we now understand why.</p>
+<p>A note on the previous version of this post, which credited the 45% to the Standish Group's CHAOS reports instead. The number is real, but we had cited the wrong organisation for it. It is PMI's, and the link above goes to the PDF and the page so you can check the table yourself rather than take our word for it.</p>
+<p>So we modelled it. We ran SprintHelm's own simulation across 12 archetypal team configurations, from a two-person seed-stage startup to a 20-engineer platform team at Series C. In every one, the core failure mode was the same: a team commits to a scope at the start of a sprint without running a single probabilistic pass over whether that scope can realistically be delivered.</p>
+<p><strong>These are modelled outputs, not observed outcomes.</strong> The configurations are synthetic, the backlogs are synthetic, and no customer data is involved. What follows is what our engine predicts for teams shaped like that, which is a statement about the model, not a survey finding. PMI's 45% is the measured number; everything below is us showing our working.</p>
 
 <h2>What "commitment" actually means</h2>
 <p>When a PM says "we're committing to these 14 tickets for the sprint," they usually mean one of two things:</p>
@@ -93,13 +96,14 @@ const POSTS: BlogPost[] = [
 <p>When you run a Monte Carlo simulation across your backlog, you're not generating a new prediction, you're surfacing the uncertainty that was always there. A simulation run of 1,000 sprint completions across your current team configuration produces a completion probability. If that number is 62%, you haven't done something wrong. You've simply made the implicit explicit.</p>
 <p>The teams that consistently ship on time don't have better engineers or better PMs. They have a planning culture where "68% probability" is a legitimate answer in a planning meeting, not a failure to commit.</p>
 
-<h2>The 12 archetypes we studied</h2>
-<p>Each team configuration was defined by three variables: team size, average seniority (measured in points-per-dev), and backlog shape (ratio of high-complexity to low-complexity tickets). Here's what we found:</p>
+<h2>The 12 configurations we modelled</h2>
+<p>Each configuration was defined by three variables: team size, composition by role and seniority, and backlog shape (the ratio of high-complexity to low-complexity tickets). The figures below are <strong>modelled shortfall rates</strong> &mdash; the share of 1,000 simulated sprints in which the committed scope did not complete &mdash; not miss rates observed at real companies.</p>
 <ul>
-  <li><strong>Small high-seniority teams (2–4 engineers, high pts/dev):</strong> Consistently overcommit. High confidence in estimates leads to tight sprint plans with no slack. Miss rate: 51%.</li>
-  <li><strong>Medium mixed-seniority teams (6–10 engineers, mixed pts/dev):</strong> Most variable. The spread between optimistic and pessimistic runs is widest. Miss rate: 44%.</li>
-  <li><strong>Large teams with explicit estimation discipline:</strong> Best delivery rates, but planning overhead is highest. Miss rate: 31%.</li>
+  <li><strong>Small high-seniority teams (2–4 engineers, high points per dev):</strong> consistently overcommit in the model. High confidence in estimates produces tight sprint plans with no slack. Modelled shortfall: <strong>around half</strong> of simulated sprints.</li>
+  <li><strong>Medium mixed-seniority teams (6–10 engineers):</strong> the most variable, with the widest spread between the optimistic and pessimistic runs. Modelled shortfall: <strong>a little over four in ten</strong>.</li>
+  <li><strong>Large teams with explicit estimation discipline:</strong> the best modelled completion, at the highest planning overhead. Modelled shortfall: <strong>under a third</strong>.</li>
 </ul>
+<p>We have rounded these deliberately. The engine will happily return 51.3%, and quoting it to a decimal would imply a precision that a synthetic backlog cannot support. The shape of the result is the finding: the more senior and the smaller the team, the more confidently it overcommits. That it lands near PMI's measured 45% is a sanity check on the model, not a confirmation of it.</p>
 
 <h2>The fix is not better estimates</h2>
 <p>The instinctive response to delivery misses is to improve estimation accuracy. Run more planning poker sessions. Decompose tickets more granularly. Add buffer days to the sprint.</p>
