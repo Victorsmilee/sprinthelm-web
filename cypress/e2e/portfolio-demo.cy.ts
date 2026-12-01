@@ -35,14 +35,19 @@ describe("/demo — interactive portfolio demonstration", () => {
     cy.contains("Leadership adds one more project").should("be.visible");
   });
 
-  it("labels itself a demonstration and does not claim customer results", () => {
+  it("labels itself a demonstration and disclaims customer results", () => {
     cy.contains("Demonstration using a sample portfolio").should("be.visible");
-    cy.get("body").should("not.contain.text", "customer results");
+    // This used to assert the body did NOT contain "customer results", which
+    // was wrong in the most instructive way: the page's own disclaimer is
+    // "These are computed figures, not customer results", so the honest
+    // sentence tripped the check written to enforce honesty. Assert the
+    // disclaimer is PRESENT, which is the thing actually worth guarding.
+    cy.contains("not customer results").should("be.visible");
   });
 
-  it("is reachable with no account and says Portfolio is on Team", () => {
+  it("is reachable with no account and says which plan the Portfolio is on", () => {
     cy.get('a[href*="/signup"]').should("exist");
-    cy.contains("The Portfolio Simulator is on Team").should("be.visible");
+    cy.contains("which is on the Team plan").should("be.visible");
   });
 });
 
