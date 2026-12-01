@@ -26,12 +26,16 @@ import Reveal from "@/components/motion/Reveal";
  *   - 20% sprint buffer, so 80% of base capacity is committable
  *       lib/sprintBuffer.ts  (SPRINT_BUFFER_FACTOR)
  *
- * DELIBERATELY NOT STATED: the number of Monte Carlo iterations and the
- * sampling distribution. Those live in the Python engine, not in either
- * repository on this site's side, so they could not be verified while writing
- * this and are described qualitatively instead. Other pages of this site say
- * "1,000 runs"; if that figure is confirmed it belongs here too, and if it is
- * wrong it needs correcting there rather than repeating here.
+ *   - 1,000 Monte Carlo runs per forecast
+ *       confirmed by the product owner on 2026-12-01. This one is NOT readable
+ *       from either repository on this site's side: the simulation lives in the
+ *       Python engine. It was left out of the first version of this section for
+ *       exactly that reason, and added once confirmed. If the engine's run count
+ *       ever changes, this section, the FAQ and the three other pages that state
+ *       it all have to change together.
+ *
+ * STILL NOT STATED: the sampling distribution, which is also engine-side and
+ * has not been confirmed. The copy describes the variation qualitatively.
  */
 
 const STEPS: { n: string; title: string; body: string; detail: string }[] = [
@@ -59,9 +63,9 @@ const STEPS: { n: string; title: string; body: string; detail: string }[] = [
   {
     n: "04",
     title: "The plan is simulated, not calculated",
-    body: "Each run varies how long the work takes, in the way real work varies, and the forecast is the distribution of those runs rather than any single one.",
+    body: "The plan is run 1,000 times. Each run varies how long the work takes, in the way real work varies, and the forecast is the distribution of those runs rather than any single one.",
     detail:
-      "This is why the output is a probability and not a date. A 68% completion probability means roughly two runs in three finished the committed scope in time, which is a statement about risk you can argue with, not a prediction you can only accept or reject.",
+      "This is why the output is a probability and not a date. A 68% completion probability means roughly 680 of those 1,000 runs finished the committed scope in time, which is a statement about risk you can argue with, not a prediction you can only accept or reject.",
   },
   {
     n: "05",

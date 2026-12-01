@@ -78,11 +78,16 @@ describe("methodology section", () => {
     });
   });
 
-  it("does NOT assert a Monte Carlo iteration count it cannot verify", () => {
-    // The run count lives in the Python engine, which is not in this repo or
-    // the app repo. Other pages say "1,000 runs"; until that is confirmed at
-    // the source, this section describes the simulation qualitatively. If the
-    // figure is verified, add it here AND update this test deliberately.
-    cy.get("#methodology").should("not.contain.text", "1,000");
+  it("states the confirmed Monte Carlo run count", () => {
+    // Confirmed by the product owner on 2026-12-01. This test previously
+    // asserted the OPPOSITE — that the section must not contain "1,000" —
+    // because the figure is engine-side and could not be verified from either
+    // repository. It was inverted deliberately when the figure was confirmed,
+    // which is the point: the number changed status, so the test changed with
+    // it rather than being quietly relaxed.
+    cy.get("#methodology").within(() => {
+      cy.contains("run 1,000 times").should("exist");
+      cy.contains("680 of those 1,000 runs").should("exist");
+    });
   });
 });
