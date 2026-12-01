@@ -68,7 +68,11 @@ describe("the methodology section still says so explicitly", () => {
   });
 
   it("the comparison section agrees with it", () => {
-    cy.contains("A forecast built from assumptions you can see and change").should("exist");
+    // Must match components/sections/comparison.tsx. "Interrogate" is the verb
+    // the methodology section uses, and the point of this assertion is that
+    // both sections say the same thing in the same words. If the row is
+    // reworded again, reword it here too rather than loosening the match.
+    cy.contains("A forecast you can interrogate, with every input on screen").should("exist");
   });
 });
 
