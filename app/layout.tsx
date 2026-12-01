@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   // absolute URL, and link previews / canonicals break.
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "SprintHelm, Delivery Decision Intelligence Before You Commit",
+  title: "SprintHelm, Delivery & Portfolio Intelligence Before You Commit",
   description:
     "Forecast delivery across every project against the capacity of the team you configure. Know what ships, what slips, and what one more project costs, before you commit to the product roadmap. Start for free, no payment card.",
   keywords: [

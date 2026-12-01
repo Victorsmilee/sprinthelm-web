@@ -83,8 +83,10 @@ describe("the methodology section still says so explicitly", () => {
  * Forecasting" and "AI Delivery & Portfolio Intelligence" in the three places
  * a visitor meets first: the browser tab, the hero badge and the share card.
  * Three names for one product reads as three products, or as a company that
- * has not decided what it sells. "Delivery Decision Intelligence" is the
- * canonical term, chosen 2026-12-01.
+ * has not decided what it sells. "Delivery & Portfolio Intelligence" is the
+ * canonical term, chosen 2026-12-01. It replaced the same day's earlier pick,
+ * "Delivery Decision Intelligence", which is therefore retired below — a term
+ * we stopped using is exactly what this guard exists to catch.
  *
  * This guards the positioning slots, not every sentence. Prose may still say
  * "forecast", "sprint planning" or "portfolio planning" — those describe what
@@ -92,23 +94,39 @@ describe("the methodology section still says so explicitly", () => {
  * docs/POSITIONING-AND-HISTORICAL-DATA-PLAN.md.
  */
 describe("the product has one name", () => {
+  const CANONICAL = "Delivery & Portfolio Intelligence";
+
   const RETIRED = [
     "Portfolio Delivery Forecasting",
     "AI Delivery & Portfolio Intelligence",
     "AI-powered delivery intelligence",
+    "Delivery Decision Intelligence",
   ];
+
+  /*
+   * React escapes `&` to `&amp;` in rendered text, so a raw-HTML `includes()`
+   * of a term containing an ampersand never matches what is actually on the
+   * page. Decoding first is what makes the "AI Delivery & Portfolio
+   * Intelligence" entry above able to fire at all — before this, that entry
+   * was dead and would have passed on a page that used the term.
+   *
+   * Only the entities that can appear inside these terms are decoded; this is
+   * a targeted fix, not a general HTML parser.
+   */
+  const decodeEntities = (html: string): string =>
+    html.replace(/&amp;/g, "&").replace(/&#x26;/gi, "&").replace(/&#38;/g, "&");
 
   it("the homepage leads with the canonical term", () => {
     cy.visit("/");
-    cy.title().should("contain", "Delivery Decision Intelligence");
-    cy.get("#hero").should("contain.text", "Delivery Decision Intelligence");
+    cy.title().should("contain", CANONICAL);
+    cy.get("#hero").should("contain.text", CANONICAL);
   });
 
   it("no retired category term survives on any public page", () => {
     const offenders: string[] = [];
     sitemapPaths().each((route: string) => {
       cy.request(route).then((res) => {
-        const html = String(res.body);
+        const html = decodeEntities(String(res.body));
         RETIRED.forEach((term) => {
           if (html.includes(term)) offenders.push(`${route} :: ${term}`);
         });

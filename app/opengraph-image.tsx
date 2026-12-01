@@ -5,7 +5,7 @@ import { renderOgCard, OG_SIZE } from "@/lib/seo/og-card";
 // route segment, so they cannot be re-exported from the shared module — only
 // the card's layout is shared, via renderOgCard.
 export const runtime = "nodejs";
-export const alt = "SprintHelm, Delivery Decision Intelligence";
+export const alt = "SprintHelm, Delivery & Portfolio Intelligence";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 

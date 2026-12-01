@@ -87,7 +87,7 @@ describe("the 60-second clarity rule", () => {
   beforeEach(() => cy.visit("/"));
 
   it("Q1: what is it", () => {
-    cy.title().should("contain", "Delivery Decision Intelligence");
+    cy.title().should("contain", "Delivery & Portfolio Intelligence");
   });
 
   it("Q2: who is it for", () => {
