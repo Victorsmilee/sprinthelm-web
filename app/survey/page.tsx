@@ -45,7 +45,7 @@ export default function SurveyPage(): React.ReactElement {
               </p>
               <p className="text-sm text-text-secondary leading-relaxed">
                 The outcome: fewer missed deadlines, clearer conversations with stakeholders,
-                and sprint plans your team can actually stand behind, in under 60 seconds.
+                and sprint plans your team can actually stand behind.
               </p>
             </div>
 

@@ -17,7 +17,7 @@ const PROBLEMS = [
   {
     icon: AlertTriangle,
     title: "45% of product launches miss their target date. 20% miss revenue targets.",
-    body: "This is the default for every software company between seed and Series C, not an exceptional bad year. (PMI 2025)",
+    body: "This is the default for every software company between seed and Series C, not an exceptional bad year. Figures from published industry research, not from SprintHelm data.",
   },
 ];
 

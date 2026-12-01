@@ -40,7 +40,7 @@ export function Cta() {
             </Button>
           </div>
           <p className="text-caption text-text-disabled mt-6">
-            No payment card. No Jira connection required. Results in under 60 seconds.
+            No payment card. No Jira connection required. See a worked forecast before you sign up.
           </p>
           </div>
         </Reveal>

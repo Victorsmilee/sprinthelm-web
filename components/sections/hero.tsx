@@ -82,7 +82,7 @@ export function Hero() {
 
             {/* Trust caption */}
             <motion.p {...fadeUp(0.35)} className="text-caption text-text-disabled">
-              Start for free, no payment cards required. No Jira connection required. Results in under 60 seconds.
+              Start for free, no payment cards required. No Jira connection required. See a worked forecast before you sign up.
             </motion.p>
 
           </div>

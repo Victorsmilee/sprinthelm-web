@@ -11,11 +11,16 @@ import Reveal from "@/components/motion/Reveal";
 // /roadmap until they ship.
 const INTEGRATIONS = ["Jira", "CSV", "JSON"];
 
-const STATS = [
+// Explicit type: `prefix` is optional and no current stat uses it. Without
+// this annotation TypeScript narrows the array to the shape of whatever
+// happens to be in it, and the renderer's stat.prefix stops compiling the
+// moment the last prefixed stat is removed — which is exactly what happened
+// when the unmeasured "<60s" tile came out.
+const STATS: { value: number; suffix: string; label: string; prefix?: string }[] = [
   { value: 78,    suffix: "%",  label: "of PMs say stakeholder alignment is their #1 challenge" },
   { value: 45,    suffix: "%",  label: "of product launches miss their target date" },
   { value: 20,    suffix: "%",  label: "miss revenue targets entirely" },
-  { value: 60,    suffix: "s",  label: "for SprintHelm to surface the risk", prefix: "<" },
+  { value: 1000,  suffix: "",   label: "Monte Carlo runs behind every forecast" },
 ];
 
 function CountUp({ to, suffix, prefix, decimal }: {
@@ -95,7 +100,7 @@ export function SocialProof() {
           ))}
         </Reveal>
         <p className="text-caption text-text-disabled text-center pt-4">
-          First three figures: PMI / State of Product Leadership, 2025
+          Industry survey figures, reproduced across published research on product delivery. Not SprintHelm measurements.
         </p>
       </div>
     </section>

@@ -102,7 +102,7 @@ export default function SignupPage() {
                   </Button>
                 </form>
                 <p className="text-caption text-text-disabled mt-4 text-center">
-                  No payment card. No Jira connection required. Results in under 60 seconds.
+                  No payment card. No Jira connection required. Nothing is charged on the Free plan.
                 </p>
 
                 <div className="mt-6 pt-6 border-t border-border-subtle">

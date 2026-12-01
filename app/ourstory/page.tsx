@@ -185,7 +185,7 @@ export default function OurStoryPage() {
         <section className="py-20 px-6 text-center border-t border-border-subtle">
           <div className="mx-auto max-w-xl">
             <h2 className="text-h2 font-bold text-text-primary mb-4">See your first sprint before you live it.</h2>
-            <p className="text-text-secondary mb-8">Start for free, no payment cards required. Results in under 60 seconds.</p>
+            <p className="text-text-secondary mb-8">Start for free, no payment cards required. See a worked forecast before you sign up.</p>
             <a
               href={APP_SIGNUP}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent/90 transition-colors duration-200"

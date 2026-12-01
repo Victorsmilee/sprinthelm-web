@@ -25,7 +25,7 @@ import { Check, Minus } from "lucide-react";
 const ROWS: { before: string; after: string }[] = [
   {
     before: "Roadmap commitments based on estimates and gut feel",
-    after: "A forecast built from assumptions you can see and change",
+    after: "A forecast you can interrogate, with every input on screen",
   },
   {
     before: "Projects weighed one at a time",
