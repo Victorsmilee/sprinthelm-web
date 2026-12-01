@@ -85,11 +85,31 @@ describe("the DPA sub-processor list matches the Privacy Policy", () => {
     });
   }
 
-  it("covers the new sub-processors in the transfer mechanism", () => {
+  it("covers the non-EEA sub-processors in the transfer mechanism", () => {
     // Naming a processor but omitting it from the SCC paragraph leaves the
     // transfer basis undeclared, which is the half-done version of this fix.
     cy.contains("Standard Contractual Clauses").should("exist");
-    cy.get("body").should("contain.text", "Railway, Formspree (United States)");
+    cy.get("body").should("contain.text", "Formspree (United States)");
+  });
+
+  it("does NOT list Railway as an outbound transfer", () => {
+    // Railway was in this paragraph until its region was established. It is
+    // EU West (Amsterdam), so an EEA-to-EEA transfer needs no transfer
+    // mechanism, and naming one here would imply the data leaves the EEA when
+    // it does not. This assertion is the inverse of the one it replaces, and
+    // was changed because the fact changed, not to make the suite pass.
+    cy.get("body").then(($b) => {
+      const text = $b.text();
+      const scc = text.slice(
+        Math.max(0, text.indexOf("Where sub-processors are located outside the EEA")),
+      );
+      const paragraph = scc.slice(0, scc.indexOf("transfer mechanism") + 20);
+      expect(paragraph, "SCC paragraph must not name Railway").to.not.contain("Railway");
+    });
+  });
+
+  it("states the engine's region where it lists the engine", () => {
+    cy.contains("Railway, EU West region, Amsterdam, Netherlands").should("exist");
   });
 });
 
