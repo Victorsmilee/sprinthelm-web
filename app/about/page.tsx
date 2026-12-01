@@ -2,6 +2,7 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, Zap } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/social-icons";
+import { appSignupUrl } from "@/lib/site";
 
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/victoribrahimthecoach/";
 
@@ -185,7 +186,7 @@ export default function AboutPage() {
             <h2 className="text-h2 font-bold text-text-primary mb-4">Ready to stop planning blind?</h2>
             <p className="text-text-secondary mb-8">Start for free, no payment cards required. Results in under 60 seconds.</p>
             <a
-              href="https://app.sprinthelm.com/signup?plan=free"
+              href={appSignupUrl("free")}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent/90 transition-colors duration-200"
             >
               Run your first simulation

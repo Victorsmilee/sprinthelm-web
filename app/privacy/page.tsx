@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import LegalShell from "@/components/legal/LegalShell";
+import { APP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy, SprintHelm",
@@ -450,7 +451,7 @@ export default function PrivacyPage() {
               </p>
               <ol className="list-decimal list-inside mt-2 space-y-1">
                 <li>Sign in to SprintHelm and open your{" "}
-                  <a href="https://app.sprinthelm.com/account" className="text-accent hover:underline">Account page</a>.
+                  <a href={`${APP_URL}/account`} className="text-accent hover:underline">Account page</a>.
                 </li>
                 <li>Find the &ldquo;Jira Integration&rdquo; section.</li>
                 <li>Click <strong className="text-text-primary">Disconnect Jira Workspace</strong>.</li>

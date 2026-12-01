@@ -6,19 +6,35 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { APP_URL, appSignupUrl } from "@/lib/site";
 
+/*
+ * These labels must be the words the destination uses.
+ *
+ * They were not. The menu named six features — "Backlog Scoring", "Monte
+ * Carlo Simulation", "AI Executive Summary", "Epic Forecasting", "Team
+ * Benchmarking" — of which exactly one, Pressure Index, matched a card in the
+ * section every one of them scrolls to. A visitor clicked "Monte Carlo
+ * Simulation", landed on #features, and had to work out that it is the card
+ * headed "Completion Probability". The Portfolio Simulator, meanwhile, was in
+ * neither menu despite being the Team-tier flagship with its own section:
+ * #88 fixed the footer and left the nav.
+ *
+ * Each label below is a features.tsx card title, except Portfolio Simulator,
+ * which has its own section and its own anchor. Renaming a card means
+ * renaming it here.
+ */
 const PRODUCT_LINKS = [
-  { label: "Backlog Scoring",        href: "/#features" },
-  { label: "Monte Carlo Simulation", href: "/#features" },
-  { label: "Pressure Index",         href: "/#features" },
-  { label: "AI Executive Summary",   href: "/#features" },
-  // Epic Forecasting SHIPS: calculateEpicForecast in the app renders the "Epic
-  // Delivery Timeline" (per-epic ship dates) in the Forecast tab, and the
-  // Portfolio Simulator runs per-epic Monte Carlo on imported Jira epics.
-  // It was mislabelled "Soon" until the 2026-08-04 truth pass.
-  { label: "Epic Forecasting",       href: "/#features" },
-  // Team Benchmarking genuinely is not built (Gate 6 G6-03). Keep the label.
-  { label: "Team Benchmarking",      href: "/#features", soon: true },
+  { label: "Portfolio Simulator",     href: "/#portfolio" },
+  { label: "Priority Score",          href: "/#features" },
+  { label: "Completion Probability",  href: "/#features" },
+  { label: "Pressure Index",          href: "/#features" },
+  { label: "Stakeholder Briefing",    href: "/#features" },
+  { label: "Delivery ROI Calculator", href: "/#features" },
+  // Not built (Gate 6 G6-03). features.tsx calls it "Performance Benchmarks"
+  // and the roadmap now uses the same name; this was "Team Benchmarking",
+  // making three names for one thing that does not exist.
+  { label: "Performance Benchmarks",  href: "/#features", soon: true },
 ];
 
 const COMPANY_LINKS = [
@@ -149,11 +165,11 @@ export function Nav() {
 
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-3">
-          <a href="https://app.sprinthelm.com/login" className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200">
+          <a href={`${APP_URL}/login`} className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200">
             Sign in
           </a>
           <Button size="sm" asChild>
-            <a href="https://app.sprinthelm.com/signup?plan=free">Start for free</a>
+            <a href={appSignupUrl("free")}>Start for free</a>
           </Button>
         </div>
 
@@ -220,11 +236,11 @@ export function Nav() {
                 </a>
               ))}
               <div className="border-t border-border-subtle" />
-              <a href="https://app.sprinthelm.com/login" className="text-text-secondary hover:text-text-primary transition-colors duration-150">
+              <a href={`${APP_URL}/login`} className="text-text-secondary hover:text-text-primary transition-colors duration-150">
                 Sign in
               </a>
               <Button size="lg" className="w-full" asChild>
-                <a href="https://app.sprinthelm.com/signup?plan=free">Start for free</a>
+                <a href={appSignupUrl("free")}>Start for free</a>
               </Button>
             </div>
           </motion.div>
