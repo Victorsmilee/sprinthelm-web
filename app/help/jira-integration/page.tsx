@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Frequently asked questions about connecting your Jira workspace to SprintHelm, per-user connections, Jira admin permissions, subscription requirements, multi-user logins, and what happens when you leave your company.",
 };
 
-const LAST_UPDATED = "8 June 2026";
+const LAST_UPDATED = "1 December 2026";
 
 interface FaqItem {
   q: string;

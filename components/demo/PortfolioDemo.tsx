@@ -11,6 +11,7 @@ import {
   TOTAL_CAPACITY_PTS,
   type ProjectForecast,
 } from "@/lib/demo/portfolioSim";
+import { APP_URL, appSignupUrl } from "@/lib/site";
 
 /**
  * The interactive portfolio demonstration.
@@ -166,7 +167,7 @@ export function PortfolioDemo(): React.JSX.Element {
           is a Team trial that really does take one.
         */}
         <a
-          href="https://app.sprinthelm.com/signup?plan=team"
+          href={appSignupUrl("team")}
           data-track="paid_trial_started"
           data-track-location="demo_page"
           data-track-plan="team"
@@ -176,7 +177,7 @@ export function PortfolioDemo(): React.JSX.Element {
           <ArrowRight size={16} />
         </a>
         <a
-          href="https://app.sprinthelm.com/signup?plan=free"
+          href={appSignupUrl("free")}
           data-track="signup_started"
           data-track-location="demo_page"
           data-track-plan="free"
@@ -200,7 +201,7 @@ export function PortfolioDemo(): React.JSX.Element {
       <p className="text-caption text-text-disabled text-center mt-4">
         Want the real thing instead of this cut-down version?{" "}
         <a
-          href="https://app.sprinthelm.com/portfolio?source=website"
+          href={`${APP_URL}/portfolio?source=website`}
           data-track="portfolio_app_demo_view"
           data-track-location="demo_page"
           target="_blank"

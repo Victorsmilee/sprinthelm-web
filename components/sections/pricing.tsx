@@ -4,6 +4,7 @@ import Reveal from "@/components/motion/Reveal";
 import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { appSignupUrl } from "@/lib/site";
 
 const CONTACT_SALES_HREF = "mailto:hello@sprinthelm.com";
 /**
@@ -22,7 +23,7 @@ const CONTACT_SALES_HREF = "mailto:hello@sprinthelm.com";
 function signupHref(tier: string): string {
   const plan = tier.toLowerCase();
   const param = plan === "pro" || plan === "team" ? plan : "free";
-  return `https://app.sprinthelm.com/signup?plan=${param}`;
+  return appSignupUrl(param);
 }
 
 const TIERS = [

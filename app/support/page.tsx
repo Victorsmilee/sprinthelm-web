@@ -53,7 +53,12 @@ const SLAS = [
 // Team differentiator and nothing here promises clock-hours. planCatalog.ts
 // and the pricing page are updated to match; if you change one, change all.
 
-type TopicLink = { label: string; section: string };
+/**
+ * A topic link either opens an article modal (the default) or navigates to a
+ * real route when `href` is set. The one href today is the Jira
+ * troubleshooting guide, which is a page rather than an article body.
+ */
+type TopicLink = { label: string; section: string; href?: string };
 
 const TOPICS: { title: string; links: TopicLink[] }[] = [
   {
@@ -82,6 +87,13 @@ const TOPICS: { title: string; links: TopicLink[] }[] = [
       // Removed 2026-08-04: "Slack notifications setup (Team+)" and
       // "API access (Enterprise)" — neither feature exists, so both were help
       // links to nothing.
+      //
+      // Added 2026-12-01: the Jira troubleshooting guide at
+      // /help/jira-integration had NO inbound link from anywhere on the site
+      // and was absent from the sitemap, so it was unreachable by a visitor
+      // and invisible to a crawler. It is an external route rather than a
+      // modal article, hence `href`.
+      { label: "Jira connection problems", section: "Integrations", href: "/help/jira-integration" },
     ],
   },
   {
@@ -151,13 +163,23 @@ export default function SupportPage(): React.JSX.Element {
                   <ul className="space-y-2.5">
                     {topic.links.map((link) => (
                       <li key={link.label}>
-                        <button
-                          onClick={() => openDoc(link.label)}
-                          className="w-full flex items-center justify-between text-sm text-text-secondary hover:text-text-primary transition-colors duration-150 group text-left"
-                        >
-                          <span>{link.label}</span>
-                          <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex-shrink-0 ml-2" />
-                        </button>
+                        {link.href ? (
+                          <a
+                            href={link.href}
+                            className="w-full flex items-center justify-between text-sm text-text-secondary hover:text-text-primary transition-colors duration-150 group text-left"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex-shrink-0 ml-2" />
+                          </a>
+                        ) : (
+                          <button
+                            onClick={() => openDoc(link.label)}
+                            className="w-full flex items-center justify-between text-sm text-text-secondary hover:text-text-primary transition-colors duration-150 group text-left"
+                          >
+                            <span>{link.label}</span>
+                            <ArrowRight size={13} className="opacity-0 group-hover:opacity-100 transition-opacity duration-150 flex-shrink-0 ml-2" />
+                          </button>
+                        )}
                       </li>
                     ))}
                   </ul>
