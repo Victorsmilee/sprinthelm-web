@@ -30,7 +30,7 @@ export function Cta() {
               </a>
             </Button>
             <Button size="xl" variant="ghost" asChild>
-              <a href="https://app.sprinthelm.com/portfolio?source=website" target="_blank" rel="noopener noreferrer">See a live portfolio in 60s</a>
+              <a href="/demo">See a live portfolio in 60s</a>
             </Button>
           </div>
           <p className="text-caption text-text-disabled mt-6">

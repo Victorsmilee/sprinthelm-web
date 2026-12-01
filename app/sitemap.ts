@@ -15,6 +15,7 @@ const ROUTES: Route[] = [
   { path: "/careers", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact/enterprise", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/demo", priority: 0.9, changeFrequency: "monthly" },
   { path: "/docs", priority: 0.9, changeFrequency: "weekly" },
   { path: "/dpa", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },

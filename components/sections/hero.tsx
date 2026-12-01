@@ -66,7 +66,7 @@ export function Hero() {
                 </a>
               </Button>
               <Button size="xl" variant="secondary" asChild>
-                <a href="https://app.sprinthelm.com/portfolio?source=website" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                <a href="/demo" className="flex items-center gap-2">
                   <Play size={16} />
                   See a live portfolio in 60s
                 </a>

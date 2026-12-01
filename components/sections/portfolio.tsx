@@ -4,7 +4,7 @@ import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, Layers, Scale, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-const PORTFOLIO_DEMO_URL = "https://app.sprinthelm.com/portfolio?source=website";
+const PORTFOLIO_DEMO_URL = "/demo";
 
 /**
  * Dedicated Portfolio section — the executive centerpiece of the homepage.
@@ -73,8 +73,8 @@ export function Portfolio() {
           <Button size="lg" asChild>
             <a
               href={PORTFOLIO_DEMO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              data-track="portfolio_demo_view"
+              data-track-location="portfolio_section"
               className="flex items-center gap-2"
             >
               Open the Portfolio Simulator

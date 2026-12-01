@@ -31,7 +31,7 @@ const DEMO_HIGHLIGHTS = [
   },
 ];
 
-const DEMO_URL = "https://app.sprinthelm.com/portfolio?source=website";
+const DEMO_URL = "/demo";
 // TODO: set to the portfolio walkthrough video (Loom/YouTube). Falls back to the
 // live demo link until provided.
 const VIDEO_URL = "";
