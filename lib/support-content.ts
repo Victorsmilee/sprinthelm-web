@@ -40,7 +40,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <ul>
   <li><strong>"Missing required column: effort_points"</strong> — Check that your CSV header row uses exactly <code>effort_points</code> (underscore, not space)</li>
   <li><strong>"Score out of range"</strong> — All impact scores must be integers between 1 and 5</li>
-  <li><strong>"Too many tickets"</strong> — Free plan is limited to 15 tickets. Upgrade to Pro for up to 200 tickets.</li>
+  <li><strong>"Too many tickets"</strong> — Free plan is limited to 15 tickets. Upgrade to Pro for up to 500 tickets.</li>
 </ul>
     `,
   },
@@ -69,7 +69,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>In addition to priority rank, SprintHelm also shows value density: priority score ÷ effort points. This identifies the tickets that deliver the most impact for the least effort — the ideal candidates for a sprint where capacity is constrained.</p>
 
 <h2>Why my high-priority ticket is ranked lower than expected</h2>
-<p>Check the other dimensions. A ticket might score 5/5 on revenue impact but 1/5 on all other dimensions, resulting in a moderate overall score. This is by design — a ticket that only scores high on one dimension is less universally important than one that scores consistently across multiple dimensions. If you believe a dimension is being underweighted for your team's context, Enterprise plan users can customise scoring weights.</p>
+<p>Check the other dimensions. A ticket might score 5/5 on revenue impact but 1/5 on all other dimensions, resulting in a moderate overall score. This is by design — a ticket that only scores high on one dimension is less universally important than one that scores consistently across multiple dimensions. If you believe a dimension is being underweighted for your team's context, you can customise the scoring weights on any plan, including Free.</p>
     `,
   },
   {
@@ -81,7 +81,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <h2>Before you run</h2>
 <p>Make sure you have:</p>
 <ul>
-  <li>At least one team configured (team name, members, points per dev)</li>
+  <li>At least one team configured: a name, plus how many people you have at each role and seniority (backend, frontend, QA &times; junior, mid, senior)</li>
   <li>At least one ticket in your backlog with effort points and impact scores</li>
   <li>A sprint length selected (1 or 2 weeks)</li>
 </ul>
@@ -122,7 +122,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <h2>Why my Index seems wrong</h2>
 <p>The Pressure Index is calculated from your simulation inputs. If the Index seems too pessimistic, check:</p>
 <ul>
-  <li>Is your <strong>points per dev</strong> set correctly? If it's lower than your team's actual velocity, the simulation will underestimate capacity.</li>
+  <li>Is your <strong>team composition</strong> right? Capacity is the sum of each role-and-seniority cell times its per-sprint baseline, so a missing senior engineer or a miscounted QA will under- or over-state what the team can absorb.</li>
   <li>Are your <strong>tech debt severity scores</strong> accurate? High scores on multiple tickets amplify estimation risk.</li>
   <li>Is the <strong>sprint length</strong> set to the right value?</li>
 </ul>
@@ -219,7 +219,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>SprintHelm accepts all major credit and debit cards (Visa, Mastercard, American Express). Enterprise plans can be invoiced. We do not accept PayPal or bank transfers for self-serve plans.</p>
 
 <h2>Billing cycle</h2>
-<p>Plans are billed monthly by default. Annual billing is available at a 20% discount — contact support to switch to annual billing.</p>
+<p>Plans are billed monthly. There is no annual billing option today: every plan has a single monthly price, and there is no annual price to discount. If paying yearly would help you, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we will tell you honestly whether we can set it up.</p>
     `,
   },
   {
@@ -237,7 +237,9 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>Your plan will remain active until the end of your current billing period. After that, your account will revert to the Free plan. Your data is retained — you won't lose your team configurations or simulation history.</p>
 
 <h2>Refund policy</h2>
-<p>SprintHelm does not offer refunds for partial billing periods. If you cancel on day 5 of a monthly billing cycle, you'll retain access for the remaining 25 days but will not receive a refund for those days.</p>
+<p>Every paid plan starts with a <strong>7-day trial</strong>. We take a card to start it but charge nothing until day 7, so cancelling inside the trial costs you nothing and needs no refund.</p>
+<p>If you are contracting as a consumer rather than on behalf of a business, you have a <strong>statutory right to cancel within 14 days</strong> under UK and EU distance-selling rules. Separately, and without affecting that right, <strong>we refund your first monthly payment in full</strong> if you ask within 14 days of it being taken. Both are set out in <a href="/terms">section 7 of our Terms</a>; email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we will process it.</p>
+<p>Beyond those, SprintHelm does not refund partial billing periods. If you cancel on day 5 of a monthly cycle, you keep access for the remaining 25 days but are not refunded for them.</p>
 <p>If you experience a technical issue that prevented you from using the service, contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and we'll review the situation on a case-by-case basis.</p>
 
 <h2>Downgrading your plan</h2>
@@ -253,12 +255,13 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 
 <h2>What affects Enterprise pricing</h2>
 <ul>
-  <li>Number of active team workspaces</li>
-  <li>Number of users (engineers, PMs, stakeholders)</li>
-  <li>Required integrations (Jira, Linear, GitHub, Slack, Azure DevOps)</li>
-  <li>Compliance requirements (SOC 2, GDPR, data residency)</li>
-  <li>Support tier (standard SLA vs. dedicated CSM)</li>
+  <li>Number of named users who need an account (engineers, PMs, stakeholders)</li>
+  <li>Jira integration scope, including how many projects and boards you import</li>
+  <li>Whether you need Pressure Index webhook alerts routed into your own systems</li>
+  <li>Security review support: we complete questionnaires and sign a DPA</li>
+  <li>The response time and named contact you want written into the contract</li>
 </ul>
+<p>Three things that used to be listed here cannot be priced because they do not exist: integrations other than Jira (Linear, GitHub, Azure DevOps and a Slack app are all unbuilt — see the <a href="/roadmap">roadmap</a>), SOC 2 certification (we are not certified, and say so on our <a href="/security">Trust Centre</a>), and a choice of data residency (everything runs in the EU, with no alternative region offered).</p>
 
 <h2>Getting a quote</h2>
 <p>Email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> with:</p>
@@ -491,7 +494,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 </ul>
 
 <h2>Infrastructure</h2>
-<p>SprintHelm runs on Vercel, with Supabase (EU West) as the database. Your account data is stored in the EU. SprintHelm itself is <strong>not SOC 2 certified</strong>, and we say so plainly rather than imply otherwise. We do not currently offer a choice of data residency.</p>
+<p>SprintHelm runs on Vercel, with Supabase (EU West Europe) as the database and the simulation engine hosted on Railway (EU West, Amsterdam). Your account data is stored in the EU, and the engine that computes a forecast receives your backlog for the duration of that request and keeps no copy afterwards. The full sub-processor list, with what each one receives, is on our <a href="/security">Trust Centre</a> and in our <a href="/privacy">Privacy Policy</a>. SprintHelm itself is <strong>not SOC 2 certified</strong>, and we say so plainly rather than imply otherwise. We do not currently offer a choice of data residency.</p>
 
 <h2>AI data handling</h2>
 <p>When you use the AI Executive Summary or PRD extraction features, your ticket titles and impact scores are sent to Anthropic's API. Anthropic does not use customer data to train models. See <a href="/privacy">our Privacy Policy</a> for full details.</p>

@@ -3,6 +3,7 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, BarChart2, Gauge, Brain, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { APP_HOST } from "@/lib/site";
 
 const DEMO_HIGHLIGHTS = [
   {
@@ -63,7 +64,7 @@ export function Demo() {
             </div>
             <div className="flex-1 mx-4">
               <div className="mx-auto max-w-xs bg-bg-primary rounded px-3 py-1 text-caption text-text-disabled font-mono text-center">
-                app.sprinthelm.com
+                {APP_HOST}
               </div>
             </div>
           </div>

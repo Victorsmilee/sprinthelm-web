@@ -7,14 +7,17 @@ const PRODUCT_LINKS = [
   // product surface missing from the footer entirely: five smaller features
   // were listed and the headline one was not. It gets its own anchor rather
   // than pointing at /#features, because it has a section of its own.
-  { label: "Portfolio Simulator",    href: "/#portfolio" },
-  { label: "Backlog Scoring",        href: "/#features" },
-  { label: "Monte Carlo Simulation", href: "/#features" },
-  { label: "Pressure Index",         href: "/#features" },
-  { label: "AI Executive Summary",   href: "/#features" },
-  // Epic Forecasting ships (see nav.tsx). Team Benchmarking does not (G6-03).
-  { label: "Epic Forecasting",       href: "/#features" },
-  { label: "Team Benchmarking",      href: "/#features", soon: true },
+  //
+  // The rest now use the features.tsx card titles verbatim — see the comment
+  // on nav.tsx's copy of this list for why. Keep the two in step.
+  { label: "Portfolio Simulator",     href: "/#portfolio" },
+  { label: "Priority Score",          href: "/#features" },
+  { label: "Completion Probability",  href: "/#features" },
+  { label: "Pressure Index",          href: "/#features" },
+  { label: "Stakeholder Briefing",    href: "/#features" },
+  { label: "Delivery ROI Calculator", href: "/#features" },
+  // Not built (G6-03). One name across menus, features section and roadmap.
+  { label: "Performance Benchmarks",  href: "/#features", soon: true },
   // Was "/#demo", the homepage section, because the /demo route did not exist
   // on main yet and a footer link 404ing on every page is worse than a shallow
   // one. It shipped in #84, so this is now the real page.
@@ -25,6 +28,11 @@ const PRODUCT_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "About",    href: "/about" },
+  // The nav's Company dropdown has had six links and the footer five since
+  // /ourstory shipped. The founder story is the page that does the most work
+  // on a site with no logos and no customer quotes, and it was reachable only
+  // from a hover menu.
+  { label: "Our Story", href: "/ourstory" },
   { label: "Blog",     href: "/blog" },
   { label: "Careers",  href: "/careers" },
   { label: "Security", href: "/security" },

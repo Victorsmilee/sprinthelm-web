@@ -99,7 +99,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <h2>Import limits</h2>
 <ul>
   <li>Free plan: maximum 15 tickets per sprint</li>
-  <li>Pro plan: maximum 200 tickets per sprint</li>
+  <li>Pro plan and above: maximum 500 tickets per sprint</li>
   <li>File size limit: 5 MB</li>
 </ul>
 
@@ -119,7 +119,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 
 <h2>Inputs to the simulation</h2>
 <ul>
-  <li><strong>Team capacity:</strong> Number of engineers × points per dev × sprint length in weeks</li>
+  <li><strong>Team capacity:</strong> the sum across your team composition of (head count &times; that role and seniority's per-sprint baseline), then adjusted for sprint length</li>
   <li><strong>Ticket estimates:</strong> Story point values with uncertainty factors applied based on tech debt severity and ticket size</li>
   <li><strong>Sprint length:</strong> 1 or 2 weeks (configurable)</li>
   <li><strong>Deadline:</strong> Optional target date for completion forecasting</li>
@@ -241,7 +241,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <p>Each impact score (1–5) is multiplied by its weight and summed to produce a weighted score. The priority rank orders tickets from highest to lowest weighted score. Effort points are factored in separately — SprintHelm surfaces both "highest priority" and "highest priority per effort point" (value density) views.</p>
 
 <h2>Customising weights</h2>
-<p>Enterprise plan users can adjust scoring weights to match their team's priorities. A team focused primarily on reliability will increase the weight of Incident Risk. A growth-stage startup may weight Revenue Impact and Strategic Alignment more heavily. Weight changes apply to the entire backlog and are saved per team workspace.</p>
+<p>Every plan can adjust scoring weights to match its own priorities — this is not an Enterprise feature. A team focused primarily on reliability will increase the weight of Incident Risk. A growth-stage startup may weight Revenue Impact and Strategic Alignment more heavily. Weight changes apply to the entire backlog and are saved against your team.</p>
 
 <h2>Score interpretation guide</h2>
 <ul>
@@ -275,7 +275,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <p>Large tickets (8+ points in a standard velocity context) carry higher estimation uncertainty. The larger the ticket, the wider the distribution of possible completion times. SprintHelm applies an uncertainty expansion to the simulation distribution for large tickets.</p>
 
 <h3>Seniority mismatch</h3>
-<p>When your team's average seniority (pts/dev) is below a threshold for the ticket's complexity, the simulation models higher variance. This captures the real-world pattern where junior engineers working in unfamiliar areas take 2–3x longer than estimates based on senior engineer performance.</p>
+<p>When the seniority mix in your team composition is light for the ticket's complexity, the simulation models higher variance. This captures the real-world pattern where junior engineers working in unfamiliar areas take 2–3x longer than estimates based on senior engineer performance.</p>
 
 <h2>Risk-adjusted effort in the results</h2>
 <p>In the results panel, SprintHelm shows both the original effort estimate and the risk-adjusted effort. A ticket with an original estimate of 5 points and high tech debt severity may have a risk-adjusted effort of 6–7 points. This adjusted value is what the simulation uses — not the original estimate.</p>
@@ -365,7 +365,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <h2>What you can model</h2>
 <ul>
   <li><strong>Engineer count change:</strong> Add or remove engineers from the sprint to see capacity impact</li>
-  <li><strong>Seniority change:</strong> Adjust the average points-per-dev to model a more or less experienced team</li>
+  <li><strong>Seniority change:</strong> move head count between the junior, mid and senior rows to model a more or less experienced team</li>
   <li><strong>Sprint length change:</strong> Switch between 1-week and 2-week sprints</li>
   <li><strong>Scope change:</strong> Add or remove tickets and see the probability impact in real time</li>
 </ul>
@@ -433,25 +433,28 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
     section: "Integrations",
     label: "Jira integration (Pro+)",
     content: `
-<p>The Jira integration allows you to import your backlog directly from a Jira project and push priority scores back as custom fields. Available on Pro, Team, and Enterprise plans.</p>
+<p>The Jira integration imports your backlog directly from a Jira project. It is one-way: SprintHelm reads from Jira and never writes to it. Available on Pro, Team and Enterprise plans.</p>
 
 <h2>Setup</h2>
 <ol>
   <li>Go to <strong>Settings → Integrations → Jira</strong></li>
   <li>Click <strong>Connect to Jira</strong> and authorise via Atlassian OAuth</li>
   <li>Select the Jira project(s) you want to connect</li>
-  <li>Map Jira fields to SprintHelm fields (story points, ticket type, labels)</li>
+  <li>Confirm how Jira fields map onto SprintHelm's (story points, ticket type, labels)</li>
 </ol>
 
 <h2>Importing from Jira</h2>
 <p>Once connected, select <strong>Import from Jira</strong> in the backlog entry panel. You can filter by sprint, epic, label, or assignee before importing. SprintHelm will pull the current sprint or a custom filter you define.</p>
 <p>Note: impact scores (revenue impact, incident risk, etc.) are not available in Jira by default. You can either score imported tickets manually in SprintHelm, or create custom Jira fields and map them during setup.</p>
 
-<h2>Pushing priority scores back to Jira</h2>
-<p>After running a simulation, you can push SprintHelm's priority scores back to your Jira issues as a custom field. This allows your team to see SprintHelm's ranking directly in the Jira board view without switching tools.</p>
+<h2>Writing back to Jira</h2>
+<p>Not available. SprintHelm does not push priority scores, or anything else, into your Jira issues. Phase 1 is import-only, and bidirectional sync is on the <a href="/roadmap">roadmap</a> rather than in the product. If you want SprintHelm's ranking visible in Jira today, export the backlog and paste the scores in yourself.</p>
 
 <h2>Sync frequency</h2>
-<p>The Jira integration is pull-on-demand. SprintHelm does not continuously sync with Jira — you initiate a sync when you open the planner. Changes made in Jira after the initial import are not reflected in SprintHelm until you re-import.</p>
+<p>The Jira integration is pull-on-demand. SprintHelm does not continuously sync with Jira — you initiate an import. Changes made in Jira afterwards are not reflected in SprintHelm until you re-import.</p>
+
+<h2>If the connection fails</h2>
+<p>Permission errors, the Atlassian admin-approval screen, what exactly gets imported and what happens to a shared Jira site are all covered in the <a href="/help/jira-integration">Jira integration troubleshooting guide</a>.</p>
     `,
   },
   {
@@ -511,7 +514,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 </table>
 
 <h2>Accessing the export</h2>
-<p>After running a simulation, click <strong>Export → CSV</strong> in the results panel. The file downloads immediately — no server-side processing required. The export is available on all plans.</p>
+<p>After running a simulation, click <strong>Export → CSV</strong> in the results panel. The file downloads immediately — no server-side processing required. CSV export is available on <strong>Pro and above</strong>; on Free the export tab shows an upgrade prompt instead.</p>
     `,
   },
 ];

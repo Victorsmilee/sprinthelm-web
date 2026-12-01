@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
+import { MotionPreferences } from "@/components/motion/MotionPreferences";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
@@ -80,7 +81,9 @@ export default function RootLayout({
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <SiteAnalytics />
         <ScrollProgress />
-        <SmoothScroll>{children}</SmoothScroll>
+        <MotionPreferences>
+          <SmoothScroll>{children}</SmoothScroll>
+        </MotionPreferences>
       </body>
     </html>
   );

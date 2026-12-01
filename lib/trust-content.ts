@@ -19,7 +19,7 @@
  * file (or answering a security questionnaire) can check the claim in seconds.
  */
 
-export const LAST_REVIEWED = "2026-08-04";
+export const LAST_REVIEWED = "2026-12-01";
 
 export type ControlStatus = "in-place" | "planned";
 
@@ -279,7 +279,11 @@ export const SUBPROCESSORS: SubProcessor[] = [
     purpose: "Sign-in only, and only if you choose Continue with Google",
     location: "United States",
   },
-  { name: "Stripe", purpose: "Payment processing and subscription billing", location: "US / EU" },
+  // The contracting entity is Stripe Payments Europe, Ltd. (Ireland), which is
+  // what Terms section 4 names. "US / EU" read as though the counterparty might
+  // be Stripe Inc.; onward US processing happens under Stripe's own SCCs, which
+  // is Stripe's transfer to make, not ours.
+  { name: "Stripe", purpose: "Payment processing and subscription billing", location: "Ireland (EU)" },
   { name: "Anthropic", purpose: "AI summary and PRD extraction inference", location: "United States" },
   { name: "Resend", purpose: "Transactional email delivery", location: "United States" },
   {

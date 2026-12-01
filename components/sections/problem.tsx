@@ -6,6 +6,9 @@ import { AlertTriangle, Users, TrendingDown } from "lucide-react";
 const PROBLEMS = [
   {
     icon: TrendingDown,
+    // €500k was unsourced and unlabelled. The stake is real and worth naming,
+    // so this shows its working instead of asserting a number: five people, a
+    // quarter, fully loaded. Illustrative by construction, and said so.
     title: "A quarter of roadmap is a six-figure bet, placed on spreadsheet intuition.",
     body: "Take a team of five at a fully loaded cost: a quarter of their time is comfortably over €200k, and the revenue riding on what they ship is usually a multiple of that. Illustrative, not a measurement of your team. The point is the size of the bet, not the number. Every commitment you make, from a single project to a whole quarter, is a bet on incomplete information. There is no simulation layer between the ask and the yes. Months later: missed dates, an incident, a conversation nobody wanted.",
   },
@@ -16,8 +19,14 @@ const PROBLEMS = [
   },
   {
     icon: AlertTriangle,
-    title: "45% of product launches miss their target date. 20% miss revenue targets.",
-    body: "This is the default for every software company between seed and Series C, not an exceptional bad year. Figures from published industry research, not from SprintHelm data.",
+    // Was "45% of product launches miss their target date. 20% miss revenue
+    // targets. … (PMI 2025)". PMI has published no 2025 Pulse, the 20% figure
+    // was in no source we could produce, and PMI counts projects rather than
+    // product launches. The 45% is real and is the inverse of PMI's "55%
+    // completed on time"; the second sentence is now PMI's scope-creep figure
+    // from the same table instead of an invented revenue number.
+    title: "45% of projects are not delivered on time. A third hit scope creep on the way.",
+    body: "Those are PMI's global figures, barely moved in three years: 51% on time in 2019, 55% in 2021. This is the industry's baseline, not an exceptional bad year. (PMI, Pulse of the Profession 2021)",
   },
 ];
 

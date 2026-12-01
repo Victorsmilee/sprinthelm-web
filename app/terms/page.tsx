@@ -8,8 +8,12 @@ export const metadata: Metadata = {
   description: "SprintHelm Terms of Service. Read our terms before using the platform.",
 };
 
-const TERMS_EFFECTIVE_DATE = "12 October 2026";
-const TERMS_VERSION = "1.1";
+// Bumped for the 1 December 2026 pass: the Estonian operating entity, the
+// Estonian governing law, the 7-day trial and the published usage allowances
+// all landed after v1.1 went up. Privacy went to v1.2 and the DPA to December
+// in the same pass; Terms was the one document left on the October stamp.
+const TERMS_EFFECTIVE_DATE = "1 December 2026";
+const TERMS_VERSION = "1.2";
 
 export default function TermsPage() {
   return (
@@ -135,8 +139,8 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 <strong className="text-text-primary">Usage allowances.</strong> Pro and Team include monthly
-                allowances for AI Executive Summaries and PRD ticket extraction, as published on the pricing
-                page. Allowances reset at the start of each billing month and unused amounts do not carry over.
+                allowances for AI Executive Summaries, PRD ticket extraction and PRD template generation, as
+                published on the pricing page. Allowances reset at the start of each billing month and unused amounts do not carry over.
                 Where you exceed an allowance, the feature is unavailable until the next reset; we do not
                 charge overage fees.
               </p>

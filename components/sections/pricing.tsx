@@ -4,6 +4,7 @@ import Reveal from "@/components/motion/Reveal";
 import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { appSignupUrl } from "@/lib/site";
 
 const CONTACT_SALES_HREF = "mailto:hello@sprinthelm.com";
 /**
@@ -22,13 +23,17 @@ const CONTACT_SALES_HREF = "mailto:hello@sprinthelm.com";
 function signupHref(tier: string): string {
   const plan = tier.toLowerCase();
   const param = plan === "pro" || plan === "team" ? plan : "free";
-  return `https://app.sprinthelm.com/signup?plan=${param}`;
+  return appSignupUrl(param);
 }
 
 const TIERS = [
   {
     name: "Free",
-    tagline: "Run unlimited simulations. See your delivery risk for free.",
+    // "Run unlimited simulations" was the one false line left on this card:
+    // monte_carlo_full is free:false, so Free gets the scoring engine and the
+    // Pressure Index colour band, not the full simulation. The FAQ has said so
+    // all along, which made the card and the FAQ disagree.
+    tagline: "Plan one sprint at a time, as often as you like. No card, no expiry.",
     price: "€0",
     priceNote: "forever",
     popular: false,
@@ -39,7 +44,12 @@ const TIERS = [
       "Capacity + overflow selection",
       "ROI Calculator (value + team cost + net profit/loss)",
       "Pressure Index (colour band only)",
-      "1 team workspace",
+      // Was "1 team workspace". No org/seat/workspace model exists anywhere in
+      // the schema, which is exactly why the 2026-08-04 pass deleted the same
+      // claim from the Team and Enterprise cards (see the comments below). It
+      // survived here. Replaced with the Free cap that is actually enforced:
+      // sprint_history free = 3.
+      "3 saved sprint records",
       "Community support",
     ],
   },
@@ -71,7 +81,7 @@ const TIERS = [
       // "benchmark label" dropped: no benchmarking exists in the product.
       "Sprint ROI Calculator",
       // Support promise reworded to something one team can actually staff.
-      "Email support within one business day",
+      "Email support, 48 to 72 hours",
     ],
   },
   {

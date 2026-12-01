@@ -3,6 +3,7 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, Layers, Scale, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { appSignupUrl } from "@/lib/site";
 
 const PORTFOLIO_DEMO_URL = "/demo";
 
@@ -92,7 +93,7 @@ export function Portfolio() {
           </Button>
           <Button size="lg" variant="secondary" asChild>
             <a
-              href="https://app.sprinthelm.com/signup?plan=team"
+              href={appSignupUrl("team")}
               data-track="paid_trial_started"
               data-track-location="portfolio_section"
               data-track-plan="team"

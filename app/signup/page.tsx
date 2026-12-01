@@ -6,16 +6,24 @@ import { ArrowRight, Check, Loader2 } from "lucide-react"; // Check used in PERK
 import { Button } from "@/components/ui/button";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
+import { APP_URL } from "@/lib/site";
 
-const APP_URL = "https://app.sprinthelm.com";
+// APP_URL was a private copy of the same string that lib/site.ts now owns.
 
+// This page is headed "Free forever", so every line here must be unlocked on
+// Free in TIER_GATE_MAP. Two were not: monte_carlo_full is free:false and
+// ai_executive_summary is free:false (cap 0). A signup page that lists the
+// features you are about to be refused is the worst place to overpromise.
 const PERKS = [
   "Backlog scoring across 6 weighted factors",
-  "Monte Carlo simulation, probability, not guesswork",
-  "Pressure Index, spot burnout risk before it hits",
-  "AI executive summary in plain English",
+  "Complexity risk badges on every ticket",
+  "Pressure Index as a colour band, so you see the squeeze coming",
+  "ROI Calculator: sprint value, team cost, net profit or loss",
   "No payment card. No Jira connection required.",
 ];
+
+/** Named so the page can say what Free does not include, rather than imply it does. */
+const PRO_ONLY = "Full Monte Carlo simulation, AI executive summaries, Jira import and PRD extraction are on Pro.";
 
 export default function SignupPage() {
   const [email, setEmail] = useState("");
@@ -25,6 +33,11 @@ export default function SignupPage() {
     e.preventDefault();
     if (!email) return;
     setLoading(true);
+    // Reset on a blocked or delayed navigation. window.location.href does not
+    // unmount this component if the browser blocks or delays the navigation
+    // (an extension, an offline tab, a blocked popup), and nothing else ever
+    // cleared this flag, so the button span forever with no way back.
+    window.setTimeout(() => setLoading(false), 8000);
     // Redirect to app signup with email pre-filled
     window.location.href = `${APP_URL}/signup?email=${encodeURIComponent(email)}`;
   }
@@ -60,6 +73,9 @@ export default function SignupPage() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-6 text-sm text-text-disabled leading-relaxed">
+                {PRO_ONLY}
+              </p>
             </motion.div>
 
             {/* Right, email form */}
