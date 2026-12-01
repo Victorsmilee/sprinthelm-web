@@ -3,6 +3,8 @@
  * Covers: footer links, nav links, in-page CTAs that navigate.
  */
 
+import { sitemapPaths } from "../support/routes";
+
 describe("Navigation — footer links resolve", () => {
   const FOOTER_INTERNAL = [
     { href: "/about",               heading: "product roadmaps they cannot yet see" },
@@ -112,10 +114,18 @@ describe("Navigation — in-page CTAs", () => {
   });
 
   it("no .io email addresses exist anywhere on the site", () => {
-    const PAGES = ["/", "/support", "/docs", "/contact/enterprise", "/security", "/dpa"];
-    PAGES.forEach((page) => {
-      cy.visit(page);
-      cy.get("body").should("not.contain.text", "sprinthelm.io");
+    // This asserted "anywhere on the site" while checking six named pages, so
+    // the name promised more than the test delivered and a .io address on any
+    // other page would have passed. Now walks every public route from the
+    // sitemap, which is where a page has to be listed anyway.
+    const offenders: string[] = [];
+    sitemapPaths().each((route: string) => {
+      cy.request(route).then((res) => {
+        if (String(res.body).includes("sprinthelm.io")) offenders.push(route);
+      });
+    });
+    cy.then(() => {
+      expect(offenders, "pages containing sprinthelm.io: " + offenders.join(", ")).to.deep.equal([]);
     });
   });
 
