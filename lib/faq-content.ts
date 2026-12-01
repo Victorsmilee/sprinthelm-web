@@ -20,7 +20,7 @@ export const FAQS: FaqEntry[] = [
   },
   {
     q: "Where is my data stored?",
-    a: "Backlog data is processed in-memory on Free/Pro, not persisted, cleared when your session ends. Team stores simulation and portfolio history in your account, encrypted at rest and in transit, hosted in the EU. We never use your data to train any model.",
+    a: "On Free, backlog data is processed in-memory and not persisted: it is cleared when your session ends. On Pro and above, connecting Jira persists imported tickets and their delivery history to your account, and Team also stores simulation and portfolio history. Anything stored is encrypted at rest and in transit and held in the EU. We never use your data to train any model.",
   },
   {
     q: "Can my whole team use one account?",

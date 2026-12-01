@@ -52,6 +52,17 @@ describe("demo CTAs no longer dead-end on the gated app", () => {
     cy.get("#hero").find('a[href="/demo"]').should("exist");
   });
 
+  it("the /demo page's link into the real app carries the demo param", () => {
+    // /demo offers a second rung: the real Portfolio Simulator in the app.
+    // That route is only anonymous-reachable WITH ?source=website — without it
+    // middleware redirects to /login, which is the dead end this whole page
+    // exists to remove. So the param is the assertion, not a detail.
+    cy.visit("/demo");
+    cy.get('a[href*="app.sprinthelm.com/portfolio"]')
+      .should("have.attr", "href")
+      .and("include", "source=website");
+  });
+
   it("no marketing CTA points at the auth-gated portfolio route", () => {
     cy.visit("/");
     cy.get('a[href*="app.sprinthelm.com/portfolio"]').should("not.exist");

@@ -178,7 +178,6 @@ export const SUPPORT_CONTENT: DocEntry[] = [
   <li>API access</li>
   <li>Webhooks</li>
   <li>SSO / SAML 2.0 + RBAC</li>
-  <li>SOC 2 Type II compliance and audit logs</li>
   <li>BYOK (bring your own Anthropic API key)</li>
   <li>Dedicated Customer Success Manager</li>
   <li>SLA-backed support (4h P1/P2)</li>
@@ -504,7 +503,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 </ul>
 
 <h2>Infrastructure</h2>
-<p>SprintHelm is hosted on Vercel (frontend) and Railway (API). Both providers maintain SOC 2 Type II compliance. Data is stored in EU-West infrastructure by default. Enterprise customers can request data residency in US-East or AP-Southeast.</p>
+<p>SprintHelm runs on Vercel, with Supabase (EU West) as the database. Your account data is stored in the EU. SprintHelm itself is <strong>not SOC 2 certified</strong>, and we say so plainly rather than imply otherwise. We do not currently offer a choice of data residency.</p>
 
 <h2>AI data handling</h2>
 <p>When you use the AI Executive Summary or PRD extraction features, your ticket titles and impact scores are sent to Anthropic's API. Anthropic does not use customer data to train models. See <a href="/privacy">our Privacy Policy</a> for full details.</p>
@@ -513,7 +512,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <p>If you discover a security vulnerability in SprintHelm, please report it responsibly to <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a>. We aim to acknowledge all reports within 24 hours and resolve confirmed vulnerabilities within 72 hours for critical issues.</p>
 
 <h2>SOC 2 compliance</h2>
-<p>Enterprise customers can request our SOC 2 Type II report under NDA. Contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> to request a copy.</p>
+<p>SprintHelm is <strong>not SOC 2 certified</strong>, so there is no report to share. We can complete a security questionnaire and sign a DPA today. Contact <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a>.</p>
     `,
   },
 ];

@@ -166,6 +166,25 @@ export function PortfolioDemo(): React.JSX.Element {
           Free covers the sprint planner. The Portfolio Simulator is on Team.
         </p>
       </div>
+
+      {/* Second rung of the ladder. This page is deliberately shallow: a fixed
+          scenario computed in the browser, no app load, no account. Anyone who
+          wants the real surface can now have it without signing in either, so
+          there is no reason to make them. Neither step ends on a login wall. */}
+      <p className="text-caption text-text-disabled text-center mt-4">
+        Want the real thing instead of this cut-down version?{" "}
+        <a
+          href="https://app.sprinthelm.com/portfolio?source=website"
+          data-track="portfolio_app_demo_view"
+          data-track-location="demo_page"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-accent underline underline-offset-2 hover:no-underline"
+        >
+          Open the Portfolio Simulator in the app
+        </a>
+        . Still no account needed.
+      </p>
     </div>
   );
 }

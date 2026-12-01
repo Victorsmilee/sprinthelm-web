@@ -108,7 +108,7 @@ export const CONTROL_DOMAINS: ControlDomain[] = [
       },
       {
         claim:
-          "On Free and Pro, backlog data is processed in memory and not persisted. It is cleared when your session ends",
+          "On Free, backlog data is processed in memory and not persisted; it is cleared when your session ends. On Pro and above, connecting Jira persists imported ticket and delivery history to your account so forecasts can use it",
         status: "in-place",
         evidence: "No server-side persistence on those paths",
       },
