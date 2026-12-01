@@ -55,7 +55,7 @@ const TOPICS: { title: string; links: TopicLink[] }[] = [
   {
     title: "Plans & billing",
     links: [
-      { label: "What\u2019s included in Free vs Pro", section: "Plans & billing" },
+      { label: "What\u2019s included on each plan", section: "Plans & billing" },
       { label: "How to upgrade your plan", section: "Plans & billing" },
       { label: "Cancellation and refund policy", section: "Plans & billing" },
       { label: "Enterprise pricing", section: "Plans & billing" },
@@ -75,7 +75,7 @@ const TOPICS: { title: string; links: TopicLink[] }[] = [
     title: "Account & security",
     links: [
       { label: "Changing your email or password", section: "Account & security" },
-      { label: "Team member roles explained", section: "Account & security" },
+      { label: "Can my team share one account?", section: "Account & security" },
       { label: "Data retention and deletion", section: "Account & security" },
       { label: "Security overview", section: "Account & security" },
     ],
@@ -87,7 +87,7 @@ const TOPICS: { title: string; links: TopicLink[] }[] = [
  *
  * Compares apostrophe-insensitively on purpose. These labels are duplicated
  * by hand between TOPICS (above) and SUPPORT_CONTENT (lib/support-content.ts),
- * and on 2026-11-27 "What\u2019s included in Free vs Pro" was found dead in
+ * and on 2026-11-27 "What\u2019s included on each plan" was found dead in
  * production: the topic link used a typographic apostrophe and the article a
  * straight one, so `===` never matched and clicking the link silently did
  * nothing. Nothing surfaced it — openDoc's `if (entry)` swallows a miss, and

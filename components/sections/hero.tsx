@@ -66,7 +66,14 @@ export function Hero() {
                 </a>
               </Button>
               <Button size="xl" variant="secondary" asChild>
-                <a href="https://app.sprinthelm.com/portfolio?source=website" data-track="portfolio_demo_view" data-track-location="hero" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                {/* Internal route now, so no target/rel: the demo is on this
+                    site and runs in the browser. Tracking kept from #82. */}
+                <a
+                  href="/demo"
+                  data-track="portfolio_demo_view"
+                  data-track-location="hero"
+                  className="flex items-center gap-2"
+                >
                   <Play size={16} />
                   See a live portfolio in 60s
                 </a>

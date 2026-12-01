@@ -131,58 +131,70 @@ export const SUPPORT_CONTENT: DocEntry[] = [
   // Plans & billing
   {
     section: "Plans & billing",
-    label: "What\u2019s included in Free vs Pro",
+    label: "What\u2019s included on each plan",
     content: `
-<p>SprintHelm has four plans: Free, Pro, Team, and Enterprise. Here's what's included at each level.</p>
+<p>These lists mirror the plan catalog the billing system itself reads, so they cannot drift from what you are actually sold. Prices are in EUR, per month.</p>
 
-<h2>Free plan</h2>
+<h2>Free &mdash; &euro;0, no card</h2>
 <ul>
-  <li>Up to 15 tickets per sprint simulation</li>
-  <li>Monte Carlo simulation (1,000 runs)</li>
-  <li>Pressure Index</li>
-  <li>Priority scoring</li>
-  <li>CSV import</li>
-  <li>Manual ticket entry</li>
+  <li>Up to 15 tickets</li>
+  <li>Backlog scoring engine</li>
+  <li>3 sprint history records</li>
+  <li>ERHC complexity badges</li>
 </ul>
-<p>The Free plan is permanently free — no trial period or expiry.</p>
+<p>Free is permanently free. There is no trial period on it and no expiry.</p>
 
-<h2>Pro plan</h2>
+<h2>Pro &mdash; &euro;9</h2>
 <p>Everything in Free, plus:</p>
 <ul>
-  <li>Up to 200 tickets per sprint simulation</li>
-  <li>AI Executive Summary (10 per month)</li>
-  <li>PRD upload and ticket extraction</li>
-  <li>What-if team composition scenarios</li>
+  <li>Unlimited backlog scoring</li>
+  <li>Pressure Index, full score and history</li>
+  <li>Monte Carlo simulation, full access</li>
+  <li>Estimation risk scoring</li>
+  <li>Sprint Health Check</li>
+  <li>Team composition modelling by role and seniority</li>
+  <li>Team composition change scenarios</li>
+  <li>AI Executive Summary, 50 per month</li>
   <li>Project Completion Forecaster</li>
-  <li>Shareable simulation links</li>
-  <li>CSV export</li>
+  <li>PRD Template Generator, 15 per month</li>
+  <li>PRD upload and ticket extraction, 20 per month</li>
+  <li>PDF and TXT export</li>
+  <li>Sprint ROI Calculator with ROI %</li>
   <li>Jira integration</li>
-  <li>Priority email support (24-hour response)</li>
+  <li>Email support within one business day</li>
 </ul>
 
-<h2>Team plan</h2>
+<h2>Team &mdash; &euro;19.99</h2>
 <p>Everything in Pro, plus:</p>
 <ul>
-  <li>Multiple team workspaces</li>
-  <li>AI Executive Summary (50 per month, shared)</li>
-  <li>PRD generation from description</li>
-  <li>Slack notifications</li>
-  <li>Priority email + live chat support (12-hour response)</li>
+  <li>AI Executive Summary, 200 per month</li>
+  <li>PRD ticket extraction, 20 per month</li>
+  <li>Portfolio Simulator: capacity and consequence across every project against one shared team</li>
+  <li>Board-ready PDF report</li>
+  <li>Jira integration with backlog import</li>
+  <li>Priority email support</li>
 </ul>
 
-<h2>Enterprise plan</h2>
+<h2>Enterprise &mdash; custom</h2>
 <p>Everything in Team, plus:</p>
 <ul>
-  <li>Unlimited workspaces and members</li>
-  <li>Custom scoring weight configuration</li>
-  <li>API access</li>
-  <li>Webhooks</li>
-  <li>SSO / SAML 2.0 + RBAC</li>
-  <li>BYOK (bring your own Anthropic API key)</li>
-  <li>Dedicated Customer Success Manager</li>
-  <li>SLA-backed support (4h P1/P2)</li>
-  <li>Data Processing Agreement</li>
+  <li>Unlimited AI summaries</li>
+  <li>Pressure Index webhook alerts</li>
+  <li>Dedicated support</li>
+  <li>A signed Data Processing Agreement</li>
 </ul>
+
+<h2>What no plan includes yet</h2>
+<p>Worth stating plainly, because other tools in this category do have these and we would rather you found out here than after paying:</p>
+<ul>
+  <li><strong>Shared accounts, seats and roles.</strong> Every plan is single-user today. Team is about seeing every project in one portfolio, not about seat count.</li>
+  <li><strong>A public API.</strong> No keys, no endpoints.</li>
+  <li><strong>SSO, SAML or RBAC.</strong></li>
+  <li><strong>Bring-your-own Anthropic key.</strong> Every tier uses our shared access against your monthly allocation.</li>
+  <li><strong>Writing anything back to Jira.</strong> The import is one-way.</li>
+  <li><strong>Live chat support.</strong> Support is by email.</li>
+</ul>
+<p>Several of these are on the roadmap. If one of them decides your purchase, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and ask where it stands before you buy.</p>
     `,
   },
   {
@@ -295,37 +307,32 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <h2>Importing</h2>
 <p>Once connected, click <strong>Import from Jira</strong> in the backlog entry panel. Filter by sprint, epic, label, or assignee. Click <strong>Import selected</strong> to pull the tickets into SprintHelm.</p>
 
-<h2>Pushing scores back</h2>
-<p>After running a simulation, click <strong>Push to Jira</strong> in the results panel. SprintHelm writes the priority rank and weighted score to your mapped custom fields in Jira. Team members can see the SprintHelm ranking directly in the Jira board view.</p>
+<h2>We do not write anything back to Jira</h2>
+<p>The integration is one-way by design. SprintHelm reads your issues; it never creates, edits, re-ranks or comments on anything in your Jira instance, and there is no "Push to Jira" button. Your board is exactly as you left it after an import.</p>
+<p>To get SprintHelm's ranking in front of the team, use the CSV export or the board-ready PDF. Writing scores back into Jira custom fields is something we may add later, and we will say so explicitly when it ships rather than leaving you to discover it.</p>
     `,
   },
   {
     section: "Integrations",
-    label: "Slack notifications setup (Team+)",
+    label: "Pressure Index webhook alerts (Enterprise)",
     content: `
-<p>SprintHelm can send sprint health notifications and summaries to a Slack channel.</p>
+<p>On the Enterprise plan, SprintHelm can POST a Pressure Index alert to an HTTPS endpoint you own when a simulation finishes.</p>
+<p>It is a plain outgoing webhook, not a Slack app: there is no SprintHelm workspace install, no "Add to Slack" button, no channel picker and no OAuth. Because it is just an HTTPS POST, a Slack incoming webhook URL works, and so does a Teams connector, a Zapier hook, or your own service.</p>
 
 <h2>Setup</h2>
 <ol>
-  <li>Go to <strong>Settings → Integrations → Slack</strong></li>
-  <li>Click <strong>Add to Slack</strong></li>
-  <li>Select your Slack workspace and the channel for notifications</li>
-  <li>Authorise SprintHelm to post to the channel</li>
-  <li>Choose which notification types to enable</li>
+  <li>Open the planner and find the <strong>Webhook alerts</strong> panel</li>
+  <li>Paste your HTTPS webhook URL and save it</li>
+  <li>Run a simulation — the alert fires as part of that run</li>
 </ol>
+<p>The URL is kept for the current browser session only. It is not saved to your account, so it will not survive a new session and is not shared across devices or with teammates.</p>
 
-<h2>Notification types</h2>
-<ul>
-  <li><strong>Pressure Index alert:</strong> Sent when a sprint's Pressure Index changes state (green → yellow or yellow → red)</li>
-  <li><strong>Simulation summary:</strong> Posted after each new simulation run</li>
-  <li><strong>Weekly digest:</strong> Monday morning summary of all active sprints</li>
-</ul>
+<h2>What arrives</h2>
+<p>A single JSON POST with the sprint identifier, team name, Pressure Index value and colour band, and the completion probability. The identifier is stable per run, so a receiver can discard a duplicate.</p>
 
-<h2>What the notification looks like</h2>
-<p>Each notification includes: sprint name, current Pressure Index state, completion probability, and a link to the full simulation in SprintHelm. Notifications are designed to be skimmable — if the Pressure Index is green, team members can ignore it. If it's red, it links directly to the simulation so the team can act.</p>
-
-<h2>Changing the notification channel</h2>
-<p>To change which Slack channel receives notifications, go to <strong>Settings → Integrations → Slack → Edit</strong> and re-authorise with the new channel. Only one channel per workspace is supported.</p>
+<h2>Limits worth knowing before you build on it</h2>
+<p>There is no signature header, no verification handshake and no retry. A failed delivery is reported to you in the planner rather than queued. It is best-effort notification, not an event stream — if you need guaranteed delivery, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and tell us what you are building.</p>
+<p>The URL must be HTTPS. Localhost and private network addresses are rejected in the browser and again on the server, so it cannot be aimed at internal infrastructure.</p>
     `,
   },
   {
@@ -361,33 +368,22 @@ export const SUPPORT_CONTENT: DocEntry[] = [
   },
   {
     section: "Integrations",
-    label: "API access (Enterprise)",
+    label: "Is there a public API?",
     content: `
-<p>The SprintHelm API provides programmatic access to the simulation engine. Available on Enterprise plans.</p>
+<p>Not yet. There is no public SprintHelm API today: no API keys, no documented endpoints and no programmatic access to the simulation engine. If you have read otherwise anywhere, that was our mistake and we have corrected it.</p>
 
-<h2>What you can do with the API</h2>
+<h2>What exists today</h2>
 <ul>
-  <li>Run sprint simulations programmatically</li>
-  <li>Retrieve simulation history</li>
-  <li>Model what-if scenarios</li>
-  <li>Receive webhook notifications for sprint events</li>
-  <li>Integrate SprintHelm data into your internal tools and dashboards</li>
+  <li><strong>Jira backlog import</strong> (Pro and above) — a one-way pull of your issues into SprintHelm. We do not write back to Jira.</li>
+  <li><strong>CSV and JSON backlog import</strong> — on every plan, including Free.</li>
+  <li><strong>CSV export</strong> (Pro and above) of simulation results, for spreadsheets and your own reporting.</li>
+  <li><strong>Board-ready PDF export</strong> (Enterprise).</li>
+  <li><strong>Pressure Index webhook alerts</strong> (Enterprise) — one outgoing POST to an HTTPS endpoint you own when a simulation finishes. Outgoing only: it cannot be used to drive a simulation.</li>
 </ul>
+<p>Between the CSV export and the webhook, most "get the numbers into our own dashboard" requests are already answered without an API.</p>
 
-<h2>Authentication</h2>
-<p>Use an API key in the <code>Authorization: Bearer</code> header. Generate keys from <strong>Settings → API</strong>.</p>
-
-<h2>Base URL</h2>
-<pre>https://api.sprinthelm.com/v1</pre>
-
-<h2>Rate limits</h2>
-<ul>
-  <li>Simulation endpoints: 60 requests/minute</li>
-  <li>History endpoints: 120 requests/minute</li>
-</ul>
-
-<h2>Full API documentation</h2>
-<p>See the <a href="/docs">API reference documentation</a> for complete request/response specifications, error codes, and webhook event schemas.</p>
+<h2>If you need one</h2>
+<p>A read API is something we want to get right rather than ship quickly, because an API is a promise about stability. If programmatic access is a requirement for you, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> and tell us which calls you need and what you would build. We would rather design it around a real integration than guess.</p>
     `,
   },
   // Account & security
@@ -425,33 +421,25 @@ export const SUPPORT_CONTENT: DocEntry[] = [
   },
   {
     section: "Account & security",
-    label: "Team member roles explained",
+    label: "Can my team share one account?",
     content: `
-<p>Team and Enterprise workspaces support multiple users with different permission levels.</p>
+<p>Not yet. Every SprintHelm plan is single-user today, on Free, Pro, Team and Enterprise alike. There are no seats, no invitations, no roles and no shared workspace, and there is no Settings &rarr; Team page to manage them from.</p>
+<p>If you have read elsewhere on this site that Owner, Admin, Member and Viewer roles exist, that was wrong and we have removed it. We would rather lose a sale than have you discover it after paying.</p>
 
-<h2>Roles</h2>
-<h3>Owner</h3>
-<p>Full access to all workspace features, billing, and settings. Can invite and remove members. Each workspace has exactly one owner.</p>
+<h2>What the Team plan actually is</h2>
+<p>Team is not a seat count. It is the plan that unlocks the Portfolio Simulator, so you can see every project at once against one shared team&rsquo;s capacity. The name describes what you are modelling, not how many people can log in.</p>
 
-<h3>Admin</h3>
-<p>Can invite and remove members, manage integrations, and access all simulation features. Cannot change billing or transfer workspace ownership.</p>
+<h2>How teams work with SprintHelm today</h2>
+<p>In practice, the person who runs planning holds the account and shares the output rather than the login:</p>
+<ul>
+  <li>CSV export of the prioritised backlog and results, on Pro and above</li>
+  <li>Board-ready PDF report, on Team and above</li>
+  <li>A screenshot of the Pressure Index, which is designed to be legible without explanation</li>
+</ul>
+<p>Sharing a password is a bad idea here for the same reason it is anywhere else, so we will not suggest it.</p>
 
-<h3>Member</h3>
-<p>Can run simulations, view all sprint results, and export data. Cannot manage integrations or invite new members.</p>
-
-<h3>Viewer</h3>
-<p>Read-only access to simulation results. Can view and share simulation links but cannot run new simulations or modify the backlog.</p>
-
-<h2>Inviting team members</h2>
-<ol>
-  <li>Go to <strong>Settings → Team → Invite member</strong></li>
-  <li>Enter the email address and select a role</li>
-  <li>Click <strong>Send invitation</strong></li>
-</ol>
-<p>Invitations are valid for 7 days. The invited user will receive an email with a link to create their SprintHelm account (or log in if they already have one).</p>
-
-<h2>Changing a member's role</h2>
-<p>Owners and Admins can change any member's role from <strong>Settings → Team</strong>. Click the role next to a member's name to select a new role. Changes take effect immediately.</p>
+<h2>If you need real multi-user</h2>
+<p>Shared accounts with invitations and roles are on the roadmap, and so is SSO. If either decides your purchase, email <a href="mailto:hello@sprinthelm.com">hello@sprinthelm.com</a> before you buy and we will tell you honestly where it stands.</p>
     `,
   },
   {

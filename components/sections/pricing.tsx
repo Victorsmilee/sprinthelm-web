@@ -174,7 +174,8 @@ export function Pricing(): React.JSX.Element {
             Simple plans. Start free.
           </h2>
           <p className="text-text-secondary max-w-prose mx-auto">
-            Every paid plan starts with a 7-day free trial. Cancel any time before it
+            Free needs no card and never expires. The paid plans start with a 7-day
+            trial, which does take a card up front. Cancel any time before it
             ends and you won&apos;t be charged. The Portfolio Simulator ships with Team and Enterprise.
           </p>
         </Reveal>
@@ -240,7 +241,20 @@ export function Pricing(): React.JSX.Element {
                     data-track-location="pricing"
                     data-track-plan={tier.name.toLowerCase()}
                   >
-                    {tier.name === "Free" ? "Start free" : "Start 7-day free trial"}
+                    {/*
+                      The word "free" does NOT appear on a paid-trial button.
+                      "Start 7-day free trial" was true in the sense Stripe
+                      means it and false in the sense a visitor reads it: the
+                      trial takes a card on day zero. Every other CTA on this
+                      site says "free" to mean the Free plan, which never does.
+                      One word carrying both meanings is how a visitor ends up
+                      on a card form they did not expect, so the paid buttons
+                      now name the plan and the Free button names the absence
+                      of a card.
+                    */}
+                    {tier.name === "Free"
+                      ? "Start free, no card"
+                      : `Start 7-day ${tier.name} trial`}
                   </a>
                 )}
               </Button>

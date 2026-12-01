@@ -63,15 +63,11 @@ describe("Regression — hero CTA URLs", () => {
       });
   });
 
-  it("the hero demo CTA opens the app in website-demo mode", () => {
-    cy.get("#hero")
-      .find('a[href*="source=website"]')
-      .first()
-      .invoke("attr", "href")
-      .should((href) => {
-        expect(href).to.contain("app.sprinthelm.com");
-        expect(href).to.contain("source=website");
-      });
+  it("the hero demo CTA opens the on-site demo, not the gated app", () => {
+    // Was app.sprinthelm.com/portfolio?source=website, which middleware gates
+    // on auth: anonymous visitors hit /login while the copy promised no
+    // account. The demo now lives on this origin and needs no signup.
+    cy.get("#hero").find('a[href="/demo"]').should("exist");
   });
 
   it("no CTA anywhere on the homepage points at Streamlit", () => {
@@ -97,13 +93,9 @@ describe("Regression — closing CTA section URLs", () => {
       });
   });
 
-  it("the CTA section demo link does NOT point at Streamlit", () => {
+  it("the CTA section demo link points at the on-site demo", () => {
     cy.get("#cta").scrollIntoView();
-    cy.get("#cta")
-      .find('a[href*="source=website"]')
-      .first()
-      .invoke("attr", "href")
-      .should("not.include", "streamlit");
+    cy.get("#cta").find('a[href="/demo"]').should("exist");
   });
 });
 

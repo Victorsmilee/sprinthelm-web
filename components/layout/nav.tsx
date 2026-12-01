@@ -153,7 +153,7 @@ export function Nav() {
             Sign in
           </a>
           <Button size="sm" asChild>
-            <a href="https://app.sprinthelm.com/signup?plan=free">Try for free</a>
+            <a href="https://app.sprinthelm.com/signup?plan=free">Start for free</a>
           </Button>
         </div>
 
@@ -224,7 +224,7 @@ export function Nav() {
                 Sign in
               </a>
               <Button size="lg" className="w-full" asChild>
-                <a href="https://app.sprinthelm.com/signup?plan=free">Try for free</a>
+                <a href="https://app.sprinthelm.com/signup?plan=free">Start for free</a>
               </Button>
             </div>
           </motion.div>

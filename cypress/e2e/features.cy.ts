@@ -102,17 +102,18 @@ describe("Docs — search functionality", () => {
     cy.contains("Getting started").should("be.visible");
     cy.contains("Features").should("be.visible");
     cy.contains("Integrations").should("be.visible");
-    cy.contains("API reference").should("be.visible");
   });
 
   it("search matches section names", () => {
-    cy.get('input[type="search"]').type("API reference");
-    cy.contains("API reference").should("be.visible");
+    cy.get('input[type="search"]').type("Integrations");
+    cy.contains("Integrations").should("be.visible");
   });
 
   it("search matches content inside doc articles", () => {
-    // "bcrypt" appears inside the doc content but not in the label
-    cy.get('input[type="search"]').type("bcrypt");
+    // "pull-on-demand" appears inside the Jira article's body but in no label.
+    // (This used to search for "bcrypt", which lived only in the fabricated
+    // API-authentication article that has since been removed.)
+    cy.get('input[type="search"]').type("pull-on-demand");
     cy.contains(/\d+ result/).should("be.visible");
   });
 });
@@ -208,10 +209,16 @@ describe("Support — topic link modal", () => {
   });
 
   it("Plans & billing topic opens the correct article", () => {
-    cy.contains("What\u2019s included in Free vs Pro").click();
+    cy.contains("What\u2019s included on each plan").click();
     cy.get("dialog[open]").within(() => {
-      cy.contains("Free vs Pro").should("exist");
-      cy.contains("Pro plan").should("exist");
+      // The article is generated from the same plan catalog the billing system
+      // reads, so these are the real tiers and the real prices.
+      cy.contains("Up to 15 tickets").should("exist");
+      cy.contains("Portfolio Simulator").should("exist");
+      // The honesty section is the point of the rewrite: it names what no plan
+      // includes (seats, API, SSO, BYOK, Jira write-back) instead of letting a
+      // prospect infer it from an aspirational feature list.
+      cy.contains("What no plan includes yet").should("exist");
     });
   });
 
@@ -234,7 +241,7 @@ describe("Support — topic link modal", () => {
    *
    * THE BUG THIS EXISTS FOR (found 2026-11-27): the labels are duplicated by
    * hand between the page's TOPICS array and SUPPORT_CONTENT, matched with
-   * `===`. "What\u2019s included in Free vs Pro" was written with a
+   * `===`. "What\u2019s included on each plan" was written with a
    * typographic apostrophe on the page and a straight one in the article, so
    * findEntry never matched and the link silently did nothing in production.
    * `openDoc`'s `if (entry)` swallows the miss — no error, no console warning.

@@ -31,7 +31,7 @@ const DEMO_HIGHLIGHTS = [
   },
 ];
 
-const DEMO_URL = "https://app.sprinthelm.com/portfolio?source=website";
+const DEMO_URL = "/demo";
 // TODO: set to the portfolio walkthrough video (Loom/YouTube). Falls back to the
 // live demo link until provided.
 const VIDEO_URL = "";
@@ -91,7 +91,14 @@ export function Demo() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" asChild>
-                <a href={DEMO_URL} data-track="portfolio_demo_view" data-track-location="demo_section" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2">
+                {/* No target/rel: DEMO_URL is an internal route now, and
+                    forcing a new tab for a same-site page is just litter. */}
+                <a
+                  href={DEMO_URL}
+                  data-track="portfolio_demo_view"
+                  data-track-location="demo_section"
+                  className="flex items-center gap-2"
+                >
                   Open the live portfolio demo
                   <ArrowRight size={16} />
                 </a>

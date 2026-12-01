@@ -5,7 +5,7 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { DocModal, type DocEntry } from "@/components/ui/doc-modal";
 import { DOCS_CONTENT } from "@/lib/docs-content";
-import { ArrowRight, BookOpen, Code2, Zap, Settings, Search } from "lucide-react";
+import { ArrowRight, BookOpen, Zap, Settings, Search } from "lucide-react";
 
 const SECTION_META: Record<string, { icon: React.ElementType; description: string }> = {
   "Getting started": {
@@ -20,13 +20,13 @@ const SECTION_META: Record<string, { icon: React.ElementType; description: strin
     icon: Settings,
     description: "Connect SprintHelm to your existing tooling.",
   },
-  "API reference": {
-    icon: Code2,
-    description: "Programmatic access to SprintHelm's simulation engine. Enterprise only.",
-  },
 };
 
-const SECTION_ORDER = ["Getting started", "Features", "Integrations", "API reference"];
+// No "API reference": there is no public SprintHelm API. The section used to
+// document one in full (auth, endpoints on an api. subdomain, signed webhook
+// events) and none of it shipped, so it was removed rather than left to be
+// found by someone evaluating us.
+const SECTION_ORDER = ["Getting started", "Features", "Integrations"];
 
 function groupBySection(entries: DocEntry[]): Record<string, DocEntry[]> {
   return entries.reduce<Record<string, DocEntry[]>>((acc, entry) => {
