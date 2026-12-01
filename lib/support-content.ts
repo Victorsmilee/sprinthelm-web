@@ -81,7 +81,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <h2>Before you run</h2>
 <p>Make sure you have:</p>
 <ul>
-  <li>At least one team configured (team name, members, points per dev)</li>
+  <li>At least one team configured: a name, plus how many people you have at each role and seniority (backend, frontend, QA &times; junior, mid, senior)</li>
   <li>At least one ticket in your backlog with effort points and impact scores</li>
   <li>A sprint length selected (1 or 2 weeks)</li>
 </ul>
@@ -122,7 +122,7 @@ export const SUPPORT_CONTENT: DocEntry[] = [
 <h2>Why my Index seems wrong</h2>
 <p>The Pressure Index is calculated from your simulation inputs. If the Index seems too pessimistic, check:</p>
 <ul>
-  <li>Is your <strong>points per dev</strong> set correctly? If it's lower than your team's actual velocity, the simulation will underestimate capacity.</li>
+  <li>Is your <strong>team composition</strong> right? Capacity is the sum of each role-and-seniority cell times its per-sprint baseline, so a missing senior engineer or a miscounted QA will under- or over-state what the team can absorb.</li>
   <li>Are your <strong>tech debt severity scores</strong> accurate? High scores on multiple tickets amplify estimation risk.</li>
   <li>Is the <strong>sprint length</strong> set to the right value?</li>
 </ul>

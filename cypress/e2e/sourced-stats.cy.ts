@@ -41,9 +41,8 @@ describe("no unsourced or misattributed figures", () => {
   });
 
   it("the blog no longer credits PMI's figure to the Standish Group", () => {
-    cy.visit("/blog");
-    cy.contains("Why 45% of product launches").click();
-    cy.get("dialog[open]").invoke("text").should((text: string) => {
+    cy.visit("/blog/why-45-percent-of-launches-miss-their-date");
+    cy.get("article").invoke("text").should((text: string) => {
       expect(text).to.contain("Pulse of the Profession 2021");
       // The correction is acknowledged in the post rather than silently made.
       expect(text).to.contain("we had cited the wrong organisation");
@@ -76,9 +75,8 @@ describe("the citation names the report, the figure and the year", () => {
 
 describe("modelled numbers are labelled as modelled", () => {
   it("the archetype section says so before giving any figure", () => {
-    cy.visit("/blog");
-    cy.contains("Why 45% of product launches").click();
-    cy.get("dialog[open]").invoke("text").should((text: string) => {
+    cy.visit("/blog/why-45-percent-of-launches-miss-their-date");
+    cy.get("article").invoke("text").should((text: string) => {
       expect(text).to.contain("These are modelled outputs, not observed outcomes");
       expect(text).to.contain("no customer data is involved");
       // The invented precision is gone: 51% / 44% / 31% read as measured.

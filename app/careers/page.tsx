@@ -26,7 +26,7 @@ const OPEN_ROLES: Role[] = [
     title: "Product Designer Intern",
     team: "Design",
     location: "Remote",
-    type: "Part-time",
+    type: "Traineeship, part-time",
     summary:
       "Design real flows across two products, learn how AI is reshaping the designer's workflow, and ship work users see in the same week.",
     applyEmail: APPLY_EMAIL,
@@ -80,7 +80,8 @@ const OPEN_ROLES: Role[] = [
             begun. It is unpaid because it is part of your course rather than employment: the purpose is
             hands-on work that consolidates what you have already been taught, with direct mentorship from the
             founding team and a portfolio story at the end. We confirm the placement with your institution
-            before you start. Limited slots available.
+            before you start, and we will not take you on without that confirmation. Hours are agreed with
+            your institution around your studies. Limited slots available.
           </p>
         </div>
       </div>
@@ -91,7 +92,7 @@ const OPEN_ROLES: Role[] = [
     title: "QA / Quality Assurance Intern",
     team: "Quality",
     location: "Remote",
-    type: "Part-time",
+    type: "Traineeship, part-time",
     summary:
       "Test live features across the SprintHelm platform, write test cases, and learn how AI changes the quality workflow in fast-moving product teams.",
     applyEmail: APPLY_EMAIL,
@@ -143,7 +144,8 @@ const OPEN_ROLES: Role[] = [
             begun. It is unpaid because it is part of your course rather than employment: the purpose is
             hands-on work that consolidates what you have already been taught, with direct mentorship from the
             founding team and a portfolio story at the end. We confirm the placement with your institution
-            before you start. Limited slots available.
+            before you start, and we will not take you on without that confirmation. Hours are agreed with
+            your institution around your studies. Limited slots available.
           </p>
         </div>
       </div>
@@ -154,7 +156,7 @@ const OPEN_ROLES: Role[] = [
     title: "Product Owner Intern",
     team: "Product",
     location: "Remote",
-    type: "Part-time",
+    type: "Traineeship, part-time",
     summary:
       "Own and prioritise a real product backlog, write user stories, and learn how AI-powered delivery intelligence changes the way product owners make decisions.",
     applyEmail: APPLY_EMAIL,
@@ -206,7 +208,8 @@ const OPEN_ROLES: Role[] = [
             begun. It is unpaid because it is part of your course rather than employment: the purpose is
             hands-on work that consolidates what you have already been taught, with direct mentorship from the
             founding team and a portfolio story at the end. We confirm the placement with your institution
-            before you start. Limited slots available.
+            before you start, and we will not take you on without that confirmation. Hours are agreed with
+            your institution around your studies. Limited slots available.
           </p>
         </div>
       </div>

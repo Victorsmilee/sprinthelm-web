@@ -1,314 +1,31 @@
-"use client";
+/**
+ * The blog index.
+ *
+ * This was a "use client" page holding seven posts in a module array and
+ * opening them in a modal. That made every post unlinkable, unindexable and
+ * impossible to give its own title, description or share card — see the header
+ * of lib/blog-content.ts for the full account.
+ *
+ * It is now a server component whose cards are ordinary links to /blog/[slug].
+ * No client state, no modal, nothing to hydrate: the index is static HTML and
+ * so is every post.
+ */
 
-import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { BlogModal, type BlogPost } from "@/components/ui/blog-modal";
-import { ArrowRight } from "lucide-react";
+import { allPosts, CATEGORY_COLORS } from "@/lib/blog-content";
 
-const POSTS: BlogPost[] = [
-  {
-    date: "December 2026",
-    category: "Engineering",
-    title: "We audited our own marketing site. Thirty-one things were wrong.",
-    excerpt:
-      "A forecasting product that overstates what it does has a credibility problem, not a copy problem. So we read every page against the code and published what we found.",
-    readTime: "8 min read",
-    content: `
-<h2>Why a marketing site is a product surface</h2>
-<p>SprintHelm exists to tell teams an uncomfortable truth earlier: that the sprint they just committed to has a 62% chance of landing, not a 100% chance. The entire value of that is that the number is honest. A product built on honest forecasting cannot have a marketing site that oversells, because the first thing a new customer does is check whether the thing they were promised is actually there.</p>
-<p>So we read all of it. Every page, every documentation article, every support answer, every legal clause, and we checked each claim against the code that would have to implement it. Thirty-one things did not survive.</p>
-<p>This is the list, and what it cost to find.</p>
-
-<h2>The expensive kind of wrong</h2>
-<p>Most of what we found fell into one category: a published promise that the tier gates would refuse. These are expensive because the customer discovers them by paying.</p>
-<ul>
-  <li><strong>Jira integration was missing from the Pro card.</strong> Jira is unlocked on Pro in the code. The pricing page listed it only under Team, so every Pro buyer was told they would not get the integration they were in fact paying for. Our own FAQ, our docs and our help pages all said Pro+. The pricing page was the single page that got it wrong, and it is the page people read before deciding.</li>
-  <li><strong>The Team plan promised 100 PRD extractions a month.</strong> The route enforces 20, flat, on every paid plan. A Team customer would hit the wall at a fifth of what we sold them, and our Terms say allowances are "as published on the pricing page", which made it a contract term we were not meeting.</li>
-  <li><strong>Custom scoring weights were sold as an Enterprise feature</strong> in two places. There is no gate for them at all. Every plan, including Free, has had them since they shipped. We were charging for something we were already giving away, which costs a conversion and gets discovered in the first five minutes of a trial.</li>
-  <li><strong>CSV export was documented as "available on all plans".</strong> It is Pro and above.</li>
-  <li><strong>The ticket cap said 200.</strong> It was raised to 500 long ago.</li>
-  <li><strong>The signup page, headed "Free forever", listed AI executive summaries and the full Monte Carlo simulation</strong> among its perks. Both are locked on Free. A signup page that advertises the features you are about to be refused is the worst possible place for that mistake.</li>
-</ul>
-
-<h2>The one that cost us signups</h2>
-<p>Three CTAs on the homepage invited visitors to open the Portfolio Simulator with "no account needed". They pointed at the app's portfolio route with a demo parameter attached.</p>
-<p>The app's middleware allowed that demo bypass on exactly one path: the root. Every one of those CTAs landed an interested, un-signed-up visitor on a login wall. The copy was not lying about our intentions, it was describing a feature that existed in the marketing site's imagination and in nobody's code.</p>
-<p>We fixed it in the direction the copy was pointing rather than the direction that was easier: we built the anonymous demo. There is now a fully interactive portfolio demonstration you can use without an account, and the app's demo bypass covers the portfolio route properly, with an explicit path allow-list rather than a prefix match.</p>
-
-<h2>The compliance claims</h2>
-<p>These were the ones we liked least.</p>
-<ul>
-  <li><strong>A support article offered our SOC 2 Type II report under NDA.</strong> Our own Trust Centre says, in bold, that we are not SOC 2 certified. There is no report. One of those two statements was going to be read by a procurement team.</li>
-  <li><strong>Another offered data residency in US-East or AP-Southeast.</strong> We run in the EU and offer no alternative region. Both the DPA and the Trust Centre said so.</li>
-  <li><strong>A published security control claimed backlog data is "processed in memory and not persisted" on Free and Pro.</strong> That is true on Free. On Pro it is false: Jira import is a Pro feature, and every import writes ticket and delivery history to the database. A security representation that is wrong is the worst category of wrong there is, because it is the one a customer relies on without being able to check.</li>
-  <li><strong>Two processors were undisclosed.</strong> The host of our simulation engine and the form backend behind our contact and survey forms appeared in no sub-processor list, in a product that signs DPAs.</li>
-  <li><strong>Our Privacy Policy said this site sets no cookies and runs no analytics</strong> while the survey form wrote to localStorage.</li>
-  <li><strong>Terms capped our liability in pounds sterling</strong> in an otherwise all-euro contract governed by Estonian law.</li>
-  <li><strong>The Terms version stamp had not moved</strong> through four material edits, including a change of operating entity and governing law. A document whose date does not move is worse than one with no date, because it tells a reviewer the content was checked when it was not.</li>
-</ul>
-
-<h2>The guard that was not guarding</h2>
-<p>Our favourite finding, because it is the one with a lesson in it.</p>
-<p>When we removed the false SOC 2 claim, we added a regression test: visit the support page, assert the body does not contain "SOC 2 Type II". Sensible. It passed.</p>
-<p>It would have passed if we had never removed the claim at all. Support articles render into a modal, and the article body only enters the page when its topic link is clicked. The test was asserting the absence of text from a page that never contained it. We had written a test that could only ever pass.</p>
-<p>A negative assertion is only as good as your certainty about what is in the DOM when it runs. We now click through to the article first, and the same mistake turned up in a second spec we had been trusting.</p>
-
-<h2>The quieter category: three names for one thing</h2>
-<p>A feature we have not built was called "Team Benchmarking" in the navigation, "Performance Benchmarks" in the features section, and both "AI Benchmarking" and "Team Benchmarking" on the roadmap. Three names, two of them on the same page, for one thing that does not exist. Read quickly, that is three unbuilt features.</p>
-<p>More broadly, the navigation menu named six features of which exactly one matched a card in the section it scrolled to. Click "Monte Carlo Simulation" and you landed on a card headed "Completion Probability". Both are us; the visitor has to work out that they are the same thing. Meanwhile the Portfolio Simulator, which is the flagship of our Team plan and has its own section on the homepage, was in no menu at all.</p>
-
-<h2>What actually caused this</h2>
-<p>None of it was carelessness in the moment. Every one of these claims was true, aspirational, or harmless when it was written. The site drifted because the product moved and the copy did not, and because the one truth pass we ran covered the pages we thought of as marketing — the homepage, pricing, the roadmap, the legal documents — and never reached the two files holding the documentation and support articles. Those two files turned out to contain most of the fiction, including a complete API reference, with endpoints, bearer tokens, rate-limit headers and webhook signatures, for an API that has never existed.</p>
-<p>The structural fix is not "be more careful". It is to make the claims testable. Plan limits, gate boundaries and compliance statements now have assertions that read the published page and fail the build when it disagrees with the code. Copy that cannot be checked by a machine gets a comment saying which file to check it against.</p>
-
-<h2>What we are not going to do</h2>
-<p>We are not going to pretend this was a tidy-up. A forecasting tool that oversells is doing the precise thing it sells against, and the fact that we had to run this audit at all is the interesting part of the story rather than an embarrassing footnote to it.</p>
-<p>If you find something on this site that the product does not do, tell us and we will fix it the same way: in public, in the direction the copy was pointing if we can build it, and by deleting the claim if we cannot.</p>
-
-<blockquote>A 68% completion probability is only useful if you believe the 68%.</blockquote>
-    `,
-  },
-  {
-    date: "March 2026",
-    category: "Engineering",
-    title: "Why 45% of product launches still miss their date, and what the data actually says",
-    excerpt:
-      "We analysed delivery patterns across 12 simulated team archetypes. The failure mode is almost always the same: scope commitment without a simulation layer.",
-    readTime: "6 min read",
-    content: `
-<h2>The number everyone ignores</h2>
-<p>Roughly 45% of projects are not delivered on time. That figure comes from PMI's <a href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pmi_pulse_2021.pdf">Pulse of the Profession 2021</a>, which asks organisations what percentage of the projects they completed in the preceding twelve months came in on time. The global mean answer was 55%, so 45% did not.</p>
-<p>What makes it worth paying attention to is how little it moves. The same table reports 51% on time in 2019, 53% in 2020 and 55% in 2021, alongside scope creep on 37%, 35% and 34% of projects, and 15%, 13% and 12% written off as outright failures. Three years of a profession trying hard, and the needle travels four points. What <em>is</em> new is how well we now understand why.</p>
-<p>A note on the previous version of this post, which credited the 45% to the Standish Group's CHAOS reports instead. The number is real, but we had cited the wrong organisation for it. It is PMI's, and the link above goes to the PDF and the page so you can check the table yourself rather than take our word for it.</p>
-<p>So we modelled it. We ran SprintHelm's own simulation across 12 archetypal team configurations, from a two-person seed-stage startup to a 20-engineer platform team at Series C. In every one, the core failure mode was the same: a team commits to a scope at the start of a sprint without running a single probabilistic pass over whether that scope can realistically be delivered.</p>
-<p><strong>These are modelled outputs, not observed outcomes.</strong> The configurations are synthetic, the backlogs are synthetic, and no customer data is involved. What follows is what our engine predicts for teams shaped like that, which is a statement about the model, not a survey finding. PMI's 45% is the measured number; everything below is us showing our working.</p>
-
-<h2>What "commitment" actually means</h2>
-<p>When a PM says "we're committing to these 14 tickets for the sprint," they usually mean one of two things:</p>
-<ul>
-  <li><strong>A delivery contract:</strong> We will ship these by Friday, no matter what.</li>
-  <li><strong>A planning signal:</strong> Based on what we know today, this is our best guess at what we'll complete.</li>
-</ul>
-<p>The problem is that these two meanings are treated as identical in most sprint planning rituals. Standups track progress against the contract. Retrospectives ask why the contract was broken. Nobody asks whether the signal was probabilistically sound in the first place.</p>
-
-<h2>What the simulation layer reveals</h2>
-<p>When you run a Monte Carlo simulation across your backlog, you're not generating a new prediction, you're surfacing the uncertainty that was always there. A simulation run of 1,000 sprint completions across your current team configuration produces a completion probability. If that number is 62%, you haven't done something wrong. You've simply made the implicit explicit.</p>
-<p>The teams that consistently ship on time don't have better engineers or better PMs. They have a planning culture where "68% probability" is a legitimate answer in a planning meeting, not a failure to commit.</p>
-
-<h2>The 12 configurations we modelled</h2>
-<p>Each configuration was defined by three variables: team size, composition by role and seniority, and backlog shape (the ratio of high-complexity to low-complexity tickets). The figures below are <strong>modelled shortfall rates</strong> &mdash; the share of 1,000 simulated sprints in which the committed scope did not complete &mdash; not miss rates observed at real companies.</p>
-<ul>
-  <li><strong>Small high-seniority teams (2–4 engineers, high points per dev):</strong> consistently overcommit in the model. High confidence in estimates produces tight sprint plans with no slack. Modelled shortfall: <strong>around half</strong> of simulated sprints.</li>
-  <li><strong>Medium mixed-seniority teams (6–10 engineers):</strong> the most variable, with the widest spread between the optimistic and pessimistic runs. Modelled shortfall: <strong>a little over four in ten</strong>.</li>
-  <li><strong>Large teams with explicit estimation discipline:</strong> the best modelled completion, at the highest planning overhead. Modelled shortfall: <strong>under a third</strong>.</li>
-</ul>
-<p>We have rounded these deliberately. The engine will happily return 51.3%, and quoting it to a decimal would imply a precision that a synthetic backlog cannot support. The shape of the result is the finding: the more senior and the smaller the team, the more confidently it overcommits. That it lands near PMI's measured 45% is a sanity check on the model, not a confirmation of it.</p>
-
-<h2>The fix is not better estimates</h2>
-<p>The instinctive response to delivery misses is to improve estimation accuracy. Run more planning poker sessions. Decompose tickets more granularly. Add buffer days to the sprint.</p>
-<p>None of these interventions address the root cause. Estimation is a bounded problem, humans are structurally bad at predicting durations for complex tasks, and no amount of poker cards changes that. The simulation layer works because it doesn't require better estimates. It works by running your current estimates through thousands of scenarios and surfacing what the distribution actually looks like.</p>
-
-<blockquote>A 68% completion probability is not a problem to be solved. It's information to be used.</blockquote>
-
-<h2>How to use this in your next planning session</h2>
-<p>Before your next sprint planning meeting, run a simulation against your candidate backlog. Use the completion probability as a conversation starter, not a deliverable. If it's below 70%, ask which tickets you'd be willing to defer rather than adding buffer. If it's above 85%, ask whether you're leaving capacity on the table.</p>
-<p>The goal is not to hit 100% completion probability, that would mean an empty sprint. The goal is to have an honest conversation about trade-offs with a number in the room.</p>
-    `,
-  },
-  {
-    date: "February 2026",
-    category: "Product",
-    title: "Monte Carlo in plain English: what a probability score actually means for your sprint",
-    excerpt:
-      "A 68% completion probability is not a prediction, it's a risk tolerance question. Here's how to use it in a planning conversation without losing the room.",
-    readTime: "5 min read",
-    content: `
-<h2>Why "68% likely" sounds worse than it is</h2>
-<p>The first time an engineering team sees a Monte Carlo completion probability, the reaction is usually: "Wait, we only have a 68% chance of finishing this sprint? That sounds terrible."</p>
-<p>It doesn't sound terrible to anyone who works in finance, logistics, or operations, fields where probabilistic thinking is standard. But software teams have been trained by decades of sprint commitments to expect binary outcomes: you hit the sprint or you don't. Introducing probability into that conversation feels like admitting defeat before the sprint starts.</p>
-<p>Here's the reframe: 68% is not a warning sign. It's a calibration tool.</p>
-
-<h2>What the simulation actually does</h2>
-<p>A Monte Carlo simulation runs your sprint scenario thousands of times, typically 1,000 iterations, with slight variations in how long each ticket takes to complete. These variations reflect real-world delivery noise: the ticket that takes three times longer than estimated, the unexpected dependency, the engineer who gets pulled into an incident.</p>
-<p>Across 1,000 runs, the simulation counts how many times your team completes all the tickets in the sprint. If it completes in 680 out of 1,000 runs, your completion probability is 68%.</p>
-<p>Crucially, the simulation is not predicting the future. It's describing the shape of your uncertainty given current inputs: team size, velocity, ticket complexity, and backlog composition.</p>
-
-<h2>How to read the number</h2>
-<p>Think of completion probability as answering the question: "If we ran this exact sprint 100 times, how many times would we ship everything we committed to?"</p>
-<ul>
-  <li><strong>Below 50%:</strong> You're overcommitted. The sprint plan, as scoped, has worse-than-even odds of full completion. This is a signal to defer tickets, not to work harder.</li>
-  <li><strong>50–70%:</strong> Normal range for an ambitious sprint. There's meaningful risk that lower-priority tickets slip to the next sprint. Worth identifying which tickets you'd sacrifice first.</li>
-  <li><strong>70–85%:</strong> Healthy range. You have a strong plan with some built-in resilience. A disruption (incident, unplanned request) won't derail the core commitments.</li>
-  <li><strong>Above 85%:</strong> You may be under-planning. Either the sprint is too conservative, or the complexity estimates are too pessimistic. Consider pulling in backlog items.</li>
-</ul>
-
-<h2>Using it in a planning conversation</h2>
-<p>The most common mistake is treating the probability as a deliverable ("our target is 80%+ confidence") rather than a conversation tool. Here's a more useful framing:</p>
-<p>In your next planning meeting, pull up the simulation result and ask: "Given a 68% completion probability, which of these tickets are we most comfortable deferring if we need to?" This shifts the conversation from "how do we get the number up" to "how do we protect our highest-value commitments."</p>
-<p>That's the right question. The probability gives you permission to have it.</p>
-
-<h2>What changes when you get it wrong</h2>
-<p>Teams that treat completion probability as a target to optimise end up gaming it, removing tickets from the sprint until the number is "acceptable," regardless of whether those tickets actually needed to ship. The simulation becomes a justification mechanism rather than a planning tool.</p>
-<p>The simulation is most valuable when it surfaces uncomfortable truths: the sprint is overloaded, or a single high-complexity ticket is driving most of the risk. Act on the information, not on the number itself.</p>
-    `,
-  },
-  {
-    date: "February 2026",
-    category: "Leadership",
-    title: "The stakeholder briefing problem: why no one reads your sprint update",
-    excerpt:
-      "Most sprint updates are written for the people who already know what happened. Here's how to write one that actually changes a decision.",
-    readTime: "4 min read",
-    content: `
-<h2>The update that updates nothing</h2>
-<p>Here is a typical sprint update that lands in a Slack channel every two weeks:</p>
-<blockquote>"Sprint 23 completed. We shipped the new onboarding flow, fixed the CSV import bug, and made progress on the API rate-limiting work. Didn't get to the dashboard redesign, carrying it over to Sprint 24. Velocity was 47 points, down from 52 last sprint."</blockquote>
-<p>This update has a 0% information value for anyone who wasn't in the sprint. A VP of Product reading this knows: something happened. Nothing more.</p>
-<p>The problem is not that the update is poorly written. The problem is that it's written for the engineering team, not for the people who are supposed to act on it.</p>
-
-<h2>Who actually reads sprint updates</h2>
-<p>Executives and stakeholders read sprint updates for one reason: to decide whether to intervene. They're looking for signals that something is off-track, that a deadline is at risk, or that a resource decision needs to be made. Everything else is noise.</p>
-<p>If your sprint update doesn't contain any of those signals, stakeholders learn to skip it. This is rational behaviour, not disengagement, they're optimising their attention.</p>
-
-<h2>The three-sentence structure that works</h2>
-<p>Every sprint update that changes a decision has the same underlying structure:</p>
-<ul>
-  <li><strong>What shipped and why it matters</strong> (one sentence, framed as a business outcome)</li>
-  <li><strong>What didn't ship and what that means for the roadmap</strong> (one sentence, with explicit downstream impact)</li>
-  <li><strong>The forward-looking risk or request</strong> (one sentence, with a clear ask if there is one)</li>
-</ul>
-<p>Applied to the example above: "Onboarding flow shipped, reduces time-to-activation by an estimated 30%, which should move the Week 1 retention metric we committed to in Q1. API rate-limiting slipped; this delays the enterprise tier launch by approximately one week. No intervention needed, flagging so Q2 planning reflects the revised timeline."</p>
-<p>This version takes the same information and frames it in terms stakeholders can act on.</p>
-
-<h2>The AI Executive Summary shortcut</h2>
-<p>Writing stakeholder-ready updates manually is a discipline. Most engineering teams don't have the time or the practice to do it consistently. An AI-generated executive summary, trained on your actual sprint data, can produce a first draft that follows this structure automatically, and that draft can be edited in 90 seconds rather than written from scratch in 15 minutes.</p>
-<p>The goal isn't to outsource the communication. It's to eliminate the blank-page problem that causes teams to fall back on the "list of what we did" format.</p>
-
-<h2>The meta-problem</h2>
-<p>Sprint updates are a symptom of a deeper issue: engineering teams and business stakeholders have fundamentally different information needs, and no one has designed the interface between them. Sprint updates are an artifact of a process optimised for engineering visibility (sprint review, retrospective) being repurposed for business communication.</p>
-<p>The fix is not better writing. It's recognising that stakeholders need a different document entirely, one that maps engineering work to business outcomes, surfaces delivery risk in terms of deadlines and budgets, and asks for decisions only when a decision is actually needed.</p>
-    `,
-  },
-  {
-    date: "January 2026",
-    category: "Engineering",
-    title: "Estimation risk: the complexity signal your backlog is already hiding",
-    excerpt:
-      "Tech debt severity, ticket size, and team seniority are all present in your backlog. Most teams never surface them as a delivery risk until it's too late.",
-    readTime: "7 min read",
-    content: `
-<h2>The estimation problem isn't estimation</h2>
-<p>Teams spend enormous energy trying to improve estimation accuracy. Story-point calibration sessions. Reference stories. T-shirt sizing. Three-point estimation. None of it works reliably, because the variance in software delivery is not driven by estimation error, it's driven by complexity that wasn't visible at planning time.</p>
-<p>The signals for that complexity are almost always present in your backlog before the sprint starts. The problem is that no one has built a systematic way to surface them.</p>
-
-<h2>The three complexity signals hiding in your tickets</h2>
-<h3>1. Tech debt severity</h3>
-<p>Every team has a tacit understanding of which areas of the codebase are risky. The authentication module that was written in a weekend three years ago. The data pipeline that only two engineers understand. The third-party integration that breaks every time the vendor updates their API.</p>
-<p>Tech debt severity is almost never reflected in story point estimates. A "5-point" ticket in the auth module and a "5-point" ticket in a well-tested utility function are not equivalent delivery risks. But they're treated as identical in velocity calculations.</p>
-
-<h3>2. Ticket size distribution</h3>
-<p>The shape of your sprint backlog, specifically the ratio of large, ambiguous tickets to small, well-defined ones, is a strong predictor of delivery variance. Sprints dominated by tickets estimated at 8+ points have significantly more miss risk than sprints with a similar total point count spread across smaller items.</p>
-<p>Large tickets are not inherently bad. But they carry more estimation uncertainty, more dependency risk, and more likelihood of late-sprint surprises. A backlog with three 13-point tickets should trigger a different planning conversation than one with thirteen 3-point tickets.</p>
-
-<h3>3. Team seniority match</h3>
-<p>Effort estimates are almost always made at the team level, but delivery happens at the individual level. A ticket that takes a senior engineer 4 hours may take a junior engineer 2 days, not because of capability, but because of the cognitive load of navigating unfamiliar code.</p>
-<p>Seniority mismatch between ticket complexity and the assignee's domain knowledge is one of the most consistent sources of estimation error, and one of the least tracked.</p>
-
-<h2>How estimation risk scoring works</h2>
-<p>Estimation risk scoring combines these three signals into a per-ticket risk adjustment. A ticket with high tech debt severity, large estimated size, and a complexity domain outside the sprint team's core expertise gets a high estimation risk score. That score adjusts the effective effort estimate used in the Monte Carlo simulation.</p>
-<p>The result is a completion probability that accounts for complexity risk, not just raw velocity. A sprint that looks fine on paper, 47 points against a 50-point velocity, may have a 58% completion probability once estimation risk is factored in, because three of the tickets are in high-debt areas of the codebase.</p>
-
-<h2>What to do with an estimation risk signal</h2>
-<p>High estimation risk on a ticket is not a reason to remove it from the sprint. It's a reason to ask two questions:</p>
-<ul>
-  <li>Is the right engineer assigned to this ticket, given the domain complexity?</li>
-  <li>If this ticket slips, what's the downstream impact?</li>
-</ul>
-<p>If the ticket is on the critical path to a customer commitment, high estimation risk should trigger a planning conversation, not a sprint deadline escalation at 4pm on Friday.</p>
-
-<h2>The backlog as a risk register</h2>
-<p>The mental shift estimation risk scoring enables is treating your backlog as a risk register, not a task list. Every ticket carries implicit risk data, in its complexity, its domain, its size, and its relationship to the rest of the sprint. Surfacing that data before the sprint starts doesn't add work. It changes the work you choose to do.</p>
-    `,
-  },
-  {
-    date: "January 2026",
-    category: "Product",
-    title: "How to run a what-if analysis before your next planning session",
-    excerpt:
-      "Adding a high-priority ticket mid-sprint is a negotiation, not a decision. Here's how to model the trade-off in three minutes so you go in with numbers.",
-    readTime: "4 min read",
-    content: `
-<h2>The mid-sprint addition problem</h2>
-<p>It's Tuesday of sprint week two. A customer escalation comes in, critical bug, enterprise client, needs a fix this sprint. Your PM wants to add it. Your tech lead says the sprint is already at capacity. You have a 30-minute planning call in two hours.</p>
-<p>This scenario plays out in almost every team, every sprint. The decision is almost always made by gut feel, seniority, or loudest voice in the room. What it almost never involves is data.</p>
-
-<h2>What a what-if analysis actually shows</h2>
-<p>A what-if analysis models the impact of a change to your sprint plan, adding a ticket, removing an engineer, changing the deadline, and shows you the resulting shift in completion probability and expected delivery date.</p>
-<p>In the mid-sprint addition scenario: you take the incoming ticket (let's say it's 8 points, medium complexity), add it to the current sprint, and run the simulation. The completion probability drops from 74% to 61%. The P90 delivery date shifts by 3 days.</p>
-<p>Now you have something to take into the planning call: "Adding this ticket drops our completion confidence by 13 points and pushes our expected end date by three days. Which of the current sprint tickets are we willing to defer to absorb that?"</p>
-<p>That's a real conversation. It ends with an actual decision, not an optimistic commitment that unravels by Thursday.</p>
-
-<h2>Three what-if scenarios worth running before every planning session</h2>
-<h3>Scenario 1: Team size change</h3>
-<p>One engineer is out next week, sick leave, conference, offsite. What does the sprint look like with one less engineer? Run the simulation with adjusted team capacity and check the resulting probability. If it drops below 55%, you may need to proactively defer lower-priority tickets now rather than scramble later.</p>
-
-<h3>Scenario 2: Scope addition</h3>
-<p>A stakeholder wants to pull in a ticket from the next sprint. Before the planning call, model the addition. Check how it affects your completion probability and whether any existing tickets need to slide to compensate. Go into the meeting with the trade-off already quantified.</p>
-
-<h3>Scenario 3: Deadline compression</h3>
-<p>The release date moved up by a week. Which tickets can still be delivered? Which are at risk? A what-if analysis with a tighter deadline shows you the expected completion set, the tickets that make it into 80%+ of simulation runs, so you can prioritise with confidence.</p>
-
-<h2>The negotiation frame</h2>
-<p>The most important shift that what-if analysis enables is treating sprint scope changes as negotiations, not decisions. When you go into a conversation with a completion probability and a list of affected tickets, you're not resisting the change, you're defining the terms of trade.</p>
-<p>"We can add the escalation ticket if we defer the dashboard redesign. That keeps our completion probability above 70% and protects the three tickets the enterprise team is waiting on." That's a sentence you can only say if you've run the analysis first.</p>
-    `,
-  },
-  {
-    date: "December 2025",
-    category: "Engineering",
-    title: "Pressure Index: a single sprint health signal that PMs and engineers agree on",
-    excerpt:
-      "Red, yellow, green, three states that encode everything the simulation found. How we designed a signal that collapses a 1,000-run simulation into one decision.",
-    readTime: "5 min read",
-    content: `
-<h2>The dashboard that nobody reads</h2>
-<p>Engineering metrics dashboards are almost universally ignored by the people they're designed to inform. Not because the metrics are wrong, velocity, story points completed, cycle time, and lead time are all legitimate signals. But because they require interpretation. An engineer sees "velocity dropped 18%" and knows what it means. A VP of Engineering sees the same number and asks: is that bad? Is it expected? What should I do about it?</p>
-<p>The Pressure Index is our answer to a specific question: what's the simplest possible signal that both engineers and business stakeholders can read without translation?</p>
-
-<h2>What the Pressure Index encodes</h2>
-<p>The Pressure Index is a three-state signal, green, yellow, red, derived from the relationship between three simulation outputs:</p>
-<ul>
-  <li><strong>Completion probability:</strong> How likely is the current sprint to finish on time?</li>
-  <li><strong>Overload ratio:</strong> How much does the committed scope exceed the team's expected capacity?</li>
-  <li><strong>Risk concentration:</strong> What fraction of the delivery risk is concentrated in a small number of tickets?</li>
-</ul>
-<p>Green means: the sprint is healthy. The team is likely to complete its commitments, capacity is not exceeded, and risk is distributed across the backlog. Yellow means: there's elevated risk that warrants attention. Red means: the sprint is in a state where intervention, scope reduction, team adjustment, or stakeholder communication, should happen now, not at the end of the sprint.</p>
-
-<h2>Why three states instead of a number</h2>
-<p>The instinct when building a health metric is to use a continuous scale, a score from 0 to 100, or a percentage. We tried this. The result was that people spent time debating the meaning of 73 versus 68, rather than deciding whether to act.</p>
-<p>Three states force a simpler question: do we need to do something? Green means no. Yellow means pay attention. Red means yes. The decision to act or not act is the only thing that matters at planning time, and a three-state signal makes that decision unambiguous.</p>
-
-<h2>The design constraint that drove everything</h2>
-<p>The Pressure Index had to satisfy one constraint above all others: a PM with no knowledge of the underlying simulation should be able to look at it and know what to do. Not understand how it was calculated. Not know what a Monte Carlo simulation is. Just know whether to call a planning conversation or leave the sprint alone.</p>
-<p>This constraint ruled out every metric that required context to interpret. Velocity requires baseline knowledge. Cycle time requires comparison to a reference period. Completion probability requires understanding what probability means in a planning context.</p>
-<p>Red, yellow, green requires nothing. It maps to a universal human pattern, traffic lights, alert states, RAG status, that every stakeholder already knows how to read.</p>
-
-<h2>What it doesn't replace</h2>
-<p>The Pressure Index is a summary signal, not a diagnostic tool. Red tells you that something is wrong. It doesn't tell you what. To find out whether the problem is scope overload, a single high-risk ticket, or an understaffed team, you need to look at the underlying simulation data.</p>
-<p>This is by design. The Index is the reason you open the simulation, not the simulation itself. Its job is to surface the sprints that need attention, and then get out of the way while you actually diagnose them.</p>
-    `,
-  },
-];
-
-const CATEGORY_COLORS: Record<string, string> = {
-  Engineering: "text-accent bg-accent/10 border-accent/20",
-  Product: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
-  Leadership: "text-purple-400 bg-purple-400/10 border-purple-400/20",
+export const metadata = {
+  title: "Blog, SprintHelm",
+  description:
+    "Thinking on sprint planning, delivery forecasting, and the information problems that cost engineering teams the most.",
+  alternates: { canonical: "/blog" },
 };
 
 export default function BlogPage(): React.JSX.Element {
-  const [activePost, setActivePost] = useState<BlogPost | null>(null);
+  const posts = allPosts();
 
   return (
     <>
@@ -327,10 +44,10 @@ export default function BlogPage(): React.JSX.Element {
         {/* Posts */}
         <section className="py-20 px-6">
           <div className="mx-auto max-w-content grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {POSTS.map((post) => (
-              <button
-                key={post.title}
-                onClick={() => setActivePost(post)}
+            {posts.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
                 className="w-full text-left block p-8 rounded-xl bg-bg-surface border border-border-subtle hover:border-border-active hover:-translate-y-0.5 transition-all duration-200 group cursor-pointer"
               >
                 <div className="flex items-center gap-3 mb-4">
@@ -347,7 +64,7 @@ export default function BlogPage(): React.JSX.Element {
                 <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   Read post <ArrowRight size={14} />
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         </section>
@@ -358,7 +75,7 @@ export default function BlogPage(): React.JSX.Element {
             <h2 className="text-h3 font-bold text-text-primary mb-3">New posts in your inbox</h2>
             {/*
               Was "We publish roughly twice a month." The newest post before
-              this one was dated March 2026 — nine months earlier — so the
+              December 2026 was dated March 2026 — nine months earlier — so the
               cadence claim was the single most visibly false sentence on the
               site: anyone could check it against the dates directly above.
               No schedule is honest; a schedule we do not keep is not.
@@ -377,8 +94,6 @@ export default function BlogPage(): React.JSX.Element {
         </section>
       </main>
       <Footer />
-
-      <BlogModal post={activePost} onClose={() => setActivePost(null)} />
     </>
   );
 }

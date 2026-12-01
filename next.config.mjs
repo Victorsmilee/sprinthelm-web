@@ -19,13 +19,58 @@ const securityHeaders = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      // Next emits inline streaming/RSC payloads whose content varies per
-      // request — same constraint as the app repo's CSP. Removing
-      // 'unsafe-inline' here cleanly would require nonce-based CSP via
-      // middleware (separate work). 'unsafe-eval' is added in dev only (see
-      // scriptSrc above).
+      // ── Why 'unsafe-inline' is still here, with the measurements ──────
+      //
+      // This was raised as "the marketing site should use a nonce like the app
+      // does". It was investigated on 2026-12-01 and BOTH standard routes were
+      // measured against this site. Neither works, for the same underlying
+      // reason: every page here is statically prerendered at build time, and
+      // Next bakes its RSC streaming payload into that HTML as inline
+      // <script> tags.
+      //
+      //   NONCE. A nonce must be minted per request and appear BOTH in the
+      //   header and on each inline tag. Tested with real middleware setting
+      //   `script-src 'self' 'nonce-…' 'strict-dynamic'`: the header arrived
+      //   correctly and 0 of 21 inline scripts on /blog carried the attribute,
+      //   because the HTML was written once at build time and the nonce is
+      //   new on every request. Every inline script would be blocked and no
+      //   page would hydrate. The app repo can use a nonce precisely because
+      //   it is auth-gated and dynamically rendered; this site is not.
+      //
+      //   HASHES. The inline payloads ARE fixed at build time, so they can be
+      //   hashed. Measured across the built output: 443 inline script tags,
+      //   313 UNIQUE sha256 hashes over 28 pages, only 24 of them shared. A
+      //   single global header would carry ~16KB of hashes on every response;
+      //   per-page headers would need a generated 28-rule map rebuilt on every
+      //   content change, and when it drifted the failure mode is every page
+      //   silently blank. That is a worse risk than the one it removes.
+      //
+      // Making every page dynamic to earn a nonce would trade the CDN for a
+      // policy improvement that does not match this site's actual threat
+      // model: there is no user-generated content anywhere. Every
+      // dangerouslySetInnerHTML block (docs, support, blog) renders authored
+      // static strings from this repo, and the two forms POST outward without
+      // rendering anything back.
+      //
+      // So the policy is hardened everywhere it CAN be, below, and this
+      // directive is documented rather than quietly left alone. Revisit if the
+      // site ever renders anything a visitor supplied.
+      //
+      // 'unsafe-eval' is dev-only (see scriptSrc above).
       scriptSrc,
+      // Tailwind and Next both emit inline style attributes; same build-time
+      // constraint as scripts, and style injection is not script execution.
       "style-src 'self' 'unsafe-inline'",
+      // Plugin content executes script and is a real XSS vector. Without this
+      // it fell back to default-src 'self', which ALLOWS a same-origin object
+      // or embed. Nothing on this site uses either.
+      "object-src 'none'",
+      // No page embeds an iframe. Stated rather than inherited, so adding one
+      // is a deliberate CSP edit.
+      "frame-src 'none'",
+      "worker-src 'self'",
+      "manifest-src 'self'",
+      "media-src 'self'",
       // All images are local (/public) or the origin-generated OG card; there
       // are no remote image hosts, so scope img-src to self + data: (inline
       // SVGs) rather than a blanket https: (Security audit M1).
@@ -36,6 +81,9 @@ const securityHeaders = [
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self' https://formspree.io",
+      // Nothing here is served over http, but this turns a stray http:// in a
+      // future edit into an upgraded request rather than mixed content.
+      "upgrade-insecure-requests",
     ].join("; "),
   },
 ];

@@ -119,7 +119,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 
 <h2>Inputs to the simulation</h2>
 <ul>
-  <li><strong>Team capacity:</strong> Number of engineers × points per dev × sprint length in weeks</li>
+  <li><strong>Team capacity:</strong> the sum across your team composition of (head count &times; that role and seniority's per-sprint baseline), then adjusted for sprint length</li>
   <li><strong>Ticket estimates:</strong> Story point values with uncertainty factors applied based on tech debt severity and ticket size</li>
   <li><strong>Sprint length:</strong> 1 or 2 weeks (configurable)</li>
   <li><strong>Deadline:</strong> Optional target date for completion forecasting</li>
@@ -275,7 +275,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <p>Large tickets (8+ points in a standard velocity context) carry higher estimation uncertainty. The larger the ticket, the wider the distribution of possible completion times. SprintHelm applies an uncertainty expansion to the simulation distribution for large tickets.</p>
 
 <h3>Seniority mismatch</h3>
-<p>When your team's average seniority (pts/dev) is below a threshold for the ticket's complexity, the simulation models higher variance. This captures the real-world pattern where junior engineers working in unfamiliar areas take 2–3x longer than estimates based on senior engineer performance.</p>
+<p>When the seniority mix in your team composition is light for the ticket's complexity, the simulation models higher variance. This captures the real-world pattern where junior engineers working in unfamiliar areas take 2–3x longer than estimates based on senior engineer performance.</p>
 
 <h2>Risk-adjusted effort in the results</h2>
 <p>In the results panel, SprintHelm shows both the original effort estimate and the risk-adjusted effort. A ticket with an original estimate of 5 points and high tech debt severity may have a risk-adjusted effort of 6–7 points. This adjusted value is what the simulation uses — not the original estimate.</p>
@@ -365,7 +365,7 @@ PROJ-103,Add Slack notification webhook,5,3,1,1,3,4,2</pre>
 <h2>What you can model</h2>
 <ul>
   <li><strong>Engineer count change:</strong> Add or remove engineers from the sprint to see capacity impact</li>
-  <li><strong>Seniority change:</strong> Adjust the average points-per-dev to model a more or less experienced team</li>
+  <li><strong>Seniority change:</strong> move head count between the junior, mid and senior rows to model a more or less experienced team</li>
   <li><strong>Sprint length change:</strong> Switch between 1-week and 2-week sprints</li>
   <li><strong>Scope change:</strong> Add or remove tickets and see the probability impact in real time</li>
 </ul>
