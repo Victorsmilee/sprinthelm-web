@@ -4,6 +4,9 @@ import { FileText, ArrowRight } from "lucide-react";
 import LegalShell from "@/components/legal/LegalShell";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/dpa" },
   title: "Data Processing Agreement, SprintHelm",
   description: "SprintHelm's Data Processing Agreement for Enterprise customers under GDPR.",
 };

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/support" },
   title: "Support, SprintHelm",
   description:
     "Get help with SprintHelm. SLAs by plan, documentation, contact options, and troubleshooting guides for sprint simulations and backlog scoring.",

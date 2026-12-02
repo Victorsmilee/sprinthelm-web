@@ -4,6 +4,9 @@ import { Footer } from "@/components/layout/footer";
 import LegalShell from "@/components/legal/LegalShell";
 
 export const metadata: Metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/terms" },
   title: "Terms of Service, SprintHelm",
   description: "SprintHelm Terms of Service. Read our terms before using the platform.",
 };

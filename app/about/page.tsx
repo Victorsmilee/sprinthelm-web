@@ -17,6 +17,9 @@ const EXPERTISE = [
 ];
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/about" },
   title: "About SprintHelm, Delivery Forecasting for Engineering Leaders",
   description:
     "Why we built SprintHelm: product leaders, engineering leaders and founders commit to product roadmaps they cannot yet see. We built the forecast that fixes that.",

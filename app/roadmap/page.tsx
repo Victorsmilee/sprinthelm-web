@@ -3,6 +3,9 @@ import { Footer } from "@/components/layout/footer";
 import { CheckCircle, Clock, Lightbulb } from "lucide-react";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/roadmap" },
   title: "Roadmap, SprintHelm",
   description:
     "What's shipped, what's in progress (delivery-history intelligence), and what's planned (team and industry benchmarking) for SprintHelm.",

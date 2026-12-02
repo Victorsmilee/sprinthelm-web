@@ -11,6 +11,9 @@ import {
 } from "@/lib/trust-content";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/security" },
   title: "Trust Center, SprintHelm",
   description:
     "What SprintHelm does to protect your data, what is in place today, and what is not. Controls inventory, sub-processors and certification status.",
