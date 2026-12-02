@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL as BASE_URL } from "@/lib/site";
-import { postSlugs } from "@/lib/blog-content";
+import { allPosts } from "@/lib/blog-content";
 
 type Route = {
   path: string;
   priority: number;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  /** Omitted unless we know a real date for this URL — see sitemap() below. */
+  lastModified?: Date | null;
 };
 
 const ROUTES: Route[] = [
@@ -49,20 +51,65 @@ const ROUTES: Route[] = [
  * unindexed.
  */
 function postRoutes(): Route[] {
-  return postSlugs().map((slug) => ({
-    path: `/blog/${slug}`,
+  return allPosts().map((post) => ({
+    path: `/blog/${post.slug}`,
     priority: 0.6,
     // A published post does not change again. Monthly is already generous.
     changeFrequency: "monthly" as const,
+    // The post's OWN publication date — a real one. See the note below.
+    lastModified: monthToIso(post.date),
   }));
 }
 
+/**
+ * "December 2026" to a Date, or null when the string is not a recognised
+ * "Month YYYY".
+ *
+ * Posts carry a human month, so the first of that month is the honest
+ * reading. Returning null rather than guessing matters: a wrong lastmod is
+ * worse than none, because Google learns to distrust the whole file.
+ */
+function monthToIso(human: string): Date | null {
+  const MONTHS = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+  ];
+  const match = /^([A-Za-z]+)\s+(\d{4})$/.exec(human.trim());
+  if (!match) return null;
+  const idx = MONTHS.indexOf(match[1].toLowerCase());
+  if (idx === -1) return null;
+  return new Date(Date.UTC(Number(match[2]), idx, 1));
+}
+
+/**
+ * WHY MOST ROUTES CARRY NO `lastmod`.
+ *
+ * Every URL in this file used to share one timestamp: `new Date()` at build
+ * time. So a deploy that changed one word of the pricing copy told Google that
+ * the Terms, the DPA, every blog post and every other page had all been
+ * modified at the same instant — which is obviously false, and the pattern is
+ * recognisable as a build artefact.
+ *
+ * Google's own guidance is that it ignores `lastmod` when the value proves
+ * unreliable, and an unreliable value can discredit the whole sitemap. A field
+ * that is wrong on every row is worse than an absent one.
+ *
+ * So: blog posts carry their real publication date, because that is a date we
+ * actually know. Everything else omits `lastmod` rather than inventing one.
+ * Next's MetadataRoute.Sitemap leaves the element out entirely when
+ * `lastModified` is undefined.
+ *
+ * If per-page accuracy is wanted later, the honest source is each file's last
+ * commit date (`git log -1 --format=%cI -- <path>`) resolved at build time —
+ * deliberately not done here, because it makes the sitemap depend on git
+ * history being present in the build environment, and a shallow clone would
+ * silently reintroduce the same wrong-for-everything behaviour.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-  return [...ROUTES, ...postRoutes()].map(({ path, priority, changeFrequency }) => ({
+  return [...ROUTES, ...postRoutes()].map(({ path, priority, changeFrequency, lastModified }) => ({
     url: `${BASE_URL}${path}`,
-    lastModified: now,
     changeFrequency,
     priority,
+    ...(lastModified ? { lastModified } : {}),
   }));
 }
