@@ -1,5 +1,6 @@
 /**
- * Social brand marks (GitHub, LinkedIn, X/Twitter).
+ * Social brand marks (LinkedIn, Instagram; GitHub and X kept for if those
+ * accounts ever exist).
  *
  * lucide-react removed its brand/logo glyphs in the 1.x line (trademark
  * policy), so these are inlined locally to keep the footer's social row
@@ -57,6 +58,32 @@ export function TwitterIcon({ size = 18, className = "" }: SocialIconProps): Rea
       className={className}
     >
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+export function InstagramIcon({ size = 18, className = "" }: SocialIconProps): React.JSX.Element {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {/* Stroked rather than filled, unlike the others: Instagram's mark is a
+          rounded square outline with a circle and a dot, which reads as a
+          smudge at 18px if filled. Matches lucide's stroke conventions so it
+          sits with the lucide icons used elsewhere in the footer. */}
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
     </svg>
   );
 }

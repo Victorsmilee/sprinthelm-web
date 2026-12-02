@@ -16,7 +16,7 @@
  * PURE: plain data builders, no React, no IO — safe to unit-test or render.
  */
 
-import { SITE_URL, SITE_NAME, LEGAL_ENTITY, SOCIAL_LINKS } from "@/lib/site";
+import { SITE_URL, SITE_NAME, LEGAL_ENTITY, SOCIAL_URLS } from "@/lib/site";
 import { FAQS } from "@/lib/faq-content";
 
 /** Stable @id for the Organization, so other nodes can reference one entity. */
@@ -32,7 +32,7 @@ export function organizationSchema(): Record<string, unknown> {
     legalName: LEGAL_ENTITY,
     url: SITE_URL,
     logo: `${SITE_URL}/icon.svg`,
-    sameAs: [...SOCIAL_LINKS],
+    sameAs: [...SOCIAL_URLS],
   };
 }
 

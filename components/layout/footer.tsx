@@ -1,4 +1,4 @@
-import { LinkedinIcon } from "@/components/ui/social-icons";
+import { InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons";
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
 import { SOCIAL_LINKS, NEW_TAB } from "@/lib/site";
 
@@ -76,17 +76,20 @@ export function Footer() {
                 Organization `sameAs` cannot disagree about which profiles
                 exist.
               */}
-              {SOCIAL_LINKS.map((href) => (
-                <a
-                  key={href}
-                  href={href}
-                  {...NEW_TAB}
-                  aria-label="SprintHelm on LinkedIn"
-                  className="text-text-disabled hover:text-text-secondary transition-colors duration-200"
-                >
-                  <LinkedinIcon size={18} />
-                </a>
-              ))}
+              {SOCIAL_LINKS.map(({ href, label, icon }) => {
+                const Icon = icon === "instagram" ? InstagramIcon : LinkedinIcon;
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    {...NEW_TAB}
+                    aria-label={`SprintHelm on ${label}`}
+                    className="text-text-disabled hover:text-text-secondary transition-colors duration-200"
+                  >
+                    <Icon size={18} />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

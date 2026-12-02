@@ -50,8 +50,12 @@ export const LEGAL_ENTITY = "Eben EIO Global OÜ";
  * Add one back only when the account exists and we control it.
  */
 export const SOCIAL_LINKS = [
-  "https://linkedin.com/company/sprinthelm",
+  { href: "https://linkedin.com/company/sprinthelm", label: "LinkedIn", icon: "linkedin" },
+  { href: "https://instagram.com/sprinthelm_", label: "Instagram", icon: "instagram" },
 ] as const;
+
+/** Just the URLs, for Organization `sameAs`. */
+export const SOCIAL_URLS: readonly string[] = SOCIAL_LINKS.map((s) => s.href);
 
 /**
  * Spread onto any link that LEAVES this site, so the marketing page stays open
