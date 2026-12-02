@@ -19,7 +19,7 @@ const EXPERTISE = [
 export const metadata = {
   title: "About SprintHelm, Delivery Forecasting for Engineering Leaders",
   description:
-    "Why we built SprintHelm: engineering leaders commit to product roadmaps they cannot yet see. We built the forecast that fixes that.",
+    "Why we built SprintHelm: product leaders, engineering leaders and founders commit to product roadmaps they cannot yet see. We built the forecast that fixes that.",
 };
 
 const VALUES = [

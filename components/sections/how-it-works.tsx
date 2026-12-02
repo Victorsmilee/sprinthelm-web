@@ -9,7 +9,7 @@ const STEPS = [
     icon: BarChart2,
     title: "Score",
     headline: "Score every ticket against what actually matters.",
-    body: "Paste your backlog or connect Jira. SprintHelm scores every ticket against revenue impact, incident risk, and strategic alignment. A ranked priority list, in seconds.",
+    body: "Type your tickets in, upload a CSV, extract them from a PRD, or import a sprint from Jira. SprintHelm scores every ticket against revenue impact, incident risk, and strategic alignment. A ranked priority list, in seconds.",
     color: "#5C6BC0",
     xOffset: -40,
   },

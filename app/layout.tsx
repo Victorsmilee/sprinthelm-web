@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   // absolute URL, and link previews / canonicals break.
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "SprintHelm, Delivery Decision Intelligence Before You Commit",
+  title: "SprintHelm, Delivery & Portfolio Intelligence Before You Commit",
   description:
     "Forecast delivery across every project against the capacity of the team you configure. Know what ships, what slips, and what one more project costs, before you commit to the product roadmap. Start for free, no payment card.",
   keywords: [
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Can you deliver the product roadmap? Know before you commit.",
     description:
-      "Portfolio delivery forecasting for engineering leaders. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
+      "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
     url: "https://sprinthelm.com",
     siteName: "SprintHelm",
     type: "website",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Can you deliver the product roadmap? Know before you commit.",
     description:
-      "Portfolio delivery forecasting for engineering leaders. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
+      "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
   },
   robots: {
     index: true,

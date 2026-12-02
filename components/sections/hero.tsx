@@ -37,7 +37,7 @@ export function Hero() {
         <motion.div {...fadeUp(0)} className="flex justify-center mb-8">
           <span className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-            Delivery Decision Intelligence
+            Delivery & Portfolio Intelligence
           </span>
         </motion.div>
 
@@ -61,7 +61,7 @@ export function Hero() {
 
             {/* Subheadline */}
             <motion.p {...fadeUp(0.2)} className="text-lg text-text-secondary max-w-lg mb-10 text-balance">
-              SprintHelm runs every project against the real team you have and shows what ships, what slips, and what it costs when leadership forces one more in. Not a dashboard of the past. A forecast you can commit to, with math your CFO can trace.
+              SprintHelm is for whoever answers for the roadmap: heads of product and engineering, delivery leads, and at seed and Series A usually the founder. It runs every project against the team you actually have and shows what ships, what slips, and what it costs when leadership forces one more in. Not a dashboard of the past. A forecast you can commit to, with math your CFO can trace.
             </motion.p>
 
             {/* CTAs */}
