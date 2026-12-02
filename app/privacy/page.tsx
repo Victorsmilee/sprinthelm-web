@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import LegalShell from "@/components/legal/LegalShell";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, NEW_TAB } from "@/lib/site";
 
 export const metadata: Metadata = {
   // Without this the root layout's `canonical: "/"` is INHERITED, so this
@@ -460,7 +460,7 @@ export default function PrivacyPage() {
               </p>
               <ol className="list-decimal list-inside mt-2 space-y-1">
                 <li>Sign in to SprintHelm and open your{" "}
-                  <a href={`${APP_URL}/account`} className="text-accent hover:underline">Account page</a>.
+                  <a href={`${APP_URL}/account`} {...NEW_TAB} className="text-accent hover:underline">Account page</a>.
                 </li>
                 <li>Find the &ldquo;Jira Integration&rdquo; section.</li>
                 <li>Click <strong className="text-text-primary">Disconnect Jira Workspace</strong>.</li>

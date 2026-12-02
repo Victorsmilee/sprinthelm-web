@@ -2,7 +2,7 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, Zap } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/social-icons";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 const FOUNDER_LINKEDIN = "https://www.linkedin.com/in/victoribrahimthecoach/";
 
@@ -190,6 +190,7 @@ export default function AboutPage() {
             <p className="text-text-secondary mb-8">Start for free, no payment cards required. See a worked forecast before you sign up.</p>
             <a
               href={appSignupUrl("free")}
+              {...NEW_TAB}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent/90 transition-colors duration-200"
             >
               Run your first simulation

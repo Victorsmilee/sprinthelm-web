@@ -3,7 +3,7 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 export function Cta() {
   return (
@@ -25,7 +25,7 @@ export function Cta() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="xl" asChild>
-              <a href={appSignupUrl("free")} data-track="signup_started" data-track-location="footer_cta" className="flex items-center gap-2">
+              <a href={appSignupUrl("free")} {...NEW_TAB} data-track="signup_started" data-track-location="footer_cta" className="flex items-center gap-2">
                 Run your first forecast, free
                 <ArrowRight size={18} />
               </a>
@@ -33,6 +33,7 @@ export function Cta() {
             <Button size="xl" variant="ghost" asChild>
               <a
                 href="/demo"
+                {...NEW_TAB}
                 data-track="portfolio_demo_view"
                 data-track-location="footer_cta"
               >

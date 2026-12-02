@@ -3,7 +3,7 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, Layers, Scale, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 const PORTFOLIO_DEMO_URL = "/demo";
 
@@ -83,6 +83,7 @@ export function Portfolio() {
           <Button size="lg" asChild>
             <a
               href={PORTFOLIO_DEMO_URL}
+              {...NEW_TAB}
               data-track="portfolio_demo_view"
               data-track-location="portfolio_section"
               className="flex items-center gap-2"
@@ -94,6 +95,7 @@ export function Portfolio() {
           <Button size="lg" variant="secondary" asChild>
             <a
               href={appSignupUrl("team")}
+              {...NEW_TAB}
               data-track="paid_trial_started"
               data-track-location="portfolio_section"
               data-track-plan="team"
