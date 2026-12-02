@@ -3,7 +3,7 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, BarChart2, Gauge, Brain, TrendingUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { APP_HOST } from "@/lib/site";
+import { APP_HOST, NEW_TAB } from "@/lib/site";
 
 const DEMO_HIGHLIGHTS = [
   {
@@ -92,10 +92,11 @@ export function Demo() {
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button size="lg" asChild>
-                {/* No target/rel: DEMO_URL is an internal route now, and
-                    forcing a new tab for a same-site page is just litter. */}
+                {/* Opens in its own tab: the demo is a tool used alongside
+                    the pitch rather than a page read after it. */}
                 <a
                   href={DEMO_URL}
+                  {...NEW_TAB}
                   data-track="portfolio_demo_view"
                   data-track-location="demo_section"
                   className="flex items-center gap-2"

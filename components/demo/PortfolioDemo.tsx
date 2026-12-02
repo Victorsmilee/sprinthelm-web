@@ -11,7 +11,7 @@ import {
   TOTAL_CAPACITY_PTS,
   type ProjectForecast,
 } from "@/lib/demo/portfolioSim";
-import { APP_URL, appSignupUrl } from "@/lib/site";
+import { APP_URL, appSignupUrl, NEW_TAB } from "@/lib/site";
 
 /**
  * The interactive portfolio demonstration.
@@ -168,6 +168,7 @@ export function PortfolioDemo(): React.JSX.Element {
         */}
         <a
           href={appSignupUrl("team")}
+          {...NEW_TAB}
           data-track="paid_trial_started"
           data-track-location="demo_page"
           data-track-plan="team"
@@ -178,6 +179,7 @@ export function PortfolioDemo(): React.JSX.Element {
         </a>
         <a
           href={appSignupUrl("free")}
+          {...NEW_TAB}
           data-track="signup_started"
           data-track-location="demo_page"
           data-track-plan="free"

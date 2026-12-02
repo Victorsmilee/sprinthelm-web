@@ -4,7 +4,7 @@ import Reveal from "@/components/motion/Reveal";
 import { Check, Minus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 const CONTACT_SALES_HREF = "mailto:hello@sprinthelm.com";
 /**
@@ -245,6 +245,7 @@ export function Pricing(): React.JSX.Element {
                 ) : (
                   <a
                     href={signupHref(tier.name)}
+                    {...NEW_TAB}
                     // Free is an acquisition event; Pro/Team start a paid
                     // trial, which is the number that actually matters.
                     data-track={tier.name === "Free" ? "signup_started" : "paid_trial_started"}

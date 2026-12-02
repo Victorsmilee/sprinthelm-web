@@ -6,7 +6,7 @@ import { ArrowRight, Check, Loader2 } from "lucide-react"; // Check used in PERK
 import { Button } from "@/components/ui/button";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
-import { APP_URL } from "@/lib/site";
+import { APP_URL, NEW_TAB } from "@/lib/site";
 
 // APP_URL was a private copy of the same string that lib/site.ts now owns.
 
@@ -124,7 +124,7 @@ export default function SignupPage() {
                 <div className="mt-6 pt-6 border-t border-border-subtle">
                   <p className="text-xs text-text-disabled text-center mb-3">Or jump straight in</p>
                   <Button variant="secondary" size="md" className="w-full" asChild>
-                    <a href={APP_URL}>
+                    <a href={APP_URL} {...NEW_TAB}>
                       Open SprintHelm app
                     </a>
                   </Button>
@@ -133,7 +133,7 @@ export default function SignupPage() {
 
               <p className="text-center text-caption text-text-disabled mt-4">
                 Already have an account?{" "}
-                <a href={`${APP_URL}/login`} className="text-accent hover:underline">
+                <a href={`${APP_URL}/login`} {...NEW_TAB} className="text-accent hover:underline">
                   Sign in
                 </a>
               </p>

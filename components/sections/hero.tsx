@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroPortfolioAnimation } from "@/components/sections/hero-portfolio-animation";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 20 },
@@ -67,7 +67,7 @@ export function Hero() {
             {/* CTAs */}
             <motion.div {...fadeUp(0.3)} className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mb-4">
               <Button size="xl" asChild>
-                <a href={appSignupUrl("free")} data-track="signup_started" data-track-location="hero" className="flex items-center gap-2">
+                <a href={appSignupUrl("free")} {...NEW_TAB} data-track="signup_started" data-track-location="hero" className="flex items-center gap-2">
                   Forecast your product roadmap free
                   <ArrowRight size={18} />
                 </a>
@@ -77,6 +77,7 @@ export function Hero() {
                     site and runs in the browser. Tracking kept from #82. */}
                 <a
                   href="/demo"
+                  {...NEW_TAB}
                   data-track="portfolio_demo_view"
                   data-track-location="hero"
                   className="flex items-center gap-2"

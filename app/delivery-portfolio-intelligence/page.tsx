@@ -28,7 +28,7 @@ import Link from "next/link";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 import { ArrowRight } from "lucide-react";
 
 export const metadata = {
@@ -226,6 +226,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link
                 href={appSignupUrl("free")}
+                {...NEW_TAB}
                 data-track="signup_started"
                 data-track-location="dpi_page"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-colors duration-200"
@@ -234,6 +235,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
               </Link>
               <Link
                 href="/demo"
+                {...NEW_TAB}
                 data-track="demo_viewed"
                 data-track-location="dpi_page"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-border-subtle text-text-primary text-sm font-semibold hover:border-border-active transition-colors duration-200"

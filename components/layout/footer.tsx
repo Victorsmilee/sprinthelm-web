@@ -1,5 +1,6 @@
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/social-icons";
+import { InstagramIcon, LinkedinIcon } from "@/components/ui/social-icons";
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
+import { SOCIAL_LINKS, NEW_TAB } from "@/lib/site";
 
 const PRODUCT_LINKS = [
   // The Portfolio Simulator leads this column because it is the Team-tier
@@ -21,7 +22,9 @@ const PRODUCT_LINKS = [
   // Was "/#demo", the homepage section, because the /demo route did not exist
   // on main yet and a footer link 404ing on every page is worse than a shallow
   // one. It shipped in #84, so this is now the real page.
-  { label: "See it on sample data",  href: "/demo" },
+  // The demo is a tool used alongside the pitch, so it opens in its own
+  // tab like the app CTAs do. `newTab` is read by the renderer below.
+  { label: "See it on sample data",  href: "/demo", newTab: true },
   // An unlinked page is an unranked page: internal links are how authority
   // reaches it, and /help/jira-integration spent six months proving the
   // opposite. Sits under Product because it explains what the product is.
@@ -66,21 +69,27 @@ export function Footer() {
               Built for engineering teams who refuse to plan blind.
             </p>
             <div className="flex items-center gap-3 mt-2">
-              <a href="https://github.com/sprinthelm" target="_blank" rel="noopener noreferrer"
-                aria-label="SprintHelm on GitHub"
-                className="text-text-disabled hover:text-text-secondary transition-colors duration-200">
-                <GithubIcon size={18} />
-              </a>
-              <a href="https://linkedin.com/company/sprinthelm" target="_blank" rel="noopener noreferrer"
-                aria-label="SprintHelm on LinkedIn"
-                className="text-text-disabled hover:text-text-secondary transition-colors duration-200">
-                <LinkedinIcon size={18} />
-              </a>
-              <a href="https://twitter.com/sprinthelm" target="_blank" rel="noopener noreferrer"
-                aria-label="SprintHelm on X (Twitter)"
-                className="text-text-disabled hover:text-text-secondary transition-colors duration-200">
-                <TwitterIcon size={18} />
-              </a>
+              {/*
+                GitHub and X were here and are not our accounts — both 404'd,
+                from the one place a visitor checks to see whether a company is
+                real. Driven off SOCIAL_LINKS now so the footer and the
+                Organization `sameAs` cannot disagree about which profiles
+                exist.
+              */}
+              {SOCIAL_LINKS.map(({ href, label, icon }) => {
+                const Icon = icon === "instagram" ? InstagramIcon : LinkedinIcon;
+                return (
+                  <a
+                    key={href}
+                    href={href}
+                    {...NEW_TAB}
+                    aria-label={`SprintHelm on ${label}`}
+                    className="text-text-disabled hover:text-text-secondary transition-colors duration-200"
+                  >
+                    <Icon size={18} />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
@@ -92,6 +101,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
+                    {...("newTab" in link && link.newTab ? NEW_TAB : {})}
                     className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-150 flex items-center gap-2"
                   >
                     {link.label}

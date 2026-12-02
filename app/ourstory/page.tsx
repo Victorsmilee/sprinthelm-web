@@ -1,7 +1,7 @@
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ArrowRight, BookOpen } from "lucide-react";
-import { appSignupUrl } from "@/lib/site";
+import { appSignupUrl, NEW_TAB } from "@/lib/site";
 
 export const metadata = {
   // Without this the root layout's `canonical: "/"` is INHERITED, so this
@@ -192,6 +192,7 @@ export default function OurStoryPage() {
             <p className="text-text-secondary mb-8">Start for free, no payment cards required. See a worked forecast before you sign up.</p>
             <a
               href={APP_SIGNUP}
+              {...NEW_TAB}
               className="inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-accent text-white font-semibold hover:bg-accent/90 transition-colors duration-200"
             >
               Run your first simulation

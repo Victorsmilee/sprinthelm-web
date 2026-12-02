@@ -6,7 +6,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { APP_URL, appSignupUrl } from "@/lib/site";
+import { APP_URL, appSignupUrl, NEW_TAB } from "@/lib/site";
 
 /*
  * These labels must be the words the destination uses.
@@ -165,11 +165,11 @@ export function Nav() {
 
         {/* Desktop CTAs */}
         <div className="hidden md:flex items-center gap-3">
-          <a href={`${APP_URL}/login`} className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200">
+          <a href={`${APP_URL}/login`} {...NEW_TAB} className="text-sm text-text-secondary hover:text-text-primary transition-colors duration-200">
             Sign in
           </a>
           <Button size="sm" asChild>
-            <a href={appSignupUrl("free")}>Start for free</a>
+            <a href={appSignupUrl("free")} {...NEW_TAB}>Start for free</a>
           </Button>
         </div>
 
@@ -236,11 +236,11 @@ export function Nav() {
                 </a>
               ))}
               <div className="border-t border-border-subtle" />
-              <a href={`${APP_URL}/login`} className="text-text-secondary hover:text-text-primary transition-colors duration-150">
+              <a href={`${APP_URL}/login`} {...NEW_TAB} className="text-text-secondary hover:text-text-primary transition-colors duration-150">
                 Sign in
               </a>
               <Button size="lg" className="w-full" asChild>
-                <a href={appSignupUrl("free")}>Start for free</a>
+                <a href={appSignupUrl("free")} {...NEW_TAB}>Start for free</a>
               </Button>
             </div>
           </motion.div>

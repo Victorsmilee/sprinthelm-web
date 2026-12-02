@@ -16,6 +16,8 @@
 
 /** Slugs are PERMANENT URLs. A change here is a broken inbound link. */
 const SLUGS = [
+  "does-sprinthelm-replace-jira",
+  "what-is-the-pressure-index",
   "burndown-charts-vs-monte-carlo-simulation",
   "we-audited-our-own-marketing-site",
   "why-45-percent-of-launches-miss-their-date",

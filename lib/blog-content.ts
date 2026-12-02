@@ -43,6 +43,112 @@ export const CATEGORY_COLORS: Record<string, string> = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "does-sprinthelm-replace-jira",
+    date: "December 2026",
+    category: "Product",
+    title: "Does SprintHelm replace Jira? No, and here is why we would not want it to",
+    excerpt:
+      "The honest answer to the question every evaluation starts with. Jira records what the work is. SprintHelm answers whether the plan containing it is possible. Those are different jobs.",
+    readTime: "6 min read",
+    content: `
+<h2>The short answer</h2>
+<p>No. SprintHelm reads from Jira and writes nothing back to it. If you removed SprintHelm tomorrow your boards, workflows, tickets and history would be exactly as they were.</p>
+<p>That is not a limitation we are apologising for. It is the design.</p>
+
+<h2>Two different jobs</h2>
+<p>A tracker answers <em>what is the work, who has it, and what state is it in?</em> Jira is very good at that, it is where your team already lives, and replacing it is a migration nobody thanks you for.</p>
+<p>What a tracker does not answer is <em>can we actually do this?</em> Jira will happily let you commit to a quarter that is mathematically impossible. It has no opinion about capacity, no concept of probability, and no way to tell you that adding the fourth project pushes the second one past its deadline. Not because it is badly built, but because that is not what a system of record is for.</p>
+<p>SprintHelm answers the second question and leaves the first one alone.</p>
+
+<h2>What "integrates" actually means here</h2>
+<p>Specifically, and without the usual vagueness:</p>
+<ul>
+  <li><strong>One-way import.</strong> You connect a Jira workspace and import a backlog, a board or a sprint. Available on Pro and above.</li>
+  <li><strong>No write-back.</strong> We do not push priority scores into your issues, do not create tickets, and do not add custom fields. Bidirectional sync is on the <a href="/roadmap">roadmap</a>, not in the product, and the <a href="/docs">documentation</a> says so in the place where someone would look for it.</li>
+  <li><strong>Pull on demand.</strong> There is no background sync. You import when you want to plan. Changes made in Jira afterwards are not reflected until you import again.</li>
+  <li><strong>No Jira required at all.</strong> CSV, JSON, typing tickets in by hand, or extracting them from an uploaded PRD all work. Jira is a convenience, not a dependency.</li>
+</ul>
+
+<h2>So what do you get that Jira cannot give you?</h2>
+<p>Four things, all of which need the backlog <em>and</em> a model of the team:</p>
+<ul>
+  <li><strong>A probability instead of a date.</strong> Not "this finishes in sprint 6" but "this finishes by sprint 6 in 62% of simulated runs, and by sprint 8 in 85% of them". The second number is the one you can commit to out loud.</li>
+  <li><strong>Capacity that comes from who is actually on the team.</strong> Head counts by role and seniority, not a velocity average that hides the difference between a consistent team and a volatile one.</li>
+  <li><strong>The cost of a forced commitment.</strong> When leadership adds a project anyway, you get which existing projects slip, by how many sprints, and what that is worth against your own revenue and team-cost assumptions.</li>
+  <li><strong>A Pressure Index.</strong> One signal for whether the plan is sustainable, independent of who approved it.</li>
+</ul>
+<p>None of that is a tracker feature. All of it needs a simulation.</p>
+
+<h2>Where a Jira plugin would be the better answer</h2>
+<p>Being honest about this is cheaper than being found out.</p>
+<p>If what you want is a burndown inside Jira, a velocity chart, or a report that lives next to the board your team already looks at every morning, use a Jira app. You will get it faster and it will be where people already are. SprintHelm is a separate surface because the question it answers is asked in a different room: the planning meeting, the board update, the conversation about whether to say yes.</p>
+<p>And if your estimates are so rough that you would not defend them, a simulation will tell you that too, by returning a very wide range. That is a useful finding, but it is not the same as a tool that improves your estimates. Nothing improves your estimates except doing the work and looking back at it.</p>
+
+<h2>What migration costs</h2>
+<p>Nothing, which is the point of a one-way read. There is no data model to adopt, no workflow to recreate and nothing for your team to learn, because your team carries on working in Jira exactly as before. The only people who touch SprintHelm are the ones who have to answer for the plan.</p>
+<p>You can also skip the integration entirely for a first look: the <a href="/demo" target="_blank" rel="noopener noreferrer">portfolio demo</a> runs on sample data with no account, and the sprint planner is free with no card.</p>
+
+<blockquote>A system of record tells you what you committed to. A forecast tells you whether you should have.</blockquote>
+<p>If you want the arithmetic rather than the argument, the <a href="/#methodology">methodology section</a> publishes how the simulation, the capacity model and the buffer work. The <a href="/delivery-portfolio-intelligence">delivery &amp; portfolio intelligence</a> page covers the wider shift.</p>
+    `,
+  },
+  {
+    slug: "what-is-the-pressure-index",
+    date: "December 2026",
+    category: "Engineering",
+    title: "The Pressure Index: one number for whether a sprint plan is survivable",
+    excerpt:
+      "Every team knows the feeling of a sprint that is technically within capacity and obviously too much. The Pressure Index is an attempt to make that feeling into a number you can argue with.",
+    readTime: "6 min read",
+    content: `
+<h2>The problem it exists for</h2>
+<p>Capacity planning tends to produce a binary: the work fits, or it does not. Anyone who has run a sprint knows that is not how it feels. There is a wide band between "comfortable" and "impossible" in which a plan is technically achievable and will still cost you something — overtime, shortcuts, the senior engineer who quietly starts updating their CV.</p>
+<p>Teams express this as a feeling. "This is a lot." "That is tight." Feelings lose arguments against spreadsheets, so the plan goes ahead.</p>
+<p>The Pressure Index is an attempt to put a number on that band, so the objection survives contact with a planning meeting.</p>
+
+<h2>What it measures</h2>
+<p>It compares what the plan commits to against what the team can absorb, and expresses the result as a band rather than a pass or fail:</p>
+<ul>
+  <li><strong>Green</strong> — the plan sits inside sustainable capacity. Slack exists for the incident nobody scheduled.</li>
+  <li><strong>Amber</strong> — achievable, with no room. It will work if nothing goes wrong, which is not a plan so much as a hope.</li>
+  <li><strong>Red</strong> — committed beyond what the team can absorb. Something will give; the only open question is what.</li>
+</ul>
+<p>The bands matter more than a decimal. "7.3 out of 10" invites an argument about the number. "Red" invites an argument about the plan, which is the argument worth having.</p>
+
+<h2>Why capacity alone is not enough</h2>
+<p>Two sprints can commit the same number of points and carry completely different pressure:</p>
+<ul>
+  <li>One is twelve small, well-understood tickets spread across the team.</li>
+  <li>The other is three large ones, two of which only one engineer can do, in a part of the codebase nobody has touched in a year.</li>
+</ul>
+<p>Points-versus-capacity says these are the same sprint. They are not. Concentration of work on individuals, complexity, and how much of the capacity is already spoken for all change how much a plan hurts, which is why the index is a composite rather than a ratio.</p>
+
+<h2>The part most teams get wrong: the buffer</h2>
+<p>A plan that commits 100% of capacity has already failed. Incidents, interruptions, code review, the meeting nobody scheduled and the ticket that turns out to be three tickets are not noise to be modelled away — they are the normal operating condition of a delivery team.</p>
+<p>So capacity is deliberately held back before anything is committed: 20% in SprintHelm's model, which is at the conservative end of common practice and published rather than hidden. A plan that looks green against raw capacity and red against buffered capacity is red. The second number is the honest one.</p>
+
+<h2>What it is not</h2>
+<p>Being clear about this matters more than making it sound clever.</p>
+<ul>
+  <li><strong>Not a burnout predictor.</strong> It reads a plan, not people. It cannot see that someone is already exhausted, is carrying something outside work, or has been the on-call for three weeks. A green index does not mean a healthy team.</li>
+  <li><strong>Not a productivity score.</strong> It measures the plan, never the individual. There is no per-person number, by design: the moment a capacity signal becomes a performance metric, the inputs start being gamed and the signal dies.</li>
+  <li><strong>Not learned from your history.</strong> It is computed from the backlog and the team composition you configure. The engine does not observe past sprints and quietly recalibrate, which means every reading is reproducible from inputs you can see and check.</li>
+</ul>
+
+<h2>How to actually use it</h2>
+<p>The useful move is to read it <em>before</em> committing, not after:</p>
+<ol>
+  <li>Build the candidate sprint or quarter as you normally would.</li>
+  <li>Look at the band. If it is amber or red, do not add buffer days — ask which item you would defer.</li>
+  <li>Take the band into the room. "This plan reads red" is a sentence a stakeholder can engage with; "this feels like a lot" is one they can overrule.</li>
+</ol>
+<p>Green is not the goal either. A permanently green index on a startup team usually means capacity is being left on the table. The goal is knowing which one you have chosen.</p>
+
+<blockquote>The index does not tell you what to do. It makes the trade-off explicit enough to be a decision rather than a drift.</blockquote>
+<p>The Pressure Index is on every plan including the free one, as a colour band; the full score and its history are on Pro. The arithmetic is in the <a href="/#methodology">methodology section</a>, and <a href="/blog/burndown-charts-vs-monte-carlo-simulation">burndown charts vs Monte Carlo</a> covers the forecasting half of the same picture.</p>
+    `,
+  },
+  {
     slug: "burndown-charts-vs-monte-carlo-simulation",
     date: "December 2026",
     category: "Engineering",
