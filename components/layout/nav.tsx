@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { BrandMark, BrandWordmark } from "@/components/ui/BrandLogo";
+import { LaunchBadge } from "@/components/ui/LaunchBadge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { APP_URL, appSignupUrl, NEW_TAB } from "@/lib/site";
@@ -71,10 +72,18 @@ export function Nav() {
       )}
     >
       <div className="mx-auto max-w-content px-6 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <a href="/" className="flex items-center gap-2 text-text-primary font-bold text-lg">
-          <BrandMark size={28} />
-          <BrandWordmark />
+        {/* Logo, with the launch badge tucked under the wordmark.
+            Column rather than a row so the badge sits BELOW the mark; the
+            header stays h-16 because both rows use leading-none and the badge
+            is 10px. `pl-[36px]` lines the badge up with the wordmark's left
+            edge rather than the icon's, so it reads as attached to the word
+            "SprintHelm" and not floating under the logo square. */}
+        <a href="/" className="flex flex-col justify-center gap-1 text-text-primary font-bold text-lg">
+          <span className="flex items-center gap-2 leading-none">
+            <BrandMark size={28} />
+            <BrandWordmark />
+          </span>
+          <LaunchBadge className="self-start pl-9" />
         </a>
 
         {/* Desktop nav */}
