@@ -94,6 +94,12 @@ const config: Config = {
           "0%, 100%": { opacity: "1" },
           "50%":      { opacity: "0.5" },
         },
+        // Sweeps a wide gradient across the element. Pairs with a
+        // background-size of 200% so there is somewhere to sweep to.
+        "shimmer": {
+          "0%":   { backgroundPosition: "200% center" },
+          "100%": { backgroundPosition: "0% center" },
+        },
         "count-up": {
           from: { opacity: "0" },
           to:   { opacity: "1" },
@@ -103,6 +109,7 @@ const config: Config = {
         "fade-up":     "fade-up 0.6s ease-out forwards",
         "marquee":     "marquee 30s linear infinite",
         "pulse-badge": "pulse-badge 2s ease-in-out infinite",
+        "shimmer":     "shimmer 4s linear infinite",
       },
     },
   },

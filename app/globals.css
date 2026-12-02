@@ -95,6 +95,31 @@
     background-clip: text;
   }
 
+  /*
+   * Launch badge gradient — three stops repeated so the sweep is seamless,
+   * and 200% wide so `animate-shimmer` has somewhere to travel.
+   *
+   * Same three colours the rest of the site uses (accent indigo, cyan, the
+   * warning amber that matches the wordmark's "Helm"), so the badge reads as
+   * part of the brand rather than a sticker on top of it. The animation is
+   * neutralised by the prefers-reduced-motion block above, which leaves a
+   * static gradient — still legible, still coloured.
+   */
+  .text-gradient-launch {
+    background: linear-gradient(
+      90deg,
+      #5C6BC0 0%,
+      #26C6DA 25%,
+      #FFA726 50%,
+      #26C6DA 75%,
+      #5C6BC0 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
   /* Frosted glass nav */
   .nav-frosted {
     background: rgba(15, 17, 23, 0.9);
