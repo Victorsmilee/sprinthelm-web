@@ -3,6 +3,9 @@ import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 
 export const metadata: Metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/help/jira-integration" },
   title: "Jira Integration FAQ, SprintHelm",
   description:
     "Frequently asked questions about connecting your Jira workspace to SprintHelm, per-user connections, Jira admin permissions, subscription requirements, multi-user logins, and what happens when you leave your company.",

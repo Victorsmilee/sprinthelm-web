@@ -10,6 +10,9 @@ import {
 } from "@/lib/trust-content";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/security/controls" },
   title: "Security controls summary, SprintHelm",
   description:
     "One-page summary of SprintHelm's security controls, sub-processors and certification status, for vendor reviews.",

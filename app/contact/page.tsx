@@ -4,6 +4,9 @@ import { Mail, Building2, ArrowRight } from "lucide-react";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/contact" },
   title: "Contact, SprintHelm",
   description: "Get in touch with the SprintHelm team.",
 };

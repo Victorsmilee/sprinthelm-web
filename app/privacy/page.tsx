@@ -5,6 +5,9 @@ import LegalShell from "@/components/legal/LegalShell";
 import { APP_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy, SprintHelm",
   description: "SprintHelm Privacy Policy. How we collect, use, and protect your data.",
 };

@@ -1,3 +1,4 @@
+import { sitemapPaths } from "../support/routes";
 /**
  * SEO — structured data, canonical, and Open Graph.
  *
@@ -50,6 +51,81 @@ describe("SEO — homepage structured data & metadata", () => {
     cy.get('link[rel="canonical"]')
       .should("have.attr", "href")
       .and("match", /^https:\/\/sprinthelm\.com(\/|$)/);
+  });
+
+  it("every page canonicalises to ITSELF, not to the homepage", () => {
+    /*
+     * THE BUG THIS EXISTS FOR, and the reason the test above was not enough.
+     *
+     * app/layout.tsx sets `alternates: { canonical: "/" }`. Next INHERITS
+     * metadata, so every page that did not override it emitted
+     * <link rel="canonical" href="https://sprinthelm.com"> — telling Google
+     * that /docs, /support, /roadmap, /security, /pricing and every other
+     * subpage was a duplicate of the home page and should not be indexed
+     * separately.
+     *
+     * That is the most damaging SEO defect a site can ship: it does not look
+     * broken, nothing errors, and it quietly suppresses every page but one.
+     * It shipped alongside the PR that ADDED canonicals, and the assertion
+     * above passed throughout, because it only ever loaded "/".
+     *
+     * Read from the sitemap so a new page cannot be added without one.
+     */
+    const offenders: string[] = [];
+
+    sitemapPaths().each((route: string) => {
+      cy.visit(route);
+      cy.get('link[rel="canonical"]')
+        .should("have.attr", "href")
+        .then((href) => {
+          const expected =
+            route === "/" ? "https://sprinthelm.com" : `https://sprinthelm.com${route}`;
+          if (String(href) !== expected) {
+            offenders.push(`${route} → ${href} (expected ${expected})`);
+          }
+        });
+    });
+
+    cy.then(() => {
+      expect(
+        offenders,
+        "pages whose canonical points somewhere else: " + JSON.stringify(offenders, null, 2),
+      ).to.deep.equal([]);
+    });
+  });
+
+  it("no two pages share a title or description", () => {
+    // Duplicate titles across pages is the other half of the same problem:
+    // Google folds near-identical results together. Titles and descriptions
+    // are already per-page, so this pins them that way.
+    const titles = new Map<string, string>();
+    const descriptions = new Map<string, string>();
+
+    sitemapPaths().each((route: string) => {
+      cy.visit(route);
+      cy.title().then((title) => {
+        titles.set(route, title);
+      });
+      cy.get('meta[name="description"]')
+        .should("have.attr", "content")
+        .then((content) => {
+          descriptions.set(route, String(content));
+        });
+    });
+
+    cy.then(() => {
+      for (const [label, map] of [
+        ["title", titles],
+        ["description", descriptions],
+      ] as const) {
+        const seen = new Map<string, string[]>();
+        for (const [route, value] of map) {
+          seen.set(value, [...(seen.get(value) ?? []), route]);
+        }
+        const dupes = [...seen.entries()].filter(([, routes]) => routes.length > 1);
+        expect(dupes, `routes sharing a ${label}: ` + JSON.stringify(dupes)).to.deep.equal([]);
+      }
+    });
   });
 
   it("has an absolute Open Graph image", () => {

@@ -3,6 +3,9 @@ import { Footer } from "@/components/layout/footer";
 import { CheckCircle, ArrowRight } from "lucide-react";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/contact/enterprise" },
   title: "Enterprise Sales, SprintHelm",
   description: "Talk to the SprintHelm team about an enterprise deployment.",
 };

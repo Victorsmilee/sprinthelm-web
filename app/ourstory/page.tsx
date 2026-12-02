@@ -4,6 +4,9 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import { appSignupUrl } from "@/lib/site";
 
 export const metadata = {
+  // Without this the root layout's `canonical: "/"` is INHERITED, so this
+  // page told Google it was a duplicate of the homepage.
+  alternates: { canonical: "/ourstory" },
   title: "Our Story, SprintHelm",
   description:
     "Why we built SprintHelm: the frustration of committing to plans we knew wouldn't hold, the idea of simulating a sprint before living it, the mistakes we made, and how we build.",
