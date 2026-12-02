@@ -78,11 +78,18 @@ export function Nav() {
             is 10px. `pl-[36px]` lines the badge up with the wordmark's left
             edge rather than the icon's, so it reads as attached to the word
             "SprintHelm" and not floating under the logo square. */}
-        <a href="/" className="flex flex-col justify-center gap-1 text-text-primary font-bold text-lg">
+        <a href="/" className="flex flex-col justify-center gap-[7px] text-text-primary font-bold text-lg">
           <span className="flex items-center gap-2 leading-none">
             <BrandMark size={28} />
             <BrandWordmark />
           </span>
+          {/* `pl-9` lines the badge up with the wordmark's left edge rather
+              than the icon's, so it reads as attached to the word
+              "SprintHelm" and not floating under the logo square. The gap is
+              7px rather than 4: at 4 the badge crowded the wordmark's
+              descenders. Both rows stay leading-none so the header holds at
+              h-16 — a spec asserts that, because growing the nav shifts the
+              hero down on every page. */}
           <LaunchBadge className="self-start pl-9" />
         </a>
 

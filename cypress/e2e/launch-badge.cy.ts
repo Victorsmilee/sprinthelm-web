@@ -1,27 +1,28 @@
 /**
- * The "Launching soon" badge under the wordmark.
+ * The "Founding member pricing" badge under the wordmark.
  *
- * ON THE WORDING, because it is a claim like any other on this site.
- * Checkout is blocked on every paid plan today — `price_mismatch` 500,
- * because the Stripe Prices still point at the old USD values (see the app
- * repo's EUR-FLIP-RUNBOOK). So nobody can buy Pro or Team, and "launching
- * soon" is true of the paid product.
+ * IT SAID "LAUNCHING SOON" FIRST, on the belief that checkout was blocked for
+ * the paid plans. It is not — both Pro and Team reach Stripe, and the runbook
+ * claiming otherwise is stale. With the premise gone the wording had no
+ * justification and a real cost: the site takes campaign traffic now, and the
+ * first thing under the logo was telling cold visitors to come back later.
  *
- * It is deliberately not "coming soon" or "in beta": the free sprint planner
- * works right now with no card, and every page says so. A badge implying the
- * whole product is unavailable would contradict its own CTAs.
+ * THE CLAIM IT MAKES INSTEAD IS CONTRACTUAL, not invented urgency. Terms
+ * section 4: the price "is available to the first 100 paying customers and is
+ * held for 12 months from the start of your first paid subscription", and the
+ * pricing cards show it against struck-through list prices.
  *
- * WHEN THE EUR FLIP SHIPS AND CHECKOUT WORKS, the badge comes out and this
- * spec goes with it. A permanent "launching soon" is the kind of thing that
- * sits on a site for two years and quietly tells every visitor the product is
- * not ready.
+ * WHICH MEANS IT EXPIRES. When the hundredth paying customer signs up, or the
+ * promotion ends, this badge becomes false and comes out together with the
+ * listPrice values on the pricing cards. The last assertion below ties the two
+ * together so the badge cannot outlive the offer silently.
  */
 
 describe("the launch badge", () => {
   it("appears under the wordmark in the header", () => {
     cy.visit("/");
     cy.get("header").find('[data-testid="launch-badge"]').should("be.visible");
-    cy.get('[data-testid="launch-badge"]').should("contain.text", "Launching soon");
+    cy.get('[data-testid="launch-badge"]').should("contain.text", "Founding member pricing");
   });
 
   it("is part of the logo link, so it travels with the brand on every page", () => {
@@ -47,6 +48,23 @@ describe("the launch badge", () => {
     cy.visit("/");
     cy.get('[data-testid="launch-badge"]').within(() => {
       cy.get("a, button").should("not.exist");
+    });
+  });
+
+  it("only claims founding pricing while the pricing page still offers it", () => {
+    /*
+     * The badge and the offer must live and die together. If the struck-through
+     * list prices come off the pricing cards because the promotion ended, a
+     * badge still advertising it is a false scarcity claim — the exact thing
+     * this site's content standards exist to prevent.
+     */
+    cy.visit("/");
+    cy.get("#pricing").invoke("text").should((pricing: string) => {
+      const promotionRunning = pricing.includes("€19") && pricing.includes("€49");
+      expect(
+        promotionRunning,
+        "Founding pricing badge is in the nav, so the pricing cards must still show the list prices it refers to",
+      ).to.be.true;
     });
   });
 });
