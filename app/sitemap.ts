@@ -20,6 +20,9 @@ const ROUTES: Route[] = [
   { path: "/contact", priority: 0.5, changeFrequency: "yearly" },
   { path: "/contact/enterprise", priority: 0.6, changeFrequency: "yearly" },
   { path: "/demo", priority: 0.9, changeFrequency: "monthly" },
+  // Category landing page. Commercial intent, so it ranks alongside the
+  // homepage rather than below the docs.
+  { path: "/delivery-portfolio-intelligence", priority: 0.9, changeFrequency: "monthly" },
   { path: "/docs", priority: 0.9, changeFrequency: "weekly" },
   // Was absent since the page shipped in June, alongside having no inbound
   // link anywhere on the site: unreachable by a visitor AND invisible to a

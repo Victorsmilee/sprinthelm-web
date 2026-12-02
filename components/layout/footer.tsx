@@ -22,6 +22,10 @@ const PRODUCT_LINKS = [
   // on main yet and a footer link 404ing on every page is worse than a shallow
   // one. It shipped in #84, so this is now the real page.
   { label: "See it on sample data",  href: "/demo" },
+  // An unlinked page is an unranked page: internal links are how authority
+  // reaches it, and /help/jira-integration spent six months proving the
+  // opposite. Sits under Product because it explains what the product is.
+  { label: "What is delivery intelligence?", href: "/delivery-portfolio-intelligence" },
   { label: "Pricing",                href: "/#pricing" },
   { label: "Roadmap",                href: "/roadmap" },
 ];

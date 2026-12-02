@@ -43,6 +43,63 @@ export const CATEGORY_COLORS: Record<string, string> = {
 
 export const POSTS: BlogPost[] = [
   {
+    slug: "burndown-charts-vs-monte-carlo-simulation",
+    date: "December 2026",
+    category: "Engineering",
+    title: "Burndown charts vs Monte Carlo simulation: one tells you where you are, the other where you will end up",
+    excerpt:
+      "A burndown chart is a progress report. A Monte Carlo simulation is a forecast. Teams keep asking the first one a question only the second can answer.",
+    readTime: "7 min read",
+    content: `
+<h2>They answer different questions</h2>
+<p>A burndown chart plots work remaining against time elapsed. It is a good instrument, and it answers exactly one question well: <em>are we ahead or behind right now?</em></p>
+<p>A Monte Carlo simulation samples your estimates thousands of times against your team's capacity and reports where the finishes cluster. It answers a different question: <em>given what we know today, what are the odds we finish by the date we promised?</em></p>
+<p>Almost every argument about which is better is really an argument caused by asking the first chart the second question.</p>
+
+<h2>What a burndown can and cannot tell you</h2>
+<p>Here is the part people get right. A burndown is honest about the present. If the line is above the ideal slope on day six, you are behind on day six. That is worth knowing, it is cheap to produce, and a team that looks at one daily catches problems a team that does not will miss.</p>
+<p>Here is the part that causes trouble. Extending the burndown line to the x-axis and reading off a date feels like forecasting and is not. The extrapolation assumes the rest of the sprint behaves like the part you have seen, which is the one assumption delivery data most reliably violates: the remaining work is not a random sample of the completed work. The easy tickets went first. The integration nobody scoped is still ahead of you.</p>
+<p>So a burndown gives you a date with no range attached, derived from the most optimistic sample of the sprint. It is not wrong. It is just not a forecast, and it gets used as one.</p>
+
+<h2>What a simulation does with the same data</h2>
+<p>A Monte Carlo run needs nothing you do not already have: the same backlog, the same estimates, the same team. The difference is what it does with them.</p>
+<p>Instead of one pass, it runs thousands, each time sampling how long the work might take, and records when everything finished. The output is a distribution rather than a date:</p>
+<ul>
+  <li><strong>A likely finish</strong> — the 50th percentile. Half the runs finished by here.</li>
+  <li><strong>A conservative finish</strong> — the 85th percentile. The date you can defend, because most of the bad runs are already inside it.</li>
+  <li><strong>A completion probability</strong> against a target you set. "Sprint 6" becomes "62% by sprint 6", which is a sentence you can act on.</li>
+</ul>
+<p>The conservative number is the one that belongs in front of a board, and it is the number a burndown structurally cannot produce, because a single line has no 85th percentile.</p>
+
+<h2>Side by side</h2>
+<table>
+  <tr><th>&nbsp;</th><th>Burndown chart</th><th>Monte Carlo simulation</th></tr>
+  <tr><td>Question answered</td><td>Are we behind today?</td><td>Will we finish by the date?</td></tr>
+  <tr><td>Output</td><td>One line, one implied date</td><td>A distribution and a probability</td></tr>
+  <tr><td>Expresses risk</td><td>No</td><td>Yes, as a range</td></tr>
+  <tr><td>Needs history</td><td>No</td><td>No, estimates are enough</td></tr>
+  <tr><td>Useful mid-sprint</td><td>Very</td><td>Less, it is a planning instrument</td></tr>
+  <tr><td>Useful before committing</td><td>No, there is nothing to plot yet</td><td>This is its whole purpose</td></tr>
+</table>
+<p>That last row is the one that matters. Before a sprint starts, a burndown chart is an empty axis. The commitment, however, is made before the sprint starts. The instrument most teams rely on is unavailable at the exact moment the decision is taken.</p>
+
+<h2>Why averages hide the risk</h2>
+<p>The usual alternative to a burndown is dividing scope by velocity. Both share a flaw: they average the spread away, and the spread is where the risk lives.</p>
+<p>Two teams average 40 points a sprint. One delivers 38, 41, 40, 39, 42. The other delivers 25, 55, 28, 52, 40. Same velocity, same burndown slope on a good week — and wildly different odds of finishing a 120-point project on time. The consistent team will usually make it. The volatile one will miss far more often than its average implies, and no chart that reports the average will tell you so.</p>
+<p>A simulation keeps both teams' variability and reports two different probabilities, which is the correct answer.</p>
+
+<h2>Does the industry data support any of this?</h2>
+<p>It supports the problem, not any particular fix. PMI's <a href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pmi_pulse_2021.pdf">Pulse of the Profession 2021</a> reports that 55% of projects completed on time, so 45% did not, with 34% experiencing scope creep and 12% written off entirely (Figure 2, global means for the preceding twelve months).</p>
+<p>What makes that worth citing is how little it moves: 51% on time in 2019, 53% in 2020, 55% in 2021. Three years, four points. A profession working that hard and improving that slowly is usually using the wrong instrument rather than using the right one badly.</p>
+
+<h2>Use both</h2>
+<p>This is not a replacement argument. Keep the burndown: it is the best cheap signal that today is going worse than yesterday, and no forecast substitutes for noticing that.</p>
+<p>What a burndown cannot do is tell you whether to say yes in the first place. For that you need the range — before the sprint exists, with nothing to plot, when the only honest answer is a probability.</p>
+<blockquote>A burndown chart tells you that you are late. A forecast tells you that you were always going to be.</blockquote>
+<p>If you want to see the arithmetic rather than take the argument on trust, the <a href="/#methodology">methodology section</a> publishes how the simulation, the capacity model and the 20% buffer actually work. The <a href="/delivery-portfolio-intelligence">delivery &amp; portfolio intelligence</a> page covers the wider shift this is part of.</p>
+    `,
+  },
+  {
     slug: "we-audited-our-own-marketing-site",
     date: "December 2026",
     category: "Engineering",
