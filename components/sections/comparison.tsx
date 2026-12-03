@@ -1,7 +1,7 @@
 "use client";
 
 import Reveal from "@/components/motion/Reveal";
-import { Check, Minus } from "lucide-react";
+import { Check, X } from "lucide-react";
 
 /**
  * Traditional planning vs SprintHelm.
@@ -67,7 +67,7 @@ export function Comparison() {
               </span>
             </div>
             <div className="px-6 py-4 bg-accent/10 border-b border-accent/20">
-              <span className="text-sm font-semibold text-accent uppercase tracking-wider">
+              <span className="text-sm font-semibold text-accent-fg uppercase tracking-wider">
                 With SprintHelm
               </span>
             </div>
@@ -82,7 +82,11 @@ export function Comparison() {
               }`}
             >
               <div className="flex items-start gap-3 px-6 py-5 bg-bg-primary">
-                <Minus size={18} className="text-text-disabled flex-shrink-0 mt-0.5" />
+                {/* X, not a dash. The right column uses a green tick, so a neutral
+                    grey dash read as "not applicable" rather than "this is the
+                    thing that is wrong with it". Red X against green check is
+                    the pairing a reader already knows. */}
+                <X size={18} className="text-danger flex-shrink-0 mt-0.5" />
                 <span className="text-sm text-text-secondary leading-relaxed">{row.before}</span>
               </div>
               <div className="flex items-start gap-3 px-6 py-5 bg-bg-surface">

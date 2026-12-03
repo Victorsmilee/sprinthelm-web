@@ -104,7 +104,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
         {/* Hero */}
         <section className="pt-32 pb-16 px-6 border-b border-border-subtle">
           <div className="mx-auto max-w-prose">
-            <p className="text-label font-semibold text-accent uppercase tracking-widest mb-4">
+            <p className="text-label font-semibold text-accent-fg uppercase tracking-widest mb-4">
               The category
             </p>
             <h1 className="text-h1 font-bold text-text-primary leading-tight text-balance mb-6">
@@ -136,7 +136,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
             <p>
               Dividing scope by velocity produces a date that is right about half the time, and
               presenting it as a plan is what the{" "}
-              <Link href="/blog/why-45-percent-of-launches-miss-their-date" className="text-accent underline underline-offset-2">
+              <Link href="/blog/why-45-percent-of-launches-miss-their-date" className="text-accent-fg underline underline-offset-2">
                 velocity trap
               </Link>{" "}
               describes. Nobody lied. The arithmetic simply discarded the only part of the data that
@@ -144,7 +144,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
             </p>
             <p>
               PMI&apos;s{" "}
-              <a href={PMI_URL} target="_blank" rel="noopener noreferrer" className="text-accent underline underline-offset-2">
+              <a href={PMI_URL} target="_blank" rel="noopener noreferrer" className="text-accent-fg underline underline-offset-2">
                 Pulse of the Profession 2021
               </a>{" "}
               reports 55% of projects completed on time, 34% experiencing scope creep and 12%
@@ -165,7 +165,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
               simulation samples them thousands of times against the capacity your team actually
               has, and reports where the finishes land:
             </p>
-            <ul className="list-disc list-inside space-y-2 marker:text-accent">
+            <ul className="list-disc list-inside space-y-2 marker:text-accent-fg">
               <li>
                 <strong className="text-text-primary">A likely finish</strong> and a{" "}
                 <strong className="text-text-primary">conservative finish</strong> per project, not
@@ -190,7 +190,7 @@ export default function DeliveryDecisionIntelligencePage(): React.JSX.Element {
             </p>
             <p>
               The arithmetic behind each of those outputs is published on the{" "}
-              <Link href="/#methodology" className="text-accent underline underline-offset-2">
+              <Link href="/#methodology" className="text-accent-fg underline underline-offset-2">
                 methodology section
               </Link>{" "}
               rather than described as proprietary.

@@ -80,7 +80,7 @@ export function Demo() {
                   key={item.label}
                   className="p-4 rounded-xl bg-bg-surface border border-border-subtle text-center"
                 >
-                  <div className="inline-flex p-2 rounded-lg bg-accent/10 text-accent mb-3">
+                  <div className="inline-flex p-2 rounded-lg bg-accent/10 text-accent-fg mb-3">
                     <item.icon size={18} />
                   </div>
                   <p className="text-caption text-text-disabled mb-1">{item.label}</p>

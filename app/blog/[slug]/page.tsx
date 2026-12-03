@@ -118,7 +118,7 @@ export default async function BlogPostPage({
               is safe. The same contract the doc and blog modals carried.
             */}
             <div
-              className="prose prose-invert prose-sm max-w-none text-text-secondary leading-relaxed [&_h2]:text-text-primary [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-text-primary [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-2 [&_strong]:text-text-primary [&_strong]:font-semibold [&_a]:text-accent [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-text-disabled [&_blockquote]:my-6 [&_code]:bg-bg-elevated [&_code]:text-accent [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-bg-elevated [&_pre]:rounded-lg [&_pre]:p-4 [&_pre]:overflow-x-auto"
+              className="prose prose-invert prose-sm max-w-none text-text-secondary leading-relaxed [&_h2]:text-text-primary [&_h2]:font-bold [&_h2]:text-lg [&_h2]:mt-10 [&_h2]:mb-3 [&_h3]:text-text-primary [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-2 [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-2 [&_strong]:text-text-primary [&_strong]:font-semibold [&_a]:text-accent-fg [&_a]:underline [&_a]:underline-offset-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent/40 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-text-disabled [&_blockquote]:my-6 [&_code]:bg-bg-elevated [&_code]:text-accent-fg [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-xs [&_pre]:bg-bg-elevated [&_pre]:rounded-lg [&_pre]:p-4 [&_pre]:overflow-x-auto"
               dangerouslySetInnerHTML={{ __html: post.content }}
             />
 
@@ -135,7 +135,7 @@ export default async function BlogPostPage({
                         <span className="text-caption text-text-disabled">
                           {p.category} · {p.date} · {p.readTime}
                         </span>
-                        <span className="mt-1 block text-base font-semibold text-text-primary group-hover:text-accent transition-colors duration-150">
+                        <span className="mt-1 block text-base font-semibold text-text-primary group-hover:text-accent-fg transition-colors duration-150">
                           {p.title}
                         </span>
                       </Link>

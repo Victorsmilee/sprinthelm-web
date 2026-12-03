@@ -42,7 +42,7 @@ export default function EnterpriseContactPage() {
         {/* Hero */}
         <section className="pt-32 pb-20 px-6 text-center border-b border-border-subtle">
           <div className="mx-auto max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
+            <div className="inline-flex items-center gap-2 text-sm text-accent-fg bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
               Enterprise
             </div>
             <h1 className="text-h1 font-bold text-text-primary mb-4 leading-tight">

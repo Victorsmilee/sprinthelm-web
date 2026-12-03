@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { MotionPreferences } from "@/components/motion/MotionPreferences";
 import ScrollProgress from "@/components/motion/ScrollProgress";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 import { SITE_URL } from "@/lib/site";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
    *
    * Instead the two jobs are split, which is what they are for. The H1 stays
    * the hook, because it is read by a person who has already arrived
-   * ("Can you deliver the product roadmap?"). The title leads with the phrase
+   * ("Can your team deliver the product roadmap?"). The title leads with the phrase
    * someone types BEFORE they know a product exists, and keeps the category
    * phrase intact behind it:
    *
@@ -78,7 +79,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Can you deliver the product roadmap? Know before you commit.",
+    title: "Can your team deliver the product roadmap? Know before you commit.",
     description:
       "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
     url: "https://sprinthelm.com",
@@ -87,7 +88,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Can you deliver the product roadmap? Know before you commit.",
+    title: "Can your team deliver the product roadmap? Know before you commit.",
     description:
       "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
   },
@@ -114,7 +115,12 @@ export default function RootLayout({
         <SiteAnalytics />
         <ScrollProgress />
         <MotionPreferences>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            {children}
+            {/* Inside SmoothScroll on purpose: the button needs the Lenis
+                instance from its provider to scroll the hijacked page. */}
+            <ScrollToTop />
+          </SmoothScroll>
         </MotionPreferences>
       </body>
     </html>

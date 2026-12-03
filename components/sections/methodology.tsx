@@ -98,12 +98,24 @@ export function Methodology() {
           {STEPS.map((s) => (
             <div
               key={s.n}
-              className="rounded-xl border border-border-subtle bg-bg-elevated p-6 sm:p-7"
+              className="group relative overflow-hidden rounded-xl border border-border-subtle bg-gradient-to-br from-bg-elevated via-bg-elevated to-bg-surface p-6 sm:p-7 transition-colors duration-200 hover:border-border-active"
             >
+              {/* Accent rail down the left edge. These five cards are a
+                  numbered sequence, and a stack of five identical grey
+                  rectangles gave the eye nothing to follow. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-accent via-cyan to-transparent opacity-60 transition-opacity duration-200 group-hover:opacity-100"
+              />
               <div className="flex flex-col sm:flex-row sm:gap-6">
+                {/* The step number was text-accent/40 — a 40% tint of a colour
+                    that is already only 3.5:1 as text, so the numbering was
+                    nearly invisible. It is now a chip: the accent stays as
+                    border and fill, where contrast rules do not bite, and the
+                    numeral itself carries the brand gradient. */}
                 <span
                   aria-hidden="true"
-                  className="text-h3 font-bold text-accent/40 tabular-nums leading-none mb-3 sm:mb-0 shrink-0"
+                  className="mb-4 sm:mb-0 shrink-0 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-accent/40 bg-accent/10 text-lg font-bold tabular-nums leading-none text-gradient-accent"
                 >
                   {s.n}
                 </span>
@@ -112,7 +124,7 @@ export function Methodology() {
                     {s.title}
                   </h3>
                   <p className="text-text-secondary text-sm leading-relaxed">{s.body}</p>
-                  <p className="text-text-disabled text-sm leading-relaxed mt-2">
+                  <p className="text-text-secondary/90 text-sm leading-relaxed mt-2">
                     {s.detail}
                   </p>
                 </div>
@@ -121,13 +133,38 @@ export function Methodology() {
           ))}
         </Reveal>
 
+        {/* The learning sentence is carefully worded and guarded.
+            
+            SprintHelm captures Jira ticket history on import, but nothing
+            reads it yet — no forecast consumes it. So calibration is stated
+            as ROADMAP, in the future tense, and the present-tense sentence
+            next to it still says plainly that the engine does not learn and
+            adjust itself today.
+            
+            cypress/e2e/no-historical-learning.cy.ts asserts on "does not
+            learn your team" and "reproducible from the inputs you can see".
+            Both phrases must survive any rewrite of this paragraph until
+            calibration actually ships, at which point that spec gets
+            rewritten to assert the new true claim. */}
         <Reveal>
-          <p className="text-center text-caption text-text-disabled mt-8 max-w-prose mx-auto">
-            Two things this does not do. It does not learn your team&apos;s history and
-            quietly adjust itself, so every forecast is reproducible from the inputs you can
-            see. And it does not give you a date, because the honest answer to &ldquo;when
-            will this ship&rdquo; is a probability and a scope, not a day in a calendar.
-          </p>
+          <div className="mt-10 mx-auto max-w-2xl rounded-xl border border-border-subtle bg-bg-elevated/60 p-6 text-sm leading-relaxed text-text-secondary space-y-3">
+            <p>
+              SprintHelm does not require you to upload historical sprint data to get
+              started. It runs on the inputs you provide, so your first forecast works on
+              day one.
+            </p>
+            <p>
+              It does not learn your team&apos;s history and quietly adjust itself, so every
+              forecast is reproducible from the inputs you can see. Calibrating against your
+              own delivery history is the next major piece of work, and this page will say
+              so plainly when it ships.
+            </p>
+            <p>
+              And it does not promise a fixed delivery date. It gives you a probability
+              against a scope, so you can see what is realistically achievable rather than a
+              date with no evidence behind it.
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

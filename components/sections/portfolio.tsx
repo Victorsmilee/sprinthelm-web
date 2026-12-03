@@ -39,7 +39,7 @@ export function Portfolio() {
     <section id="portfolio" className="section-padding bg-bg-surface border-y border-border-subtle">
       <div className="mx-auto max-w-content">
         <Reveal className="text-center mb-16">
-          <p className="text-label font-semibold text-accent uppercase tracking-wider mb-3">
+          <p className="text-label font-semibold text-accent-fg uppercase tracking-wider mb-3">
             Portfolio Simulator
           </p>
           <h2 className="text-h2 font-bold text-text-primary mb-4">
@@ -59,7 +59,7 @@ export function Portfolio() {
               key={item.question}
               className="relative group p-6 rounded-xl bg-bg-primary border border-border-subtle hover:border-accent/50 transition-all duration-200 hover:-translate-y-1"
             >
-              <div className="mb-4 inline-flex p-2.5 rounded-lg bg-accent/10 text-accent">
+              <div className="mb-4 inline-flex p-2.5 rounded-lg bg-accent/10 text-accent-fg">
                 <item.icon size={20} />
               </div>
               <h3 className="text-lg font-semibold text-text-primary mb-3">
@@ -106,7 +106,7 @@ export function Portfolio() {
           </Button>
         </Reveal>
         <Reveal>
-          <p className="text-caption text-text-disabled text-center mt-4">
+          <p className="mx-auto max-w-3xl text-caption text-text-secondary text-center mt-4">
             The Portfolio Simulator is on Team and Enterprise. The demo needs no account;
             the trial takes a card and charges nothing for 7 days. The free plan covers the
             sprint planner, not the portfolio.

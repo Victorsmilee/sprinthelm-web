@@ -55,7 +55,7 @@ export default function SignupPage() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <span className="inline-block text-label font-semibold text-accent uppercase tracking-widest mb-4">
+              <span className="inline-block text-label font-semibold text-accent-fg uppercase tracking-widest mb-4">
                 Free forever
               </span>
               <h1 className="text-h1 font-bold text-text-primary mb-4 text-balance">
@@ -133,7 +133,7 @@ export default function SignupPage() {
 
               <p className="text-center text-caption text-text-disabled mt-4">
                 Already have an account?{" "}
-                <a href={`${APP_URL}/login`} {...NEW_TAB} className="text-accent hover:underline">
+                <a href={`${APP_URL}/login`} {...NEW_TAB} className="text-accent-fg hover:underline">
                   Sign in
                 </a>
               </p>

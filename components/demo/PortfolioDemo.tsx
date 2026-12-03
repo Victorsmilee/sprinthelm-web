@@ -208,7 +208,7 @@ export function PortfolioDemo(): React.JSX.Element {
           data-track-location="demo_page"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-accent underline underline-offset-2 hover:no-underline"
+          className="text-accent-fg underline underline-offset-2 hover:no-underline"
         >
           Open the Portfolio Simulator in the app
         </a>

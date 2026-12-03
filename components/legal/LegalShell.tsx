@@ -131,7 +131,7 @@ export default function LegalShell({
                       aria-current={activeId === h.id ? "true" : undefined}
                       className={`block border-l -ml-px pl-3 py-1 text-sm transition-colors ${
                         activeId === h.id
-                          ? "border-accent text-accent"
+                          ? "border-accent text-accent-fg"
                           : "border-transparent text-text-secondary hover:text-text-primary"
                       }`}
                     >

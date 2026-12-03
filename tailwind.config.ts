@@ -25,6 +25,19 @@ const config: Config = {
         accent: {
           DEFAULT: "#5C6BC0",
           hover:   "#3F51B5",
+          // Accent-as-TEXT. #5C6BC0 is a fine surface and a fine border, but
+          // as small text on our dark backgrounds it measures 3.5:1, under
+          // the 4.5:1 AA floor — it was failing on section eyebrows, inline
+          // links and the hello@ addresses on /support.
+          //
+          // The base token cannot simply be lightened: bg-accent is the
+          // primary button fill, and raising it would break the white label
+          // sitting on top of it. So text gets its own value.
+          //
+          //   bg-primary  #0F1117 -> 7.3:1
+          //   bg-surface  #1A1D27 -> 6.5:1
+          //   bg-elevated #22263A -> 5.7:1
+          fg:      "#8E9BF0",
         },
         // Secondary accent (simulation / data)
         cyan: {
@@ -38,7 +51,24 @@ const config: Config = {
         text: {
           primary:   "#E8EAF6",
           secondary: "#9E9FBF",
-          disabled:  "#4A4D6A",
+          // #4A4D6A until 2026-12-03. It failed WCAG AA everywhere it was
+          // used for text: 1.8:1 on bg-elevated and 2.3:1 on bg-primary,
+          // against a 4.5:1 floor for body copy. 96 of its 121 uses are
+          // readable caption text (source citations, pricing and tier
+          // footnotes, form hints), so the token was the defect, not the
+          // call sites.
+          //
+          // #8F91B0 clears AA on all three surfaces:
+          //   bg-primary  #0F1117 -> 6.1:1
+          //   bg-surface  #1A1D27 -> 5.5:1
+          //   bg-elevated #22263A -> 4.8:1
+          // and stays visibly below text-secondary (#9E9FBF), so the three
+          // step hierarchy survives.
+          //
+          // Despite the name, nothing disabled uses this: it is captions,
+          // eyebrows, table headers and icons. Raising it cannot make an
+          // inactive control look active.
+          disabled:  "#8F91B0",
         },
       },
       fontFamily: {

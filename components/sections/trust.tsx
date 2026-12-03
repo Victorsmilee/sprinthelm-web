@@ -76,7 +76,7 @@ export function Trust() {
               key={s.label}
               className="flex items-start gap-3 p-4 rounded-xl bg-bg-primary border border-border-subtle"
             >
-              <s.icon size={18} className="text-accent flex-shrink-0 mt-0.5" />
+              <s.icon size={18} className="text-accent-fg flex-shrink-0 mt-0.5" />
               <span className="text-sm text-text-secondary leading-relaxed">{s.label}</span>
             </div>
           ))}

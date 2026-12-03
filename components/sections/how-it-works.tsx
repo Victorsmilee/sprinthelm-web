@@ -11,6 +11,7 @@ const STEPS = [
     headline: "Score every ticket against what actually matters.",
     body: "Type your tickets in, upload a CSV, extract them from a PRD, or import a sprint from Jira. SprintHelm scores every ticket against revenue impact, incident risk, and strategic alignment. A ranked priority list, in seconds.",
     color: "#5C6BC0",
+    textColor: "#8E9BF0",
     xOffset: -40,
   },
   {
@@ -67,7 +68,7 @@ export function HowItWorks() {
                 </div>
                 <span
                   className="text-label font-mono font-semibold"
-                  style={{ color: step.color }}
+                  style={{ color: step.textColor ?? step.color }}
                 >
                   Step {step.step}
                 </span>

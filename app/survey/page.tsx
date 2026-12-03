@@ -18,7 +18,7 @@ export default function SurveyPage(): React.ReactElement {
             transition={{ duration: 0.5 }}
             className="mb-8"
           >
-            <span className="block text-label font-semibold text-accent uppercase tracking-widest mb-2">
+            <span className="block text-label font-semibold text-accent-fg uppercase tracking-widest mb-2">
               Value Discovery Survey
             </span>
             <h1 className="text-h3 font-bold text-text-primary mb-4">

@@ -70,7 +70,7 @@ type Column = { title: string; icon: React.ElementType; color: string; bg: strin
 
 const COLUMNS: Column[] = [
   { title: "Shipped", icon: CheckCircle, color: "text-success", bg: "bg-success/10 border-success/20", items: SHIPPED },
-  { title: "In Progress", icon: Clock, color: "text-accent", bg: "bg-accent/10 border-accent/20", items: IN_PROGRESS },
+  { title: "In Progress", icon: Clock, color: "text-accent-fg", bg: "bg-accent/10 border-accent/20", items: IN_PROGRESS },
   { title: "Planned", icon: Lightbulb, color: "text-warning", bg: "bg-warning/10 border-warning/20", items: PLANNED },
 ];
 

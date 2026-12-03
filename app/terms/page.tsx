@@ -66,7 +66,7 @@ export default function TermsPage() {
               <p>
                 SprintHelm is an AI-powered sprint planning tool that helps engineering teams score backlogs,
                 model team capacity, run Monte Carlo simulations, and generate executive summaries. The Service
-                is provided as a web application at <span className="text-accent">app.sprinthelm.com</span>.
+                is provided as a web application at <span className="text-accent-fg">app.sprinthelm.com</span>.
               </p>
               <p className="mt-3">
                 <strong className="text-text-primary">Free Tier:</strong> Free accounts may submit up to 15 tickets per
@@ -85,7 +85,7 @@ export default function TermsPage() {
                 You must provide accurate and complete information when creating an account. You are responsible
                 for maintaining the security of your account credentials and for all activity that occurs under
                 your account. Notify us immediately at{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">hello@sprinthelm.com</a>{" "}
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">hello@sprinthelm.com</a>{" "}
                 if you suspect unauthorised access.
               </p>
               <p className="mt-3">
@@ -98,7 +98,7 @@ export default function TermsPage() {
               <h2 className="text-lg font-semibold text-text-primary mb-3">4. Plans, Fees and Payment</h2>
               <p>
                 The Service is offered on the plans published at{" "}
-                <a href="/#pricing" className="text-accent hover:underline">sprinthelm.com</a>.
+                <a href="/#pricing" className="text-accent-fg hover:underline">sprinthelm.com</a>.
                 All prices are stated and charged in euro (EUR) and{" "}
                 <strong className="text-text-primary">exclude VAT and any other applicable tax</strong>,
                 which is added at checkout as described in section 8.
@@ -212,7 +212,7 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you need a copy of data that exceeds your new plan&apos;s limits, email{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>{" "}
                 within 14 days of the downgrade taking effect and we will provide it in a machine-readable
@@ -243,7 +243,7 @@ export default function TermsPage() {
                 cancel a distance contract within 14 days. In addition, and without affecting that right, we
                 will refund your first monthly payment in full if you ask us within 14 days of it being taken.
                 Email{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account.
@@ -252,7 +252,7 @@ export default function TermsPage() {
                 <strong className="text-text-primary">Billing errors.</strong> We refund duplicate charges and
                 charges taken in error in full, as soon as we identify them or you tell us about them. Tell us
                 at{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>.
               </p>
@@ -338,7 +338,7 @@ export default function TermsPage() {
               <h2 className="text-lg font-semibold text-text-primary mb-3">12. Privacy and Data Processing</h2>
               <p>
                 Your use of the Service is subject to our{" "}
-                <a href="/privacy" className="text-accent hover:underline">Privacy Policy</a>,
+                <a href="/privacy" className="text-accent-fg hover:underline">Privacy Policy</a>,
                 which is incorporated into these Terms by reference. By using the Service, you agree to the
                 collection and processing of your data as described in the Privacy Policy.
               </p>
@@ -379,7 +379,7 @@ export default function TermsPage() {
               </p>
               <p className="mt-3">
                 If you would rather we did it for you, or you cannot sign in, email{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account. We action erasure requests within 30 days and usually far
@@ -428,7 +428,7 @@ export default function TermsPage() {
               <h2 className="text-lg font-semibold text-text-primary mb-3">17. Contact</h2>
               <p>
                 For questions about these Terms, contact Eben EIO Global O&Uuml; at{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>.
               </p>

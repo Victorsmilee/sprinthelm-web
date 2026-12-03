@@ -27,6 +27,7 @@ const FEATURES = [
     headline: "Know which tickets move the business before planning starts.",
     body: "Every ticket scored across six weighted factors: revenue impact, incident risk, tech debt, customer severity, strategic alignment, deadline sensitivity. Walk into planning with a defensible list stakeholders read in 30 seconds.",
     color: "#5C6BC0",
+    textColor: "#8E9BF0",
     soon: false,
   },
   {
@@ -51,6 +52,7 @@ const FEATURES = [
     headline: "The update your stakeholders will actually read.",
     body: "Simulation results distilled into a 3-sentence C-level summary by Claude. Paste it into the planning deck or Slack. No editing required.",
     color: "#9B59B6",
+    textColor: "#BE8FD6",
     soon: false,
   },
   {
@@ -122,7 +124,7 @@ export function Features() {
               <h3 className="text-base font-semibold text-text-primary mb-1">
                 {feature.title}
               </h3>
-              <p className="text-sm font-medium mb-2" style={{ color: feature.color }}>
+              <p className="text-sm font-medium mb-2" style={{ color: feature.textColor ?? feature.color }}>
                 {feature.headline}
               </p>
               <p className="text-sm text-text-secondary leading-relaxed">

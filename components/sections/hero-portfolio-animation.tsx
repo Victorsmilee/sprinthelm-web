@@ -66,7 +66,7 @@ export function HeroPortfolioAnimation() {
   ];
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-border-subtle bg-bg-surface shadow-elevated overflow-hidden text-left">
+    <div className="w-full max-w-xl rounded-xl border border-border-subtle bg-bg-surface shadow-elevated overflow-hidden text-left">
       {/* Window chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-bg-elevated border-b border-border-subtle">
         <div className="w-2.5 h-2.5 rounded-full bg-danger/60" />
@@ -113,7 +113,7 @@ export function HeroPortfolioAnimation() {
                 <span className="text-sm text-text-primary truncate">
                   {p.name}
                   {p.name === FORCED_PROJECT.name && (
-                    <span className="ml-2 text-caption text-accent">forced in</span>
+                    <span className="ml-2 text-caption text-accent-fg">forced in</span>
                   )}
                 </span>
                 <span className="flex items-center gap-2 font-mono text-caption">
@@ -169,7 +169,7 @@ export function HeroPortfolioAnimation() {
                   <span className="font-mono font-semibold text-danger">€240k at risk</span>
                 </div>
                 <p className="text-caption text-text-secondary">
-                  <span className="text-accent font-semibold">Recommendation:</span>{" "}
+                  <span className="text-accent-fg font-semibold">Recommendation:</span>{" "}
                   delay Loyalty 2.0 one sprint and every project ships, €0 at risk.
                 </p>
               </motion.div>
