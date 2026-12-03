@@ -74,7 +74,7 @@ const FAQS: FaqItem[] = [
         <p>
           If your organisation requires admin approval, you&rsquo;ll see Atlassian&rsquo;s
           &ldquo;Approval required&rdquo; screen when you click Connect. Ask your Jira site admin to approve
-          &ldquo;SprintHelm&rdquo; in the Connected apps list at <span className="text-accent">admin.atlassian.com</span>.
+          &ldquo;SprintHelm&rdquo; in the Connected apps list at <span className="text-accent-fg">admin.atlassian.com</span>.
         </p>
       </>
     ),
@@ -196,7 +196,7 @@ export default function JiraIntegrationFaqPage() {
       <main className="min-h-screen section-padding pt-24">
         <div className="mx-auto max-w-3xl w-full">
           <div className="mb-10">
-            <p className="text-sm text-accent font-medium mb-2">Help · Integrations</p>
+            <p className="text-sm text-accent-fg font-medium mb-2">Help · Integrations</p>
             <h1 className="text-h1 font-bold text-text-primary mb-2">Jira integration FAQ</h1>
             <p className="text-sm text-text-disabled">Last updated: {LAST_UPDATED}</p>
           </div>
@@ -222,7 +222,7 @@ export default function JiraIntegrationFaqPage() {
             <ul className="space-y-1.5">
               {FAQS.map((f) => (
                 <li key={f.id}>
-                  <a href={`#${f.id}`} className="text-sm text-accent hover:underline">
+                  <a href={`#${f.id}`} className="text-sm text-accent-fg hover:underline">
                     {f.q.replace(/&ldquo;|&rdquo;/g, '"')}
                   </a>
                 </li>

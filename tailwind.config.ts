@@ -25,6 +25,19 @@ const config: Config = {
         accent: {
           DEFAULT: "#5C6BC0",
           hover:   "#3F51B5",
+          // Accent-as-TEXT. #5C6BC0 is a fine surface and a fine border, but
+          // as small text on our dark backgrounds it measures 3.5:1, under
+          // the 4.5:1 AA floor — it was failing on section eyebrows, inline
+          // links and the hello@ addresses on /support.
+          //
+          // The base token cannot simply be lightened: bg-accent is the
+          // primary button fill, and raising it would break the white label
+          // sitting on top of it. So text gets its own value.
+          //
+          //   bg-primary  #0F1117 -> 7.3:1
+          //   bg-surface  #1A1D27 -> 6.5:1
+          //   bg-elevated #22263A -> 5.7:1
+          fg:      "#8E9BF0",
         },
         // Secondary accent (simulation / data)
         cyan: {

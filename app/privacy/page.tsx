@@ -37,13 +37,13 @@ export default function PrivacyPage() {
               <p>
                 SprintHelm is developed and operated by Eben EIO Global O&Uuml; (&ldquo;Eben EIO Global&rdquo;,
                 &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), which operates the sprint planning
-                platform at <span className="text-accent">app.sprinthelm.com</span> and the marketing website at{" "}
-                <span className="text-accent">sprinthelm.com</span>.
+                platform at <span className="text-accent-fg">app.sprinthelm.com</span> and the marketing website at{" "}
+                <span className="text-accent-fg">sprinthelm.com</span>.
               </p>
               <p className="mt-3">
                 For the purposes of the UK GDPR and EU GDPR, Eben EIO Global O&Uuml; (registry code 17632520)
                 is the data controller for personal data collected through the Service. For questions or to exercise your rights, contact us at{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>.
               </p>
@@ -236,7 +236,7 @@ export default function PrivacyPage() {
                       </p>
                       <p className="text-sm mt-1">
                         Stripe&apos;s privacy policy applies to this processing:{" "}
-                        <span className="text-accent">stripe.com/privacy</span>
+                        <span className="text-accent-fg">stripe.com/privacy</span>
                       </p>
                     </div>
                     <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">Paid plans</span>
@@ -258,7 +258,7 @@ export default function PrivacyPage() {
                       </p>
                       <p className="text-sm mt-1">
                         Anthropic&apos;s privacy policy applies to this processing:{" "}
-                        <span className="text-accent">anthropic.com/privacy</span>
+                        <span className="text-accent-fg">anthropic.com/privacy</span>
                       </p>
                     </div>
                     <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">US</span>
@@ -281,7 +281,7 @@ export default function PrivacyPage() {
                       </p>
                       <p className="text-sm mt-1">
                         Atlassian&apos;s privacy policy applies to data processing on Atlassian&apos;s side:{" "}
-                        <span className="text-accent">atlassian.com/legal/privacy-policy</span>
+                        <span className="text-accent-fg">atlassian.com/legal/privacy-policy</span>
                       </p>
                     </div>
                     <span className="shrink-0 text-xs text-text-disabled bg-bg-elevated px-2 py-1 rounded">Optional</span>
@@ -460,7 +460,7 @@ export default function PrivacyPage() {
               </p>
               <ol className="list-decimal list-inside mt-2 space-y-1">
                 <li>Sign in to SprintHelm and open your{" "}
-                  <a href={`${APP_URL}/account`} {...NEW_TAB} className="text-accent hover:underline">Account page</a>.
+                  <a href={`${APP_URL}/account`} {...NEW_TAB} className="text-accent-fg hover:underline">Account page</a>.
                 </li>
                 <li>Find the &ldquo;Jira Integration&rdquo; section.</li>
                 <li>Click <strong className="text-text-primary">Disconnect Jira Workspace</strong>.</li>
@@ -478,7 +478,7 @@ export default function PrivacyPage() {
                 Atlassian Pty Ltd (the operator of Jira) is a sub-processor for this feature under our Data
                 Processing Addendum (DPA). Atlassian&apos;s own privacy policy governs any processing that
                 occurs on Atlassian&apos;s side of the integration:{" "}
-                <span className="text-accent">atlassian.com/legal/privacy-policy</span>.
+                <span className="text-accent-fg">atlassian.com/legal/privacy-policy</span>.
               </p>
 
               <h3 className="font-semibold text-text-primary mt-4 mb-2">Personal data reporting</h3>
@@ -501,7 +501,7 @@ export default function PrivacyPage() {
                 which is operated from the United States. This constitutes an international transfer under GDPR.
                 We rely on Standard Contractual Clauses (SCCs) as the transfer mechanism, which is the
                 same basis recorded in our{" "}
-                <a href="/dpa" className="text-accent hover:underline">Data Processing Agreement</a>.
+                <a href="/dpa" className="text-accent-fg hover:underline">Data Processing Agreement</a>.
                 We do not ask you to consent to the transfer instead: consent and SCCs are different legal
                 bases, and naming both would leave it unclear which one actually applies.
               </p>
@@ -520,11 +520,11 @@ export default function PrivacyPage() {
                 from the United States or other regions depending on your Atlassian site location. This
                 constitutes an international transfer under GDPR, for which we rely on Standard Contractual
                 Clauses, as recorded in our{" "}
-                <a href="/dpa" className="text-accent hover:underline">Data Processing Agreement</a>.
+                <a href="/dpa" className="text-accent-fg hover:underline">Data Processing Agreement</a>.
                 Connecting Jira is always your deliberate action and you can disconnect it at any time, but
                 that choice is not the transfer&apos;s legal basis. Atlassian&apos;s own data-transfer
                 disclosures apply at{" "}
-                <span className="text-accent">atlassian.com/legal/privacy-policy</span>.
+                <span className="text-accent-fg">atlassian.com/legal/privacy-policy</span>.
               </p>
             </section>
 
@@ -555,7 +555,7 @@ export default function PrivacyPage() {
                 <strong className="text-text-primary">Account settings &rarr; Close account</strong>. The
                 deletion runs immediately and cannot be undone. Any active subscription is cancelled first, so
                 you are not charged again. You can also email{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>{" "}
                 from the address on the account and we will do it for you within 30 days, usually far sooner,
@@ -590,13 +590,13 @@ export default function PrivacyPage() {
               </ul>
               <p className="mt-3">
                 To exercise any of these rights, email{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>.
                 We will respond within 30 days. If you are not satisfied with our response, you have the right
                 to lodge a complaint with a supervisory authority. As Eben EIO Global O&Uuml; is established in
                 Estonia, our lead supervisory authority is the Estonian Data Protection Inspectorate
-                (Andmekaitse Inspektsioon, <span className="text-accent">aki.ee</span>). You may also complain
+                (Andmekaitse Inspektsioon, <span className="text-accent-fg">aki.ee</span>). You may also complain
                 to the supervisory authority in your own country of residence.
               </p>
             </section>
@@ -699,7 +699,7 @@ export default function PrivacyPage() {
               <p className="mt-3">
                 No system is completely secure. If you discover a security vulnerability, please disclose it
                 responsibly to{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>.
               </p>
@@ -711,7 +711,7 @@ export default function PrivacyPage() {
                 The Service is not directed at persons under 18 years of age. We do not knowingly collect
                 personal data from anyone under 18. If you believe we have inadvertently collected data from
                 a minor, contact us at{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>{" "}
                 and we will delete it promptly.
@@ -731,13 +731,13 @@ export default function PrivacyPage() {
               <h2 className="text-lg font-semibold text-text-primary mb-3">13. Contact</h2>
               <p>
                 For privacy-related enquiries:{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>
               </p>
               <p className="mt-2">
                 For general enquiries:{" "}
-                <a href="mailto:hello@sprinthelm.com" className="text-accent hover:underline">
+                <a href="mailto:hello@sprinthelm.com" className="text-accent-fg hover:underline">
                   hello@sprinthelm.com
                 </a>
               </p>

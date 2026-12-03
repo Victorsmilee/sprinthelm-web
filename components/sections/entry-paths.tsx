@@ -59,6 +59,22 @@ const BACKLOG_PATHS: Path[] = [
   },
 ];
 
+function TierPill({ plan }: { plan: string }): React.JSX.Element {
+  const free = plan === "Free";
+  return (
+    <span
+      className={
+        "shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider " +
+        (free
+          ? "border-success/40 bg-success/10 text-success"
+          : "border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[#fbbf24]")
+      }
+    >
+      {plan}
+    </span>
+  );
+}
+
 export function EntryPaths() {
   return (
     <section id="entry-paths" className="section-padding">
@@ -78,13 +94,18 @@ export function EntryPaths() {
           {BACKLOG_PATHS.map((p) => (
             <div
               key={p.name}
-              className="rounded-xl border border-border-subtle bg-bg-elevated p-5 min-w-0"
+              className="group relative overflow-hidden rounded-xl border border-border-subtle bg-gradient-to-b from-bg-elevated to-bg-surface p-5 min-w-0 transition-colors duration-200 hover:border-border-active"
             >
-              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 mb-2">
+              {/* Hairline that picks up the brand gradient on hover — enough
+                  to make the card feel handled without adding chrome that
+                  competes with the copy. */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
                 <h3 className="text-base font-semibold text-text-primary">{p.name}</h3>
-                <span className="text-caption text-text-disabled whitespace-nowrap">
-                  {p.plan}
-                </span>
+                <TierPill plan={p.plan} />
               </div>
               <p className="text-text-secondary text-sm leading-relaxed">{p.body}</p>
             </div>
@@ -92,17 +113,26 @@ export function EntryPaths() {
         </Reveal>
 
         <Reveal>
-          <div className="mt-6 rounded-xl border border-border-subtle bg-bg-surface p-5 sm:p-6">
-            <h3 className="text-base font-semibold text-text-primary mb-2">
-              The portfolio works the same way, and also starts empty.
-            </h3>
+          {/* The portfolio block is lifted out of the grid's visual weight on
+              purpose: it is the Team tier, and it was the dimmest card on the
+              section while being the one with a price attached. */}
+          <div className="mt-6 rounded-xl border border-accent/30 bg-gradient-to-br from-accent/[0.12] via-bg-elevated to-bg-surface p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-2">
+              <h3 className="text-base font-semibold text-text-primary">
+                The portfolio works the same way, and also starts empty.
+              </h3>
+              <TierPill plan="Team" />
+            </div>
             <p className="text-text-secondary text-sm leading-relaxed">
               Add projects by hand, set out the team and the capacity behind them, and
               model the competing commitments. A Jira import can save you typing the
               backlog in, but it is a shortcut rather than a requirement, and you still
               decide how the imported work maps to projects and teams.
             </p>
-            <p className="text-text-disabled text-sm leading-relaxed mt-2">
+            {/* This is the section's load-bearing honesty claim — the one
+                sentence that stops a reader assuming the Jira import makes
+                the engine learn. It was the faintest text on the page. */}
+            <p className="mt-4 border-l-2 border-accent/50 pl-4 text-sm leading-relaxed text-text-secondary">
               Whichever route you take, the forecast runs on what you supplied and what
               you configured. Importing from Jira does not teach the engine anything
               about how your team has delivered in the past.

@@ -23,13 +23,13 @@ const SLAS = [
     plan: "Pro",
     channel: "Email",
     response: "48 to 72 hours",
-    color: "text-accent",
+    color: "text-accent-fg",
   },
   {
     plan: "Team",
     channel: "Priority email",
     response: "1 business day",
-    color: "text-accent",
+    color: "text-accent-fg",
   },
   {
     plan: "Enterprise",
@@ -224,19 +224,19 @@ export default function SupportPage(): React.JSX.Element {
           <div className="mx-auto max-w-3xl grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="p-8 rounded-xl bg-bg-surface border border-border-subtle">
               <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center mb-5">
-                <Mail size={20} className="text-accent" />
+                <Mail size={20} className="text-accent-fg" />
               </div>
               <h3 className="text-base font-bold text-text-primary mb-2">Email support</h3>
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
                 For billing questions, account issues, and general support.
               </p>
-              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
+              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent-fg hover:text-accent-fg/80 transition-colors duration-200">
                 hello@sprinthelm.com
               </a>
             </div>
             <div className="p-8 rounded-xl bg-bg-surface border border-accent/30">
               <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center mb-5">
-                <MessageCircle size={20} className="text-accent" />
+                <MessageCircle size={20} className="text-accent-fg" />
               </div>
               <h3 className="text-base font-bold text-text-primary mb-2">Enterprise support</h3>
               {/*
@@ -250,7 +250,7 @@ export default function SupportPage(): React.JSX.Element {
               <p className="text-sm text-text-secondary leading-relaxed mb-5">
                 A named contact and a response time agreed in your contract.
               </p>
-              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200">
+              <a href="mailto:hello@sprinthelm.com" className="text-sm font-semibold text-accent-fg hover:text-accent-fg/80 transition-colors duration-200">
                 hello@sprinthelm.com
               </a>
             </div>

@@ -32,7 +32,7 @@ export default function ContactPage() {
             {/* General */}
             <div className="p-8 rounded-xl bg-bg-surface border border-border-subtle flex flex-col">
               <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
-                <Mail size={20} className="text-accent" />
+                <Mail size={20} className="text-accent-fg" />
               </div>
               <h2 className="text-lg font-bold text-text-primary mb-2">General enquiries</h2>
               <p className="text-sm text-text-secondary leading-relaxed mb-6 flex-1">
@@ -40,7 +40,7 @@ export default function ContactPage() {
               </p>
               <a
                 href="mailto:hello@sprinthelm.com"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent-fg hover:text-accent-fg/80 transition-colors duration-200"
               >
                 hello@sprinthelm.com
                 <ArrowRight size={14} />
@@ -50,7 +50,7 @@ export default function ContactPage() {
             {/* Enterprise */}
             <div className="p-8 rounded-xl bg-bg-surface border border-accent/30 flex flex-col">
               <div className="w-10 h-10 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center mb-6">
-                <Building2 size={20} className="text-accent" />
+                <Building2 size={20} className="text-accent-fg" />
               </div>
               <h2 className="text-lg font-bold text-text-primary mb-2">Enterprise sales</h2>
               <p className="text-sm text-text-secondary leading-relaxed mb-6 flex-1">
@@ -58,7 +58,7 @@ export default function ContactPage() {
               </p>
               <a
                 href="/contact/enterprise"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:text-accent/80 transition-colors duration-200"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-accent-fg hover:text-accent-fg/80 transition-colors duration-200"
               >
                 Talk to sales
                 <ArrowRight size={14} />

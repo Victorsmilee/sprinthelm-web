@@ -35,7 +35,7 @@ export function Hero() {
 
         {/* Badge — centered above split columns */}
         <motion.div {...fadeUp(0)} className="flex justify-center mb-8">
-          <span className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
+          <span className="inline-flex items-center gap-2 text-sm text-accent-fg bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
             Delivery & Portfolio Intelligence
           </span>

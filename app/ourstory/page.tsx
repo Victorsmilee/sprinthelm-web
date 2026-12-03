@@ -27,7 +27,7 @@ export default function OurStoryPage() {
         {/* Hero */}
         <section className="pt-32 pb-16 px-6 text-center border-b border-border-subtle">
           <div className="mx-auto max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
+            <div className="inline-flex items-center gap-2 text-sm text-accent-fg bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
               <BookOpen size={13} />
               Our Story
             </div>
@@ -220,7 +220,7 @@ function Chapter({
   return (
     <section className={`py-14 ${last ? "" : "border-b border-border-subtle"}`}>
       <div className="flex items-baseline gap-4 mb-6">
-        <span className="text-sm font-mono font-semibold text-accent">{n}</span>
+        <span className="text-sm font-mono font-semibold text-accent-fg">{n}</span>
         <h2 className="text-h2 font-bold text-text-primary">{title}</h2>
       </div>
       <div className="space-y-5 text-text-secondary leading-relaxed text-lg">{children}</div>

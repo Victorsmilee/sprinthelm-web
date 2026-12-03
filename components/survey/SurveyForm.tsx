@@ -43,7 +43,7 @@ function ProgressBar({ step }: { step: number }): React.ReactElement {
 
 function SectionTag({ children }: { children: React.ReactNode }): React.ReactElement {
   return (
-    <span className="block text-label font-semibold text-accent uppercase tracking-widest mb-1">
+    <span className="block text-label font-semibold text-accent-fg uppercase tracking-widest mb-1">
       {children}
     </span>
   );
@@ -73,7 +73,7 @@ function QLabel({
   return (
     <p className="text-sm font-medium text-text-primary mb-3 leading-snug">
       {children}
-      {required && <span className="text-accent ml-1">*</span>}
+      {required && <span className="text-accent-fg ml-1">*</span>}
     </p>
   );
 }
@@ -444,7 +444,7 @@ export function SurveyForm(): React.ReactElement {
             {painPills.map((pill) => (
               <span
                 key={pill}
-                className="px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent border border-accent/20"
+                className="px-3 py-1 rounded-full text-xs font-medium bg-accent/10 text-accent-fg border border-accent/20"
               >
                 {pill}
               </span>
@@ -951,7 +951,7 @@ export function SurveyForm(): React.ReactElement {
               Have a question before you submit?{" "}
               <a
                 href="mailto:hello@sprinthelm.com"
-                className="text-accent hover:underline"
+                className="text-accent-fg hover:underline"
               >
                 hello@sprinthelm.com
               </a>

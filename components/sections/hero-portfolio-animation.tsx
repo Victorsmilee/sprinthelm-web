@@ -113,7 +113,7 @@ export function HeroPortfolioAnimation() {
                 <span className="text-sm text-text-primary truncate">
                   {p.name}
                   {p.name === FORCED_PROJECT.name && (
-                    <span className="ml-2 text-caption text-accent">forced in</span>
+                    <span className="ml-2 text-caption text-accent-fg">forced in</span>
                   )}
                 </span>
                 <span className="flex items-center gap-2 font-mono text-caption">
@@ -169,7 +169,7 @@ export function HeroPortfolioAnimation() {
                   <span className="font-mono font-semibold text-danger">€240k at risk</span>
                 </div>
                 <p className="text-caption text-text-secondary">
-                  <span className="text-accent font-semibold">Recommendation:</span>{" "}
+                  <span className="text-accent-fg font-semibold">Recommendation:</span>{" "}
                   delay Loyalty 2.0 one sprint and every project ships, €0 at risk.
                 </p>
               </motion.div>

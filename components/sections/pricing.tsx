@@ -222,7 +222,7 @@ export function Pricing(): React.JSX.Element {
                 </div>
                 <p className="text-caption text-text-disabled mt-1">{tier.priceNote}</p>
                 {"founding" in tier && tier.founding && (
-                  <p className="text-caption text-accent mt-1.5 font-medium">
+                  <p className="text-caption text-accent-fg mt-1.5 font-medium">
                     Founding Member price, first 100 customers. Locked for 12 months.
                   </p>
                 )}
@@ -288,7 +288,7 @@ export function Pricing(): React.JSX.Element {
           </p>
           <p className="text-sm text-text-secondary mt-2">
             Questions?{" "}
-            <a href={CONTACT_SALES_HREF} className="text-accent font-medium underline hover:text-text-primary transition-colors">
+            <a href={CONTACT_SALES_HREF} className="text-accent-fg font-medium underline hover:text-text-primary transition-colors">
               hello@sprinthelm.com
             </a>
           </p>

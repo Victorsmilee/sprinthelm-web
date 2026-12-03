@@ -57,11 +57,11 @@ export default function BlogPage(): React.JSX.Element {
                   <span className="text-caption text-text-disabled">{post.date}</span>
                   <span className="text-caption text-text-disabled ml-auto">{post.readTime}</span>
                 </div>
-                <h2 className="text-lg font-bold text-text-primary mb-3 group-hover:text-accent transition-colors duration-200 text-balance">
+                <h2 className="text-lg font-bold text-text-primary mb-3 group-hover:text-accent-fg transition-colors duration-200 text-balance">
                   {post.title}
                 </h2>
                 <p className="text-sm text-text-secondary leading-relaxed mb-4">{post.excerpt}</p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   Read post <ArrowRight size={14} />
                 </span>
               </Link>

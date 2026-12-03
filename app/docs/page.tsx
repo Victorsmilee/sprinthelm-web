@@ -114,7 +114,7 @@ export default function DocsPage(): React.JSX.Element {
                   <div key={sectionName} className="p-8 rounded-xl bg-bg-surface border border-border-subtle">
                     <div className="flex items-center gap-3 mb-2">
                       <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center flex-shrink-0">
-                        <Icon size={18} className="text-accent" />
+                        <Icon size={18} className="text-accent-fg" />
                       </div>
                       <h2 className="text-base font-bold text-text-primary">{sectionName}</h2>
                     </div>

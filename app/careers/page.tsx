@@ -298,7 +298,7 @@ function JobModal({ role, onClose }: JobModalProps) {
         <div>
           <h2 className="text-xl font-bold text-text-primary mb-1">{role.title}</h2>
           <div className="flex flex-wrap items-center gap-3">
-            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${TEAM_COLORS[role.team] ?? "text-accent border-accent/30 bg-accent/10"}`}>
+            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${TEAM_COLORS[role.team] ?? "text-accent-fg border-accent/30 bg-accent/10"}`}>
               {role.team}
             </span>
             <span className="text-xs text-text-disabled flex items-center gap-1">
@@ -354,21 +354,21 @@ function JobModal({ role, onClose }: JobModalProps) {
           <h3 className="text-sm font-bold text-text-primary">Commitment &amp; requirements</h3>
           <ul className="space-y-2.5 text-sm text-text-secondary">
             <li className="flex items-start gap-2.5">
-              <Clock size={14} className="mt-0.5 shrink-0 text-accent" />
+              <Clock size={14} className="mt-0.5 shrink-0 text-accent-fg" />
               <span>
                 <span className="font-medium text-text-primary">Part-time</span>, minimum 2–3 hours per day,
                 for a <span className="font-medium text-text-primary">3–6 month</span> engagement
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <Globe size={14} className="mt-0.5 shrink-0 text-accent" />
+              <Globe size={14} className="mt-0.5 shrink-0 text-accent-fg" />
               <span>
                 Available within the <span className="font-medium text-text-primary">EU timezone</span> and able
                 to join scheduled team meetings
               </span>
             </li>
             <li className="flex items-start gap-2.5">
-              <Wifi size={14} className="mt-0.5 shrink-0 text-accent" />
+              <Wifi size={14} className="mt-0.5 shrink-0 text-accent-fg" />
               <span>
                 <span className="font-medium text-text-primary">Stable internet connection</span> required for
                 meetings and async collaboration
@@ -380,7 +380,7 @@ function JobModal({ role, onClose }: JobModalProps) {
         {/* What to send, moved into the body so it's always visible and
             doesn't compete for space with the Apply CTA on mobile. */}
         <div className="mt-4 flex items-start gap-3 rounded-xl border border-accent/30 bg-accent/5 p-4">
-          <FileText size={16} className="mt-0.5 shrink-0 text-accent" />
+          <FileText size={16} className="mt-0.5 shrink-0 text-accent-fg" />
           <p className="text-sm text-text-primary leading-relaxed">
             <span className="font-semibold">What to send:</span>{" "}
             <span className="text-text-secondary">
@@ -451,7 +451,7 @@ export default function CareersPage() {
         {/* Hero */}
         <section className="pt-32 pb-20 px-6 text-center border-b border-border-subtle">
           <div className="mx-auto max-w-2xl">
-            <span className="inline-block mb-4 text-xs font-semibold tracking-widest uppercase text-accent">
+            <span className="inline-block mb-4 text-xs font-semibold tracking-widest uppercase text-accent-fg">
               SprintHelm Build Team
             </span>
             <h1 className="text-h1 font-bold text-text-primary mb-4 leading-tight">
@@ -500,10 +500,10 @@ export default function CareersPage() {
                 >
                   <div className="flex flex-col gap-3 mb-4">
                     <div>
-                      <h3 className="text-lg font-bold text-text-primary group-hover:text-accent transition-colors duration-200 mb-1.5">
+                      <h3 className="text-lg font-bold text-text-primary group-hover:text-accent-fg transition-colors duration-200 mb-1.5">
                         {role.title}
                       </h3>
-                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${TEAM_COLORS[role.team] ?? "text-accent border-accent/30 bg-accent/10"}`}>
+                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded border ${TEAM_COLORS[role.team] ?? "text-accent-fg border-accent/30 bg-accent/10"}`}>
                         {role.team}
                       </span>
                     </div>
@@ -517,7 +517,7 @@ export default function CareersPage() {
                     </div>
                   </div>
                   <p className="text-sm text-text-secondary leading-relaxed mb-4">{role.summary}</p>
-                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-fg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                     View full description <ArrowRight size={14} />
                   </span>
                 </button>

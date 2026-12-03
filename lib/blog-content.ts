@@ -36,7 +36,7 @@ export interface BlogPost {
 }
 
 export const CATEGORY_COLORS: Record<string, string> = {
-  Engineering: "text-accent bg-accent/10 border-accent/20",
+  Engineering: "text-accent-fg bg-accent/10 border-accent/20",
   Product: "text-cyan-400 bg-cyan-400/10 border-cyan-400/20",
   Leadership: "text-purple-400 bg-purple-400/10 border-purple-400/20",
 };

@@ -33,7 +33,7 @@ export default function SecurityPage() {
         {/* Hero */}
         <section className="pt-32 pb-16 px-6 text-center border-b border-border-subtle">
           <div className="mx-auto max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
+            <div className="inline-flex items-center gap-2 text-sm text-accent-fg bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
               <Lock size={13} aria-hidden />
               Trust Center
             </div>
@@ -184,7 +184,7 @@ export default function SecurityPage() {
                   href={doc.href}
                   className="group flex items-start gap-3 p-5 rounded-xl bg-bg-surface border border-border-subtle hover:border-accent transition-colors duration-200"
                 >
-                  <FileText size={18} className="text-accent flex-shrink-0 mt-0.5" aria-hidden />
+                  <FileText size={18} className="text-accent-fg flex-shrink-0 mt-0.5" aria-hidden />
                   <span>
                     <span className="block text-sm font-semibold text-text-primary mb-0.5">
                       {doc.label}

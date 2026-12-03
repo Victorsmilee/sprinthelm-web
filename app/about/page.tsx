@@ -48,7 +48,7 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="pt-32 pb-20 px-6 text-center border-b border-border-subtle">
           <div className="mx-auto max-w-3xl">
-            <div className="inline-flex items-center gap-2 text-sm text-accent bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
+            <div className="inline-flex items-center gap-2 text-sm text-accent-fg bg-accent/10 border border-accent/20 rounded-full px-4 py-1.5 mb-8">
               <Zap size={13} />
               About SprintHelm
             </div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
                   className="w-44 h-44 rounded-2xl object-cover border border-border-subtle"
                 />
                 <p className="mt-5 text-lg font-bold text-text-primary">Victor Ibrahim</p>
-                <p className="text-sm text-accent font-medium">Founder</p>
+                <p className="text-sm text-accent-fg font-medium">Founder</p>
                 <p className="text-caption text-text-disabled mt-1 text-center md:text-left">
                   Product Leader · Technology &amp; Innovation · Agile Delivery
                 </p>
