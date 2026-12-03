@@ -41,7 +41,10 @@ export function Hero() {
           </span>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        {/* gap-10 at lg, not gap-16. Both columns cap their own width, so the
+            wider gutter was adding to a void down the middle rather than
+            separating anything. */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 items-center">
 
           {/* ── Left: copy ── */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
@@ -53,16 +56,35 @@ export function Hero() {
               transition={{ duration: 0.7, ease: [0, 0, 0.2, 1], delay: 0.1 }}
               className="text-display font-bold text-text-primary text-balance mb-6 leading-tight"
             >
-              Can you deliver the product roadmap?{" "}
-              <span className="text-gradient-accent">
+              Can your team deliver the product roadmap?
+              {/* block, not inline: the two halves are a question and its
+                  answer, and letting them share a line reads as one run-on
+                  sentence. Previously they only broke apart because the
+                  column was narrow enough to force it, which is not a
+                  guarantee at any other width. */}
+              <span className="block text-gradient-accent">
                 Know before you commit to it.
               </span>
             </motion.h1>
 
-            {/* Subheadline */}
-            <motion.p {...fadeUp(0.2)} className="text-lg text-text-secondary max-w-lg mb-10 text-balance">
-              SprintHelm is for whoever answers for the roadmap: heads of product and engineering, delivery leads, and at seed and Series A usually the founder. It runs every project against the team you actually have and shows what ships, what slips, and what it costs when leadership forces one more in. Not a dashboard of the past. A forecast you can commit to, with math your CFO can trace.
-            </motion.p>
+            {/* Subheadline — three paragraphs, not one block. Sixty words at
+                this measure is a wall, and the three ideas are distinct: who
+                it is for, what it does, what it is not.
+
+                max-w-xl, not max-w-lg: the column is ~664px wide at
+                max-w-content, so the old 512px cap left part of the gap
+                between the columns empty for no reason. */}
+            <motion.div {...fadeUp(0.2)} className="text-lg text-text-secondary max-w-xl mb-10 space-y-4">
+              <p>
+                SprintHelm is built for the people accountable for the roadmap: Heads of Product and Engineering, Delivery Leads, Product Managers, and, in seed and Series A companies, usually the founder.
+              </p>
+              <p>
+                SprintHelm runs every project against the team you actually have and shows what ships, what slips, and what it costs when leadership forces one more in.
+              </p>
+              <p className="text-balance">
+                Not a dashboard of the past. A forecast you can commit to, backed by maths your CFO can trace.
+              </p>
+            </motion.div>
 
             {/* CTAs */}
             <motion.div {...fadeUp(0.3)} className="flex flex-col sm:flex-row items-center lg:items-start gap-4 mb-4">
@@ -96,7 +118,11 @@ export function Hero() {
           </div>
 
           {/* ── Right: ROI animation ── */}
-          <div className="flex items-center justify-center lg:justify-end">
+          {/* Dropped below centre on large screens: dead-centre put the card's
+              top edge level with the headline and its bottom well above the
+              CTAs, which read as two unrelated blocks. The offset staggers it
+              against the copy so the eye travels headline -> card -> CTA. */}
+          <div className="flex items-center justify-center lg:mt-20">
             <HeroPortfolioAnimation />
           </div>
 

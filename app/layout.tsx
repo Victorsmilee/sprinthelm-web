@@ -36,7 +36,7 @@ export const metadata: Metadata = {
    *
    * Instead the two jobs are split, which is what they are for. The H1 stays
    * the hook, because it is read by a person who has already arrived
-   * ("Can you deliver the product roadmap?"). The title leads with the phrase
+   * ("Can your team deliver the product roadmap?"). The title leads with the phrase
    * someone types BEFORE they know a product exists, and keeps the category
    * phrase intact behind it:
    *
@@ -78,7 +78,7 @@ export const metadata: Metadata = {
     apple: "/icon.svg",
   },
   openGraph: {
-    title: "Can you deliver the product roadmap? Know before you commit.",
+    title: "Can your team deliver the product roadmap? Know before you commit.",
     description:
       "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
     url: "https://sprinthelm.com",
@@ -87,7 +87,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Can you deliver the product roadmap? Know before you commit.",
+    title: "Can your team deliver the product roadmap? Know before you commit.",
     description:
       "Delivery forecasting for product and engineering leaders, and the founders who still carry the roadmap themselves. See what ships, what slips, and what one more project costs, before you commit. Start for free, no payment card.",
   },

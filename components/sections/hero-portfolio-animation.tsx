@@ -66,7 +66,7 @@ export function HeroPortfolioAnimation() {
   ];
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-border-subtle bg-bg-surface shadow-elevated overflow-hidden text-left">
+    <div className="w-full max-w-xl rounded-xl border border-border-subtle bg-bg-surface shadow-elevated overflow-hidden text-left">
       {/* Window chrome */}
       <div className="flex items-center gap-2 px-4 py-2.5 bg-bg-elevated border-b border-border-subtle">
         <div className="w-2.5 h-2.5 rounded-full bg-danger/60" />

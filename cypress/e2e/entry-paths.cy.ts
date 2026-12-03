@@ -95,8 +95,9 @@ describe("the 60-second clarity rule", () => {
     // seed and Series A that is usually the founder, which the problem
     // section already implied ("between seed and Series C") while the
     // audience line said only "engineering leaders", in a meta description.
-    cy.get("#hero").should("contain.text", "whoever answers for the roadmap");
-    cy.get("#hero").should("contain.text", "heads of product and engineering");
+    cy.get("#hero").should("contain.text", "accountable for the roadmap");
+    cy.get("#hero").should("contain.text", "Heads of Product and Engineering");
+    cy.get("#hero").should("contain.text", "Product Managers");
     cy.get("#hero").should("contain.text", "the founder");
   });
 

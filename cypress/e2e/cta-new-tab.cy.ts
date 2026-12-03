@@ -98,6 +98,6 @@ describe("the homepage title targets a query, and the H1 stays the hook", () => 
   });
 
   it("the H1 is still the hook, not the keyword string", () => {
-    cy.get("#hero h1").should("contain.text", "Can you deliver the product roadmap?");
+    cy.get("#hero h1").should("contain.text", "Can your team deliver the product roadmap?");
   });
 });
