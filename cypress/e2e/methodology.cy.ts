@@ -74,7 +74,11 @@ describe("methodology section", () => {
   it("describes the output as a probability rather than a date", () => {
     cy.get("#methodology").within(() => {
       cy.contains("probability and not a date").should("exist");
-      cy.contains("does not give you a date").should("exist");
+      // Reworded 2026-12-03 from "does not give you a date". The claim is
+      // unchanged — the section still refuses to promise a delivery date —
+      // only the sentence carrying it was rewritten. Asserting the claim,
+      // not a particular phrasing of it, is the point.
+      cy.contains("does not promise a fixed delivery date").should("exist");
     });
   });
 

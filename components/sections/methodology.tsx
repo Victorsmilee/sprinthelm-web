@@ -133,13 +133,38 @@ export function Methodology() {
           ))}
         </Reveal>
 
+        {/* The learning sentence is carefully worded and guarded.
+            
+            SprintHelm captures Jira ticket history on import, but nothing
+            reads it yet — no forecast consumes it. So calibration is stated
+            as ROADMAP, in the future tense, and the present-tense sentence
+            next to it still says plainly that the engine does not learn and
+            adjust itself today.
+            
+            cypress/e2e/no-historical-learning.cy.ts asserts on "does not
+            learn your team" and "reproducible from the inputs you can see".
+            Both phrases must survive any rewrite of this paragraph until
+            calibration actually ships, at which point that spec gets
+            rewritten to assert the new true claim. */}
         <Reveal>
-          <p className="text-center text-caption text-text-disabled mt-8 max-w-prose mx-auto">
-            Two things this does not do. It does not learn your team&apos;s history and
-            quietly adjust itself, so every forecast is reproducible from the inputs you can
-            see. And it does not give you a date, because the honest answer to &ldquo;when
-            will this ship&rdquo; is a probability and a scope, not a day in a calendar.
-          </p>
+          <div className="mt-10 mx-auto max-w-2xl rounded-xl border border-border-subtle bg-bg-elevated/60 p-6 text-sm leading-relaxed text-text-secondary space-y-3">
+            <p>
+              SprintHelm does not require you to upload historical sprint data to get
+              started. It runs on the inputs you provide, so your first forecast works on
+              day one.
+            </p>
+            <p>
+              It does not learn your team&apos;s history and quietly adjust itself, so every
+              forecast is reproducible from the inputs you can see. Calibrating against your
+              own delivery history is the next major piece of work, and this page will say
+              so plainly when it ships.
+            </p>
+            <p>
+              And it does not promise a fixed delivery date. It gives you a probability
+              against a scope, so you can see what is realistically achievable rather than a
+              date with no evidence behind it.
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>

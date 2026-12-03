@@ -4,6 +4,7 @@ import "./globals.css";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import { MotionPreferences } from "@/components/motion/MotionPreferences";
 import ScrollProgress from "@/components/motion/ScrollProgress";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/seo/structured-data";
 import { SITE_URL } from "@/lib/site";
@@ -114,7 +115,12 @@ export default function RootLayout({
         <SiteAnalytics />
         <ScrollProgress />
         <MotionPreferences>
-          <SmoothScroll>{children}</SmoothScroll>
+          <SmoothScroll>
+            {children}
+            {/* Inside SmoothScroll on purpose: the button needs the Lenis
+                instance from its provider to scroll the hijacked page. */}
+            <ScrollToTop />
+          </SmoothScroll>
         </MotionPreferences>
       </body>
     </html>
