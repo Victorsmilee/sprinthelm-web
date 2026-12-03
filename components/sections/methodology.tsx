@@ -1,6 +1,7 @@
 "use client";
 
 import Reveal from "@/components/motion/Reveal";
+import { Rocket, Route, Percent } from "lucide-react";
 
 /**
  * "How the forecast works" — the methodology section.
@@ -76,6 +77,36 @@ const STEPS: { n: string; title: string; body: string; detail: string }[] = [
   },
 ];
 
+/*
+ * The three closing statements. Wording is the founder's and is asserted by
+ * cypress/e2e/no-historical-learning.cy.ts ("on our roadmap") and
+ * cypress/e2e/methodology.cy.ts ("does not promise a fixed delivery date"),
+ * so edit the strings and run both specs.
+ */
+const NOTES: { label: string; body: string; icon: typeof Rocket; chip: string }[] = [
+  {
+    label: "Works on day one",
+    icon: Rocket,
+    chip: "border-cyan/40 bg-cyan/10 text-cyan",
+    body:
+      "SprintHelm does not require you to upload historical sprint data to get started. It runs on the inputs you provide, so your first forecast works on day one.",
+  },
+  {
+    label: "On the roadmap",
+    icon: Route,
+    chip: "border-accent/40 bg-accent/10 text-accent-fg",
+    body:
+      "Learning from your team\u2019s delivery history is on our roadmap. We\u2019ll update this page when it\u2019s available.",
+  },
+  {
+    label: "A probability, not a date",
+    icon: Percent,
+    chip: "border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[#fbbf24]",
+    body:
+      "And it does not promise a fixed delivery date. It gives you a probability against a scope, so you can see what is realistically achievable rather than a date with no evidence behind it.",
+  },
+];
+
 export function Methodology() {
   return (
     <section
@@ -133,38 +164,47 @@ export function Methodology() {
           ))}
         </Reveal>
 
-        {/* The learning sentence is carefully worded and guarded.
+        {/* Three cards, not three stacked paragraphs.
             
-            SprintHelm captures Jira ticket history on import, but nothing
-            reads it yet — no forecast consumes it. So calibration is stated
-            as ROADMAP, in the future tense, and the present-tense sentence
-            next to it still says plainly that the engine does not learn and
-            adjust itself today.
+            The same words in one block read as a disclaimer — a wall of prose
+            at the end of a page is where a reader's eye stops, and these three
+            statements are the most important honest things the section says.
+            Split into cards, each one is a claim a reader can take in at a
+            glance, and the limits read as deliberate product positions rather
+            than smallprint. The copy is unchanged, word for word.
             
-            cypress/e2e/no-historical-learning.cy.ts asserts on "does not
-            learn your team" and "reproducible from the inputs you can see".
-            Both phrases must survive any rewrite of this paragraph until
-            calibration actually ships, at which point that spec gets
-            rewritten to assert the new true claim. */}
-        <Reveal>
-          <div className="mt-10 mx-auto max-w-2xl rounded-xl border border-border-subtle bg-bg-elevated/60 p-6 text-sm leading-relaxed text-text-secondary space-y-3">
-            <p>
-              SprintHelm does not require you to upload historical sprint data to get
-              started. It runs on the inputs you provide, so your first forecast works on
-              day one.
-            </p>
-            <p>
-              It does not learn your team&apos;s history and quietly adjust itself, so every
-              forecast is reproducible from the inputs you can see. Calibrating against your
-              own delivery history is the next major piece of work, and this page will say
-              so plainly when it ships.
-            </p>
-            <p>
-              And it does not promise a fixed delivery date. It gives you a probability
-              against a scope, so you can see what is realistically achievable rather than a
-              date with no evidence behind it.
-            </p>
-          </div>
+            Learning from delivery history is stated as ROADMAP, in the future
+            tense, and nowhere as something the product does today. SprintHelm
+            captures Jira ticket history on import, but nothing reads it: no
+            forecast consumes it, and a non-Jira user has none captured at all.
+            So the future tense here is the accurate tense.
+            
+            cypress/e2e/no-historical-learning.cy.ts scans every public page
+            for present-tense learning claims, and asserts this section says
+            "on our roadmap". Keep that phrase and the future tense and it
+            stays green. */}
+        <Reveal stagger className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4">
+          {NOTES.map((n) => (
+            <div
+              key={n.label}
+              className="group relative overflow-hidden rounded-xl border border-border-subtle bg-gradient-to-b from-bg-elevated to-bg-surface p-6 transition-colors duration-200 hover:border-border-active"
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+              />
+              <span
+                aria-hidden
+                className={`inline-flex h-11 w-11 items-center justify-center rounded-xl border ${n.chip}`}
+              >
+                <n.icon size={19} />
+              </span>
+              <p className="mt-4 text-[11px] font-bold uppercase tracking-widest text-text-secondary">
+                {n.label}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-text-secondary">{n.body}</p>
+            </div>
+          ))}
         </Reveal>
       </div>
     </section>

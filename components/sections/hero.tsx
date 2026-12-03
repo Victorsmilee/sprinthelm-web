@@ -67,22 +67,47 @@ export function Hero() {
               </span>
             </motion.h1>
 
-            {/* Subheadline — three paragraphs, not one block. Sixty words at
-                this measure is a wall, and the three ideas are distinct: who
-                it is for, what it does, what it is not.
+            {/* Subheadline. Every word is unchanged; the SHAPE is what changed.
+                
+                Three equal-weight paragraphs of grey body copy under a
+                headline reads like an email, and sixty words is where a
+                visitor decides whether to keep reading. So the three ideas
+                are now visually ranked instead of stacked:
+                
+                  1. what it DOES, promoted to the lead and the largest of
+                     the three, because that is the sentence that sells
+                  2. who it is FOR, demoted to a supporting line with the
+                     roles themselves lifted to text-primary so the reader
+                     scans the list without reading the sentence
+                  3. what it is NOT, set apart behind an accent rule with
+                     the payoff in the brand gradient
+                
+                #hero is asserted on by entry-paths.cy.ts ("accountable for
+                the roadmap", "Heads of Product and Engineering", "Product
+                Managers"), and contain.text reads nested spans, so emphasis
+                markup is safe — removing or rewording those phrases is not. */}
+            <motion.div {...fadeUp(0.2)} className="max-w-xl mb-10">
+              <p className="text-xl leading-relaxed text-text-secondary">
+                SprintHelm runs every project against{" "}
+                <span className="font-medium text-text-primary">the team you actually have</span>{" "}
+                and shows{" "}
+                <span className="font-medium text-text-primary">what ships, what slips</span>, and
+                what it costs when leadership forces one more in.
+              </p>
 
-                max-w-xl, not max-w-lg: the column is ~664px wide at
-                max-w-content, so the old 512px cap left part of the gap
-                between the columns empty for no reason. */}
-            <motion.div {...fadeUp(0.2)} className="text-lg text-text-secondary max-w-xl mb-10 space-y-4">
-              <p>
-                SprintHelm is built for the people accountable for the roadmap: Heads of Product and Engineering, Delivery Leads, Product Managers, and, in seed and Series A companies, usually the founder.
+              <p className="mt-4 text-base leading-relaxed text-text-secondary">
+                SprintHelm is built for the people accountable for the roadmap:{" "}
+                <span className="font-medium text-text-primary">
+                  Heads of Product and Engineering, Delivery Leads, Product Managers
+                </span>
+                , and, in seed and Series A companies, usually the founder.
               </p>
-              <p>
-                SprintHelm runs every project against the team you actually have and shows what ships, what slips, and what it costs when leadership forces one more in.
-              </p>
-              <p className="text-balance">
-                Not a dashboard of the past. A forecast you can commit to, backed by maths your CFO can trace.
+
+              <p className="mt-6 border-l-2 border-accent/60 pl-4 text-base leading-relaxed text-text-secondary">
+                Not a dashboard of the past.{" "}
+                <span className="font-semibold text-gradient-accent">
+                  A forecast you can commit to, backed by maths your CFO can trace.
+                </span>
               </p>
             </motion.div>
 
