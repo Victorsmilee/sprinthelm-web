@@ -9,7 +9,11 @@
  *                itself, so every forecast is reproducible from the inputs
  *                you can see."
  *
- * Both cannot be true. The methodology section is the accurate one: capacity
+ * (That methodology sentence was retired on 2026-12-03 and replaced with a
+ * plain roadmap line. It is quoted here only as the historical record of the
+ * contradiction this file was written for.)
+ *
+ * Both could not be true. The methodology section was the accurate one: capacity
  * comes from role and seniority baselines the customer configures, and the
  * simulation runs on the backlog and team supplied for that plan. Nothing
  * reads a team's past.
@@ -54,17 +58,47 @@ describe("no page claims the engine learns from delivery history", () => {
   }
 });
 
-describe("the methodology section still says so explicitly", () => {
+/*
+ * 2026-12-03. This block used to pin two exact sentences in the methodology
+ * section: "does not learn your team" and "reproducible from the inputs you
+ * can see". The founder retired both; the section now frames learning as
+ * roadmap instead of denying it at length.
+ *
+ * The protection did not go with them. The scan above is the real guard, and
+ * it is unchanged: no public page may claim the engine uses observed history.
+ * What changed is that this block no longer pins ONE phrasing of the point —
+ * pinning prose is how a test starts blocking an edit it was never meant to
+ * have an opinion about.
+ *
+ * It now asserts the property that has to hold: where the section does
+ * mention learning, it is in the FUTURE tense. That is what keeps the page
+ * honest while the capability is unbuilt, and it is what must be revisited
+ * when calibration actually ships.
+ */
+describe("the methodology section frames learning as roadmap, not capability", () => {
   beforeEach(() => cy.visit("/"));
 
-  it("states that the engine does not learn from history", () => {
-    // If this disappears, the guard above is the only thing left saying it,
-    // and a visitor is told nothing either way.
-    cy.get("#methodology").should("contain.text", "does not learn your team");
+  it("says learning from delivery history is on the roadmap", () => {
+    cy.get("#methodology").should("contain.text", "on our roadmap");
   });
 
-  it("states that a forecast is reproducible from visible inputs", () => {
-    cy.get("#methodology").should("contain.text", "reproducible from the inputs you can see");
+  it("does not present that learning as something it already does", () => {
+    // Present-tense forms of the same claim, scoped to the one section that
+    // is allowed to raise the subject at all.
+    const PRESENT_TENSE = [
+      "learns from your",
+      "learns your team",
+      "adjusts to your team",
+      "adapts to your team",
+      "improves as you use it",
+      "gets smarter",
+    ];
+    cy.get("#methodology").then(($el) => {
+      const text = $el.text().toLowerCase();
+      const found = PRESENT_TENSE.filter((c) => text.includes(c));
+      expect(found, `methodology claims learning already works: ${found.join(", ")}`)
+        .to.deep.equal([]);
+    });
   });
 
   it("the comparison section agrees with it", () => {

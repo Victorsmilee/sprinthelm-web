@@ -133,19 +133,16 @@ export function Methodology() {
           ))}
         </Reveal>
 
-        {/* The learning sentence is carefully worded and guarded.
+        {/* Learning from delivery history is stated as ROADMAP, in the future
+            tense, and nowhere as something the product does today.
             
             SprintHelm captures Jira ticket history on import, but nothing
-            reads it yet — no forecast consumes it. So calibration is stated
-            as ROADMAP, in the future tense, and the present-tense sentence
-            next to it still says plainly that the engine does not learn and
-            adjust itself today.
+            reads it: no forecast consumes it, and a non-Jira user has none
+            captured at all. So the future tense here is the accurate tense.
             
-            cypress/e2e/no-historical-learning.cy.ts asserts on "does not
-            learn your team" and "reproducible from the inputs you can see".
-            Both phrases must survive any rewrite of this paragraph until
-            calibration actually ships, at which point that spec gets
-            rewritten to assert the new true claim. */}
+            cypress/e2e/no-historical-learning.cy.ts still scans every public
+            page for present-tense learning claims. Keep this paragraph in
+            the future tense and it stays green. */}
         <Reveal>
           <div className="mt-10 mx-auto max-w-2xl rounded-xl border border-border-subtle bg-bg-elevated/60 p-6 text-sm leading-relaxed text-text-secondary space-y-3">
             <p>
@@ -154,10 +151,8 @@ export function Methodology() {
               day one.
             </p>
             <p>
-              It does not learn your team&apos;s history and quietly adjust itself, so every
-              forecast is reproducible from the inputs you can see. Calibrating against your
-              own delivery history is the next major piece of work, and this page will say
-              so plainly when it ships.
+              Learning from your team&apos;s delivery history is on our roadmap. We&apos;ll
+              update this page when it&apos;s available.
             </p>
             <p>
               And it does not promise a fixed delivery date. It gives you a probability
