@@ -84,26 +84,35 @@ export function SocialProof() {
   return (
     <section className="border-y border-border-subtle bg-bg-elevated py-14 overflow-hidden">
       <div className="mx-auto max-w-content px-6 space-y-10">
-        {/* Integration logos — marquee. This header block had no scroll
-            entrance (the stats below did), so it's the natural home for the
-            shared Reveal primitive: one quiet settle, the marquee keeps looping
-            inside it untouched. */}
+        {/* Formats row — a CENTRED STATIC ROW, not a marquee.
+            
+            It was a marquee over [...INTEGRATIONS, ...INTEGRATIONS], the usual
+            duplicate-for-seamless-loop trick. That only works when the content
+            is wider than its container: the animation translates 0% to -50%,
+            so the second copy is what covers the gap the first one leaves.
+            With three short text labels the whole strip is about 590px inside
+            a 1392px container, so BOTH copies sat on screen at once. The row
+            read "CSV, JSON, Jira, CSV, JSON" with the right half permanently
+            empty — the duplication was visible rather than hidden, which is
+            the exact failure mode the trick exists to avoid.
+            
+            Three items cannot fill a marquee. Centred pills read as a
+            deliberate badge row at any width, and the whitespace either side
+            is then symmetric instead of a void on one edge. */}
         <Reveal className="text-center">
           <p className="text-sm font-semibold text-text-secondary mb-6 uppercase tracking-widest">
-            Works with tools your team already uses
+            Bring your backlog in from
           </p>
-          <div className="overflow-hidden">
-            <div className="flex gap-16 animate-marquee whitespace-nowrap">
-              {[...INTEGRATIONS, ...INTEGRATIONS].map((name, i) => (
-                <span
-                  key={i}
-                  className="text-sm font-semibold text-text-secondary opacity-70 hover:opacity-100 transition-opacity duration-200 inline-block"
-                >
-                  {name}
-                </span>
-              ))}
-            </div>
-          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-3">
+            {INTEGRATIONS.map((name) => (
+              <li
+                key={name}
+                className="rounded-full border border-border-subtle bg-bg-surface px-5 py-2 text-sm font-semibold text-text-secondary"
+              >
+                {name}
+              </li>
+            ))}
+          </ul>
         </Reveal>
 
         {/* Stats */}
@@ -124,13 +133,13 @@ export function SocialProof() {
             </div>
           ))}
         </Reveal>
-        <p className="text-caption text-text-disabled text-center pt-4">
+        <p className="mx-auto max-w-4xl text-caption text-text-secondary text-center pt-4">
           First three figures: PMI,{" "}
           <a
             href="https://www.pmi.org/-/media/pmi/documents/public/pdf/learning/thought-leadership/pulse/pmi_pulse_2021.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-text-secondary"
+            className="underline underline-offset-2 hover:text-text-primary"
           >
             Pulse of the Profession 2021
           </a>
