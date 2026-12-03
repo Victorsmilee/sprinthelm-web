@@ -106,7 +106,7 @@ export function Portfolio() {
           </Button>
         </Reveal>
         <Reveal>
-          <p className="text-caption text-text-disabled text-center mt-4">
+          <p className="mx-auto max-w-3xl text-caption text-text-secondary text-center mt-4">
             The Portfolio Simulator is on Team and Enterprise. The demo needs no account;
             the trial takes a card and charges nothing for 7 days. The free plan covers the
             sprint planner, not the portfolio.

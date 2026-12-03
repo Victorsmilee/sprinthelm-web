@@ -38,7 +38,24 @@ const config: Config = {
         text: {
           primary:   "#E8EAF6",
           secondary: "#9E9FBF",
-          disabled:  "#4A4D6A",
+          // #4A4D6A until 2026-12-03. It failed WCAG AA everywhere it was
+          // used for text: 1.8:1 on bg-elevated and 2.3:1 on bg-primary,
+          // against a 4.5:1 floor for body copy. 96 of its 121 uses are
+          // readable caption text (source citations, pricing and tier
+          // footnotes, form hints), so the token was the defect, not the
+          // call sites.
+          //
+          // #8F91B0 clears AA on all three surfaces:
+          //   bg-primary  #0F1117 -> 6.1:1
+          //   bg-surface  #1A1D27 -> 5.5:1
+          //   bg-elevated #22263A -> 4.8:1
+          // and stays visibly below text-secondary (#9E9FBF), so the three
+          // step hierarchy survives.
+          //
+          // Despite the name, nothing disabled uses this: it is captions,
+          // eyebrows, table headers and icons. Raising it cannot make an
+          // inactive control look active.
+          disabled:  "#8F91B0",
         },
       },
       fontFamily: {
